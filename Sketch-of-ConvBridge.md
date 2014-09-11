@@ -1,7 +1,7 @@
 ## ConvBridge - 검색엔진을 위한 실시간 데이터 연계 인터페이스
 
 * 원시데이터 저장소, 데이터변환기 API, 검색엔진에 내장된 데이터수집 프로그램으로 실시간 데이터 연계 시스템을 구성한다.
-* 동일한 인터페이스를 활용하여 이기종 데이터저장소 간의 Extract-Transform-Load 기능을 제공한다.
+* 동일한 인터페이스를 활용하여 이기종 데이터저장소 간의 [Extract, Transform, Load](http://en.wikipedia.org/wiki/Extract,_transform,_load) 기능을 제공한다.
 * 데이터변환기 API, 데이터수집 프로그램을 하나로 묶어 ConvBridge 라 부른다.
 
 ## 데이터변환기 API의 구성
@@ -86,9 +86,9 @@ API 서버는 단일 서버가 아니라 여러 서버로 구성될 수 있다. 
 
 API 서버는 복수의 next_url을 리스트 형으로 내보내어 준다. 1개의 null을 list 항목으로 갖는 경우, next_url이 비어있는 것이다. 리스트 자체가 존재하지 않고 null이 되는 경우는 없어야 한다.
 
-> "next_urls" : ["http://host1/path/api", "http://host2/path/api"]   - 정상적인 경우
-> "next_urls" : [null]                                               - 정상적으로 next_url이 비어 있는 경우
-> "next_urls" : null                                                 - 없는 경우이다. API서버는 이러한 응답을 하지 않는다.
+> "next_urls" : ["http://host1/path/api", "http://host2/path/api"]   - 정상적인 경우  
+> "next_urls" : [null]                                               - 정상적으로 next_url이 비어 있는 경우  
+> "next_urls" : null                                                 - 없는 경우임. API서버는 이러한 응답을 하지 않음.  
 
 ### 데이터연계 프로세스
 
@@ -98,11 +98,19 @@ API 서버는 정적 API를 통해 해당 데이터를 처음부터 끝까지 �
 
 정적 데이터 연계의 경우, 초기 호출 URL 이후 next_url을 반복적으로 호출하여 전체 데이터를 접근할 수 있으며, next url이 null이 되는 경우, 전체 데이터를 모두 접근한 것이며, 정적 데이터 연계가 완료된 것이다.
 API 상세 파라메터에서 정적 색인의 경우, 최초 시도시 from=seqid1&to=seqid2&count=100 과 같은 next url을 제공한다. API 서버는 파라메터에서 전달되는 to 값에 해당하는 범위까지 데이터를 제공하고, 그 이후에는 next url을 null로 응답한다.
-동적
-동적 데이터 연계의 경우, 초기 호출 URL 이후 next url을 반복적으로 호출하여 최신 데이터를 접근할 수 있다. 그러나 정적 데이터 연계와 달리, 완료시점이 없으며, 동적 데이터 연계를 유지하려는 경우, 무한히 next url을 계속 접근하여야 한다. 동적 데이터 연계를 일시적으로 중단하는 경우, API 클라이언트는 이 next url을 기억해 두고, 데이터 연계를 재개할 때 다시 호출하면 된다.
-데이터 연계 프로세스의 종료
-정적 데이터 연계의 경우, 어떤 url에 대해 1회의 데이터 연계가 완료되는 시점이 존재한다. 이 경우, next url이 null이 된다. from, to 파라메터의 값을 세부적으로 살펴보면, 전체 데이터의 양과 현재 진행 정도를 추정할 수 있다.
-동적 데이터 연계의 경우, 최근 데이터까지 모드 연계가 완료되는 시점이 일시적으로 존재한다. 이 경우를 판단할 수 있는 응답을 API 서버에서 제공할 예정이다. (warning) todo
-참고자료
-http://en.wikipedia.org/wiki/Representational_state_transfer
-http://ko.wikipedia.org/wiki/REST
+
+#### 동적 데이터연계
+
+동적 데이터 연계의 경우, 초기 호출 URL 이후 next_url을 반복적으로 호출하여 최신 데이터를 접근할 수 있다. 그러나 정적 데이터 연계와 달리, 완료시점이 없으며, 동적 데이터 연계를 유지하려는 경우, 무한히 next_url을 계속 접근하여야 한다. 동적 데이터 연계를 일시적으로 중단하는 경우, API 클라이언트는 이 next_url을 기억해 두고, 데이터 연계를 재개할 때 다시 호출하면 된다.
+
+#### 데이터 연계 프로세스의 종료
+
+정적 데이터 연계의 경우, 어떤 url에 대해 1회의 데이터 연계가 완료되는 시점이 존재한다. 이 경우, next_url이 빈 값이 된다. from, to 파라메터의 값을 세부적으로 살펴보면, 전체 데이터의 양과 현재 진행 정도를 추정할 수 있다.
+
+동적 데이터 연계의 경우, 최근 데이터까지 모드 연계가 완료되는 시점이 일시적으로 존재한다. 이 경우를 판단할 수 있는 응답을 API 서버에서 제공할 수 있다. TODO
+
+### 참고자료
+
+* http://en.wikipedia.org/wiki/Eventual_consistency
+* http://en.wikipedia.org/wiki/Representational_state_transfer
+* http://ko.wikipedia.org/wiki/REST
