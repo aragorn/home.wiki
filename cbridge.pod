@@ -1,0 +1,67 @@
+=head1 NAME
+
+cbridge - bridge tool according to ConvBridge interface
+
+=head1 SOURCE
+
+https://github.com/aragorn/work/blob/master/bin/cbridge
+
+=head1 SYNOPSIS
+
+cbridge seed seed_url destination_pattern ...
+cbridge pull source_url file [count]
+cbridge pull source_url destination_url [count]
+cbridge pull source_url
+cbridge session source_url file
+cbridge list [pattern ...]
+cbridge resume session [count]
+cbridge resume pattern ... [count]
+cbridge status session
+cbridge stop pattern ...
+cbridge remove pattern ...
+
+=head1 DESCRIPTION
+
+cbridge는 ConvBridge 인터페이스에 따른 bridge 를 구현한 프로그램이다. cbridge는 source 의 데이터를 destination 으로 보내는 전송 기능을 수행한다. ConvBridge 인터페이스에서 데이터의 변환, 병합 등 가공 기능은 converter가 담당하고, bridge 는 converter로 변환된 데이터를 destination으로 전송하는 기능을 담당한다. ConvBridge 는 대용량 데이터 전송을 위한 인터페이스로 convbridge에서 상세한 명세와 문서, 예시를 찾을 수 있다.
+bridge는 세션 기반으로 작동한다. 세션은 source에서 destination으로 데이터를 전송하는 일련의 흐름에서의 상태를 가리킨다. bridge는 세션 정보를 저장할 수 있으며, 저장된 세션 정보를 이용해 중단된 전송을 재개할 수 있다. 세션을 구성하는 항목 중, source, destination, next_urls 이 필수 항목이다.
+cbridge pull 또는 cbridge session 명령은 새로운 세션을 생성하게 된다. cbridge session 명령은 세션을 생성한 후, 데이터를 전송하지 않고 종료한다. cbridge pull 은 세션을 생성한 후, 데이터 전송을 실행한다.
+데이터 전송은 데이터의 마지막까지 전송이 완료되거나, 선택적으로 주어진 count 수만큼 converter에 변환요청을 하고, 그 결과를 전송한 후 정지한다. converter는 url 쿼리 파라미터에 count라는 파라미터를 사용하는데, cbridge pull 의 count 파라미터는 이 url 의 쿼리 파라미터와 관련이 없고, converter에 http 요청을 보내는 횟수를 의미한다. count 가 0 인 경우, 데이터의 마지막까지 데이터를 전송한다는 의미이다. 지정된 count 만큼 변환 요청을 하기 전에 데이터 전송이 완료되면, cbridge 는 실행을 정지한다.
+cbridge list 는 생성된 세션을 목록으로 나열한다. pattern을 지정하는 경우, shell 의 파일 매칭과 동일한 세션이름 패턴 매칭이 가능하다. pattern 매칭은 perl의 glob 내장함수를 적용하였다.
+cbridge status 는 지정한 세션의 상세 정보를 출력한다.
+cbridge resume 는 지정한 세션의 데이터 전송을 재개한다. cbridge pull 명령은 cbridge session 실행 후 cbridge resume 명령을 실행한 것과 동등하다.
+cbridge stop 는 pattern에 일치하는 이름의 세션을 중지한다. 이때 세션은 다른 cbridge 프로세스에 의해 데이터 전송이 진행 중인 세션을 가리키며, 데이터 전송을 중지하기 위해 SIGINT 시그널을 보낸다.
+cbridge remove 는 지정한 세션을 삭제한다. 해당 세션에서 로컬 파일로 데이터를 저장하는 경우, 로컬 데이터 파일은 건드리지 않고 그대로 둔다.
+cbridge seed 는 seed url 에서 converter url 을 가져와 세션을 생성한다. (warning) 미구현
+
+=head1 Development Plan
+
+=head2 TODO
+cbridge seed
+cbridge pull 에서 progress 보여주기
+cbridge pull 에서 from, to 파라미터의 값을 이용해 종료 시각 예측하기
+support for search engines - elastic search
+support for search engines - breeze
+support for mysql destination
+DROP
+dump file 을 스크립트 파일로 간주하여 실행하는 기능 : 논리적이지 않음
+
+=head2 DONE
+
+=head2 DROP
+
+Known Bugs
+새로운 process 에서 저장된 session 을 resume 하는 경우, session 속성 중 PID 값이 바로 갱신되지 않고, 데이터 1회 전송 후 갱신된다. stop session 되지 않고 stop하려는 프로세스가 blocking 되는 오류가 발생할 수 있다.
+resume 일 때, session 개체를 생성 후 곧바로 파일에 저장한다. 순간적인 race condition 은 가능하나, PID 값 갱신에 수초가 소요되지 않는다.
+이미 존재하는 로컬파일에 데이터를 덧붙이는 세션을 생성하는 것이 불가능하다.
+현재 구현은 세션 생성 시, 로컬파일이 이미 존재하면 실행을 중단하고 세션 생성을 취소한다.
+destination 에서 append 를 기본적으로 허용하는 url schema 또는 옵션을 구현하면 될까...???
+아니면 append mode 옵션을 추가할까....?
+Implementation
+session
+session object 는 session file을 open(2)한 후, shared lock 을 얻는다. session 이 active 인지 여부를 확인하려면, exclusive lock 을 얻으려 시도해 보고, 실패한 경우, 이 session 이 active 라 판단한다. 즉, 현재의 session object 이외에 동일한 session object 가 존재하는 경우, active 라 판단하는 것이다.
+session 이 active 하지 않는 경우, next_urls 가 존재하면 stopped 상태이고, next_urls 가 존재하지 않으면, completed 상태이다.
+
+test
+perl의 TAP 인터페이스로 테스트를 수행
+prove t/cbridge-basic.t
+Using TAP with Java - http://blogs.perl.org/users/confuseacat/2011/09/perl-testing-with-jenkinshudson-avoiding-some-pitfalls.html
