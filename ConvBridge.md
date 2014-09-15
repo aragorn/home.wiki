@@ -6,5 +6,5 @@
 
 # Bridge
 
-* [cbridge]
+* [[cbridge]]
 
