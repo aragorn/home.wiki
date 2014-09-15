@@ -9,7 +9,8 @@ https://github.com/aragorn/work/blob/master/bin/cbridge
 
 =head1 SYNOPSIS
 
- cbridge seed seed_url destination_pattern ...
+B<cbridge seed> I<seed_url> I<destination_pattern> I<...>
+
  cbridge pull source_url file [count]
  cbridge pull source_url destination_url [count]
  cbridge pull source_url
