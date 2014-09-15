@@ -1,4 +1,5 @@
 =encoding UTF-8
+
 =head1 NAME
 
 cbridge - bridge tool according to ConvBridge interface
