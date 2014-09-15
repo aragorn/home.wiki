@@ -10,27 +10,27 @@ L<https://github.com/aragorn/work/blob/master/bin/cbridge>
 
 =head1 SYNOPSIS
 
-=item B<cbridge seed> I<seed_url> I<destination_pattern> ...
+B<cbridge seed> I<seed_url> I<destination_pattern> ...
 
-=item B<cbridge session> I<source_url> I<file>
+B<cbridge session> I<source_url> I<file>
 
-=item B<cbridge pull> I<source_url> I<file> [I<count>]
+B<cbridge pull> I<source_url> I<file> [I<count>]
 
-=item B<cbridge pull> I<source_url> I<destination_url> [I<count>]
+B<cbridge pull> I<source_url> I<destination_url> [I<count>]
 
-=item B<cbridge pull> I<source_url> [I<count>]
+B<cbridge pull> I<source_url> [I<count>]
 
-=item B<cbridge list> [I<pattern> ...]
+B<cbridge list> [I<pattern> ...]
 
-=item B<cbridge resume> I<session> [I<count>]
+B<cbridge resume> I<session> [I<count>]
 
-=item B<cbridge resume> I<pattern> ... [I<count>]
+B<cbridge resume> I<pattern> ... [I<count>]
 
-=item B<cbridge status> I<session>
+B<cbridge status> I<session>
 
-=item B<cbridge stop> I<pattern> ...
+B<cbridge stop> I<pattern> ...
 
-=item B<cbridge remove> I<pattern> ...
+B<cbridge remove> I<pattern> ...
 
 =head1 DESCRIPTION
 
@@ -61,12 +61,19 @@ C<cbridge seed>는 I<seed_url>에서 I<converter_url> 을 가져와 세션을 �
 =over 3
 
 =item cbridge seed
+
 =item cbridge pull 에서 progress 보여주기
+
 =item cbridge pull 에서 from, to 파라미터의 값을 이용해 종료 시각 예측하기
+
 =item support for search engines - elastic search
+
 =item support for search engines - breeze
+
 =item support for mysql destination
+
 =item DROP
+
 =back
 
 =head2 DONE
@@ -74,7 +81,9 @@ C<cbridge seed>는 I<seed_url>에서 I<converter_url> 을 가져와 세션을 �
 =head2 DROP
 
 =over 3
+
 =item dump file 을 스크립트 파일로 간주하여 실행하는 기능 : 논리적이지 않음
+
 =back
 
 =head2 Known Bugs
