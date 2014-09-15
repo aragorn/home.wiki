@@ -8,17 +8,17 @@ https://github.com/aragorn/work/blob/master/bin/cbridge
 
 =head1 SYNOPSIS
 
-cbridge seed seed_url destination_pattern ...
-cbridge pull source_url file [count]
-cbridge pull source_url destination_url [count]
-cbridge pull source_url
-cbridge session source_url file
-cbridge list [pattern ...]
-cbridge resume session [count]
-cbridge resume pattern ... [count]
-cbridge status session
-cbridge stop pattern ...
-cbridge remove pattern ...
+ cbridge seed seed_url destination_pattern ...
+ cbridge pull source_url file [count]
+ cbridge pull source_url destination_url [count]
+ cbridge pull source_url
+ cbridge session source_url file
+ cbridge list [pattern ...]
+ cbridge resume session [count]
+ cbridge resume pattern ... [count]
+ cbridge status session
+ cbridge stop pattern ...
+ cbridge remove pattern ...
 
 =head1 DESCRIPTION
 
