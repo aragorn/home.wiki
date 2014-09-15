@@ -10,7 +10,9 @@ L<https://github.com/aragorn/work/blob/master/bin/cbridge>
 =head1 SYNOPSIS
 
 B<cbridge seed> I<seed_url> I<destination_pattern> ...
+
 B<cbridge pull> I<source_url> I<file> [I<count>]
+
 B<cbridge pull> I<source_url> I<destination_url> [I<count>]
 
  cbridge pull source_url file [count]
