@@ -12,20 +12,25 @@ L<https://github.com/aragorn/work/blob/master/bin/cbridge>
 
 B<cbridge seed> I<seed_url> I<destination_pattern> ...
 
+B<cbridge session> I<source_url> I<file>
+
 B<cbridge pull> I<source_url> I<file> [I<count>]
 
 B<cbridge pull> I<source_url> I<destination_url> [I<count>]
 
- cbridge pull source_url file [count]
- cbridge pull source_url destination_url [count]
- cbridge pull source_url
- cbridge session source_url file
- cbridge list [pattern ...]
- cbridge resume session [count]
- cbridge resume pattern ... [count]
- cbridge status session
- cbridge stop pattern ...
- cbridge remove pattern ...
+B<cbridge pull> I<source_url> [I<count>]
+
+B<cbridge list> [I<pattern> ...]
+
+B<cbridge resume> I<session> [I<count>]
+
+B<cbridge resume> I<pattern> ... [I<count>]
+
+B<cbridge status> I<session>
+
+B<cbridge stop> I<pattern> ...
+
+B<cbridge remove> I<pattern> ...
 
 =head1 DESCRIPTION
 
