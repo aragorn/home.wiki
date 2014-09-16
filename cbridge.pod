@@ -133,6 +133,7 @@ session 이 active 하지 않는 경우, next_urls 가 존재하면 stopped 상�
 perl의 TAP 인터페이스로 테스트를 수행
 
  prove t/cbridge-basic.t
+ prove t/cbridge-unit.t
 
 =item *
 
