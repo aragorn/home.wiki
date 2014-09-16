@@ -38,13 +38,17 @@ C<cbridge>는 L<ConvBridge> 인터페이스에 따른 bridge를 구현한 프로
 
 bridge는 세션 기반으로 작동한다. 세션은 source에서 destination으로 데이터를 전송하는 일련의 흐름에서의 상태를 가리킨다. bridge는 세션 정보를 저장할 수 있으며, 저장된 세션 정보를 이용해 중단된 전송을 재개할 수 있다. 세션을 구성하는 항목 중, source, destination, next_urls 이 필수 항목이다.
 
-C<cbridge seed>는 I<seed_url>에서 I<converter_url> 을 가져와 세션을 생성한다. I<seed_url>은 I<converter_url>을 하나 이상 나열하는 결과를 내보내는 API이다. 여러 I<converter_url>은 명령 의 I<destination_pattern>
+C<cbridge seed>는 I<seed_url>에서 I<converter_url> 을 가져와 세션을 생성한다. I<seed_url>은 I<converter_url>을 하나 이상 나열하는 결과를 내보내는 API이다.
+
+I<destination_pattern>은 L<perlfunc/sprintf>에서 사용하는 포맷으로, 정수형 conversion specification 을 하나 포함할 수 있다. 정수형 conversion specification에는 I<seed_url>이 내보내는 I<converter_url>의 순서에 따른 번호가 주어진다. 예를 들어, I<converter_url>이 10개이고, I<destination_pattern>이 C<path/file-%02d.txt>로 주어진 경우, 포맷의 conversion specification에는 0..9 의 값이 주어져, C<path/file-00.txt>, C<path/file-01.txt>, C<path/file-02.txt>, ... , C<path/file-09.txt> 등 10개의 destination 이 결정된다.
+
+여러 I<converter_url>은 하나 이상 주어진 I<destination_pattern>에 순차적으로 대응되어 각 세션을 구성한다. I<destination_pattern> 이 하나인 경우, XXXXXXXXXXX
 
 C<cbridge pull> 또는 C<cbridge session> 명령은 새로운 세션을 생성하게 된다. C<cbridge session> 명령은 세션을 생성한 후, 데이터를 전송하지 않고 종료한다. C<cbridge pull> 은 세션을 생성한 후, 데이터 전송을 실행한다.
 
-데이터 전송은 데이터의 마지막까지 전송이 완료되거나, 실행 인자로 선택적으로 주어진 I<count>만큼 converter에 변환요청을 하고, 그 결과를 전송한 후 실행을 정지한다. I<count> 가 0 인 경우, 데이터의 마지막까지 데이터를 전송한다는 의미이다. 지정된 I<count> 만큼 변환 요청을 하기 전에 데이터 전송이 완료되면, cbridge 는 실행을 정지한다.
+데이터 전송은 데이터의 마지막까지 전송이 완료되거나, 선택적으로 주어진 실행 파라미터인 I<count>만큼 converter에 변환요청을 하고, 그 결과를 전송한 후 실행을 정지한다. I<count>가 0 인 경우, 데이터의 마지막까지 데이터를 전송한다는 의미이다. 지정된 I<count> 만큼 변환 요청을 하기 전에 데이터 전송이 완료되어도, cbridge는 실행을 정지한다.
 
-I<count> 파라미터는 converter의 url 쿼리에도 정의되어 있는데, converter는 자신이 url 쿼리에서 I<count>라는 파라미터를 사용하는데, C<cbridge pull> 의 I<count> 파라미터는 이 converter url의 쿼리 파라미터와 관련이 없고, bridge가 converter에 http 요청을 보내는 횟수를 의미한다. cbridge는 converter에 최대 I<count> 만큼 http 요청을 보낸 후, 실행을 정지한다. !!!!!!
+I<count> 파라미터는 converter의 url 쿼리에도 정의되어 있지만, C<cbridge pull> 의 I<count> 파라미터는 이 converter url의 쿼리 파라미터와 관련이 없다. converter의 url 쿼리에 정의된 I<count> 파라미터는 1회 변환 요청에서 내보내는 문서의 최대수 또는 변경목록의 이벤트 수를 의미한다. bridge의 실행 파라미터인 I<count>는 bridge가 converter에 http 요청을 보내는 최대 횟수를 의미한다.
 
 C<cbridge list>는 생성된 세션을 목록으로 나열한다. pattern을 지정하는 경우, shell 의 파일 매칭과 동일한 세션이름 패턴 매칭이 가능하다. pattern 매칭은 perl의 L<perlfunc/glob> 내장함수를 적용하였다.
 
