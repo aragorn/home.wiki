@@ -34,7 +34,7 @@ B<cbridge remove> I<pattern> ...
 
 =head1 DESCRIPTION
 
-C<cbridge>는 ConvBridge 인터페이스에 따른 bridge를 구현한 프로그램이다. C<cbridge>는 source 의 데이터를 destination 으로 보내는 전송 기능을 수행한다. ConvBridge 인터페이스에서 데이터의 변환, 병합 등 가공 기능은 converter가 담당하고, bridge는 converter로 변환된 데이터를 destination으로 전송하는 기능을 담당한다. ConvBridge는 대용량 데이터 전송을 위한 인터페이스로 L<ConvBridge>에서 상세한 명세와 문서, 예시를 찾을 수 있다.
+C<cbridge>는 L<ConvBridge> 인터페이스에 따른 bridge를 구현한 프로그램이다. C<cbridge>는 source 의 데이터를 destination 으로 보내는 전송 기능을 수행한다. ConvBridge 인터페이스에서 데이터의 변환, 병합 등 가공 기능은 converter가 담당하고, bridge는 converter로 변환된 데이터를 destination으로 전송하는 기능을 담당한다. ConvBridge는 대용량 데이터 전송을 위한 인터페이스로 L<ConvBridge>에서 상세한 명세와 문서, 예시를 찾을 수 있다.
 
 bridge는 세션 기반으로 작동한다. 세션은 source에서 destination으로 데이터를 전송하는 일련의 흐름에서의 상태를 가리킨다. bridge는 세션 정보를 저장할 수 있으며, 저장된 세션 정보를 이용해 중단된 전송을 재개할 수 있다. 세션을 구성하는 항목 중, source, destination, next_urls 이 필수 항목이다.
 
@@ -58,39 +58,53 @@ C<cbridge seed>는 I<seed_url>에서 I<converter_url> 을 가져와 세션을 �
 
 =head2 TODO
 
-=over 3
+=over
 
-=item cbridge seed
+=item *
 
-=item cbridge pull 에서 progress 보여주기
+cbridge pull 에서 progress 보여주기
 
-=item cbridge pull 에서 from, to 파라미터의 값을 이용해 종료 시각 예측하기
+=item *
 
-=item support for search engines - elastic search
+cbridge pull 에서 from, to 파라미터의 값을 이용해 종료 시각 예측하기
 
-=item support for search engines - breeze
+=item *
 
-=item support for mysql destination
+support for search engines - elastic search
 
-=item DROP
+=item *
+
+support for search engines - breeze
+
+=item *
+
+support for mysql destination
 
 =back
 
 =head2 DONE
 
+=over
+
+=item *
+
+cbridge seed
+
+=back
+
 =head2 DROP
 
 =over 3
 
-=item dump file 을 스크립트 파일로 간주하여 실행하는 기능 : 논리적이지 않음
+=item *
+
+dump file 을 스크립트 파일로 간주하여 실행하는 기능 : 논리적이지 않음
 
 =back
 
 =head2 Known Bugs
 
-새로운 process 에서 저장된 session 을 resume 하는 경우, session 속성 중 PID 값이 바로 갱신되지 않고, 데이터 1회 전송 후 갱신된다. stop session 되지 않고 stop하려는 프로세스가 blocking 되는 오류가 발생할 수 있다.
-
-resume 일 때, session 개체를 생성 후 곧바로 파일에 저장한다. 순간적인 race condition 은 가능하나, PID 값 갱신에 수초가 소요되지 않는다.
+새로운 프로세스에서 저장된 session을 resume 하는 경우, session 개체를 생성 후 곧바로 파일에 저장한다. 순간적인 race condition 은 가능하나, PID 값 갱신에 수초가 소요되지 않는다. race condition에서는 또다른 프로세스에서 stop session 할 때 실패할 수 있다.
 
 이미 존재하는 로컬파일에 데이터를 덧붙이는 세션을 생성하는 것이 불가능하다.
 
@@ -114,12 +128,14 @@ session 이 active 하지 않는 경우, next_urls 가 존재하면 stopped 상�
 
 =over 3
 
-=item perl의 TAP 인터페이스로 테스트를 수행
+=item *
+
+perl의 TAP 인터페이스로 테스트를 수행
 
  prove t/cbridge-basic.t
 
-=item Using TAP with Java
+=item *
 
-http://blogs.perl.org/users/confuseacat/2011/09/perl-testing-with-jenkinshudson-avoiding-some-pitfalls.html
+Using TAP with Java - L<http://blogs.perl.org/users/confuseacat/2011/09/perl-testing-with-jenkinshudson-avoiding-some-pitfalls.html>
 
 =back
