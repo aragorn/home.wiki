@@ -42,7 +42,9 @@ C<cbridge seed>는 I<seed_url>에서 I<converter_url> 을 가져와 세션을 �
 
 I<destination_pattern>은 L<perlfunc/sprintf>에서 사용하는 포맷으로, 정수형 conversion specification 을 하나 포함할 수 있다. 정수형 conversion specification에는 I<seed_url>이 내보내는 I<converter_url>의 순서에 따른 번호가 주어진다. 예를 들어, I<converter_url>이 10개이고, I<destination_pattern>이 C<path/file-%02d.txt>로 주어진 경우, 포맷의 conversion specification에는 0..9 의 값이 주어져, C<path/file-00.txt>, C<path/file-01.txt>, C<path/file-02.txt>, ... , C<path/file-09.txt> 등 10개의 destination 이 결정된다.
 
-여러 I<converter_url>은 하나 이상 주어진 I<destination_pattern>에 순차적으로 대응되어 각 세션을 구성한다. I<destination_pattern> 이 하나인 경우, XXXXXXXXXXX
+여러 I<converter_url>은 하나 이상 주어진 I<destination_pattern>에 순차적으로 대응되어 각 세션을 구성한다. I<converter_url>의 수만큼 session이 생성되며, session의 source는 I<converter_url>, destination은 지정된 I<destination_pattern>이 된다. I<destination_pattern>이 여러 개인 경우, session의 destination은 여러 pattern에 순차적으로 대응되어 생성된다. 예를 들어, I<converter_url>이 url1, url2, url3, ... url10 등 10개이고, I<destination_pattern>이 C<path1/file-%02d.txt>, C<path2/file-%02d.txt>, C<path3/file-%02d.txt> 으로 3개인 경우, 10개의 세션이 생성되며, 각 session의 source - destination 구성은 url1 - path1/file-00.txt, url2 - path2/file-01.txt, url3 - path3/file-02.txt, url4 - path1/file-03.txt, ... , url10 - path1/file-09.txt 가 된다.
+
+I<destination_pattern>은 shell의 brace expansion, tilde expansion이 적용되므로, 위의 예에서, I<destination_pattern>을 C<{path1,path2,path3}/file-%02d.txt> 로 입력할 수 있다.
 
 C<cbridge pull> 또는 C<cbridge session> 명령은 새로운 세션을 생성하게 된다. C<cbridge session> 명령은 세션을 생성한 후, 데이터를 전송하지 않고 종료한다. C<cbridge pull> 은 세션을 생성한 후, 데이터 전송을 실행한다.
 
