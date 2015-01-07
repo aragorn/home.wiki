@@ -1,4 +1,4 @@
-h3. installation
+### installation
 
 * download from http://www.elasticsearch.org/overview/elkdownloads/
 * plugins from http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-plugins.html
