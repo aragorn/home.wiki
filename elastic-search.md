@@ -7,3 +7,6 @@ h3. installation
     * https://github.com/lukas-vlcek/bigdesk
         * bin/plugin --install lukas-vlcek/bigdesk
 
+* tutorials
+    * http://helloworld.naver.com/helloworld/textyle/273788
+
