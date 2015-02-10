@@ -37,22 +37,25 @@ Modify root Spring classes to get Spring contexts and registered scan path
 * 이 문서는 픽 개발시 Java Class 변경이 있을 경우, 매번 톰캣을 재시작하지 않고 동적으로 Hotswap 하는 방법을 설명하는 문서이다.
 * 기존에 IntelliJ에 Hotswap 기능이 있지만, Method Body영역만 Howswap이 가능하고, 새로운 메소드의 add / remove, class 생성자 등의 기능들은 제공되지 않아, 일명 Full featured hotswap (true hotswap)을 적용하는 방법을 소개한다.
 
-# 준비물
+1 준비물
   * JDK 1.8.0 Update 5 build 13
   * DCEVM Installer
   * IntellIJ DCEVM Integration Plugin
-# 설치방법
-  # JDK 1.8.0 Update 5 build 13을 설치한다. ( DCEVM Install가 모든 버전의 jdk8을 지원하지 않아서 jdk8 update 5를 설치.. 2014.10.29 기준 )
-  # 설치가되면 /Library/Java/JavaVirtualMachines/jdk1.8.0_05.jdk에 설치된다.
-  # DCEVM Install를 실행시킨다. root권한이 필요하다.
-sudo java -jar installer-light-jdk8u5.52.jar
-Add installation directory를 눌러서 .../jdk1.8.0_05.jdk/Contents/Home 폴더를 지정한다.
-Replaced by DCEVM / Install DCEVM as altjvm 차례로 누른다.
-https://github.com/HotswapProjects -> altjvm을 누르면 무슨짓을 하는지 잘 정리되어 있음.
-완료후에 java -version을 했을경우 다음과 같이 나와야 함.
-커머스사업부 > Pick Server Project에 DCEVM 적용하기 > image2014-10-29 12:16:48.png
-IntelliJ에서 DECVM을 검색해서 DCEVM Integeration 플러그인 설치 후 IntellIJ 재시작.
-사용방법
-Java 파일을 하나 바꾼다음에 Compile 한후, Tomcat restart 없이 반영되는지 확인
-tip : Ctrl + S나 Cmd+S 등을 Save And Compile Macro로 걸어두면 Save & Compile이되서 저장과 동시에 핫스왑이 된다.
-커머스사업부 > Pick Server Project에 DCEVM 적용하기 > image2014-10-29 12:18:32.png
+2 설치방법
+  1 JDK 1.8.0 Update 5 build 13을 설치한다. ( DCEVM Install가 모든 버전의 jdk8을 지원하지 않아서 jdk8 update 5를 설치.. 2014.10.29 기준 )
+  2 설치가되면 /Library/Java/JavaVirtualMachines/jdk1.8.0_05.jdk에 설치된다.
+  3 DCEVM Install를 실행시킨다. root권한이 필요하다.
+    sudo java -jar installer-light-jdk8u5.52.jar
+  4 Add installation directory를 눌러서 .../jdk1.8.0_05.jdk/Contents/Home 폴더를 지정한다.
+  5 Replaced by DCEVM / Install DCEVM as altjvm 차례로 누른다.
+  6 완료후에 java -version 을 했을경우 다음과 같이 나와야 함.
+    $ java -version
+    java version "1.8.0_05"
+    Java(TM) SE Runtime Environment (build 1.8.0_05-b13)
+    Dynamic Code Evolution 64-Bit Server VM (build 25.5-b02-dcevmlight-58, mixed mode)
+    $ 
+  7 IntelliJ에서 DECVM을 검색해서 DCEVM Integeration 플러그인 설치 후 IntellIJ 재시작.
+3 사용방법
+  1 Java 파일을 하나 바꾼다음에 Compile 한후, Tomcat restart 없이 반영되는지 확인
+  2 tip : Ctrl + S나 Cmd+S 등을 Save And Compile Macro로 걸어두면 Save & Compile이되서 저장과 동시에 핫스왑이 된다.
+    
