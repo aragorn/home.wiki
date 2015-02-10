@@ -58,4 +58,4 @@ Modify root Spring classes to get Spring contexts and registered scan path
 3 사용방법
   1 Java 파일을 하나 바꾼다음에 Compile 한후, Tomcat restart 없이 반영되는지 확인
   2 tip : Ctrl + S나 Cmd+S 등을 Save And Compile Macro로 걸어두면 Save & Compile이되서 저장과 동시에 핫스왑이 된다.
-    
+    ![](https://github.com/aragorn/home/blob/master/images/intellij_config_for_dcevm.png)
