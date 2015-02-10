@@ -37,11 +37,11 @@ Modify root Spring classes to get Spring contexts and registered scan path
 * 이 문서는 픽 개발시 Java Class 변경이 있을 경우, 매번 톰캣을 재시작하지 않고 동적으로 Hotswap 하는 방법을 설명하는 문서이다.
 * 기존에 IntelliJ에 Hotswap 기능이 있지만, Method Body영역만 Howswap이 가능하고, 새로운 메소드의 add / remove, class 생성자 등의 기능들은 제공되지 않아, 일명 Full featured hotswap (true hotswap)을 적용하는 방법을 소개한다.
 
-1 준비물
+1. 준비물
   * JDK 1.8.0 Update 5 build 13
   * DCEVM Installer
   * IntellIJ DCEVM Integration Plugin
-2 설치방법
+2. 설치방법
   1 JDK 1.8.0 Update 5 build 13을 설치한다. ( DCEVM Install가 모든 버전의 jdk8을 지원하지 않아서 jdk8 update 5를 설치.. 2014.10.29 기준 )
   2 설치가되면 /Library/Java/JavaVirtualMachines/jdk1.8.0_05.jdk에 설치된다.
   3 DCEVM Install를 실행시킨다. root권한이 필요하다.
