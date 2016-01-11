@@ -1,6 +1,7 @@
 == Simple Start 1
 
 Payment1 domain class
+
 	package com.kakao.buy.experimental
 
 	import com.kakao.buy.BaseDomain
