@@ -51,7 +51,7 @@ class Domain1IntegrationSpec extends IntegrationSpec {
 	def cleanup() {
 	}
 
-	void "Payment1 has one Order1"() {
+	void "unidirectional many to one"() {
 		when:
 		Order1 o1= new Order1(status: 100)
 		o1.save()
