@@ -3,11 +3,11 @@
 Grails 의 ORM 인 GORM 을 사용하면서 도메인 모델과 물리적인 DB 모델의 연결이 궁금하였다. 단순한 도메인 모델에서 상대적으로 복잡한 도메인 모델까지, 각 경우의 DB 모델을 확인하는 실험을 진행하고자 한다.
 
 * 개발환경
-** Grails 2.4.4, Hibernate 4, mysql-connector-java 5.1.26
+  * Grails 2.4.4, Hibernate 4, mysql-connector-java 5.1.26
     runtime(':hibernate4:4.3.6.1')
     runtime 'mysql:mysql-connector-java:5.1.26'
-** JDK 1.8.0_31
-** MariaDB 5.5.24
+  * JDK 1.8.0_31
+  * MariaDB 5.5.24
 
 ## Two Domains
 
