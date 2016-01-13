@@ -20,6 +20,9 @@ https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne �
 ----
 작성 중
 
+### [[GORM : bidirectional many to one relationship]]
+
+
 ### [[Grails 2.4.x GORM Explored : One-to-one Case2]]
 
 ## Simple Start 1
