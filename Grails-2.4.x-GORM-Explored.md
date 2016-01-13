@@ -11,7 +11,8 @@ Grails 의 ORM 인 GORM 을 사용하면서 도메인 모델과 물리적인 DB 
 
 ## Two Domains
 
-* [[]]Payment1 도메인이 Order1 도메인 개체 하나를 속성으로 포함
+* [[Grails 2.4.x GORM Explored : One-to-one 1]]
+  Payment1 도메인이 Order1 도메인 개체 하나를 속성으로 포함
   
 
 ## Simple Start 1
