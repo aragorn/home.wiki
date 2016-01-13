@@ -7,7 +7,6 @@ import com.kakao.buy.BaseDomain
 
 class Payment1 extends BaseDomain {
 	String note
-	Order1 order
 
 	static constraints = {
 		note(size: 0..64,)
@@ -27,6 +26,7 @@ import com.kakao.buy.BaseDomain
 
 class Order1 extends BaseDomain {
 	Integer status
+	Payment1 payment
 
 	static constraints = {
 	}
@@ -53,19 +53,19 @@ class Domain1IntegrationSpec extends IntegrationSpec {
 
 	void "unidirectional many to one"() {
 		when:
-		Order1 o1= new Order1(status: 100)
-		o1.save()
 
 		Payment1 p1 = new Payment1(note: 'first')
-		p1.order = o1
-		p1.save()
+		p1.save() // To avoid error, 'Not-null property references a transient value'.
+
+		Order1 o1= new Order1(status: 100)
+		o1.payment = p1
+		o1.save()
 
 		then:
 		Payment1 loaded = Payment1.findByNote('first')
 		loaded != null
 	}
 }
-
 ```
 
 Generated DDL
@@ -76,6 +76,7 @@ Generated DDL
         created_by varchar(255),
         modified_at datetime,
         modified_by varchar(255),
+        payment_id bigint not null,
         status integer not null,
         primary key (id)
     ) ENGINE=InnoDB
@@ -87,13 +88,12 @@ Generated DDL
         modified_at datetime,
         modified_by varchar(255),
         note varchar(64) not null,
-        order_id bigint not null,
         primary key (id)
     ) ENGINE=InnoDB
 
-    alter table payment1 
-        add constraint FK_5jas9jp6oum4b879pj8djrip2 
-        foreign key (order_id) 
-        references order1 (id)
+    alter table order1 
+        add constraint FK_ghgpfcfqfijgw0k08gb5hu60n 
+        foreign key (payment_id) 
+        references payment1 (id)
 
 ```
