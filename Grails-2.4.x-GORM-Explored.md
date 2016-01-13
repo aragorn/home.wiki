@@ -4,14 +4,17 @@ Grails 의 ORM 인 GORM 을 사용하면서 도메인 모델과 물리적인 DB 
 
 * 개발환경
   * Grails 2.4.4, Hibernate 4, mysql-connector-java 5.1.26
+
     runtime(':hibernate4:4.3.6.1')
     runtime 'mysql:mysql-connector-java:5.1.26'
+
   * JDK 1.8.0_31
   * MariaDB 5.5.24
 
 ## Two Domains
 
 * [[Grails 2.4.x GORM Explored : One-to-one 1]]
+
     Payment1 도메인이 Order1 도메인 개체 하나를 속성으로 포함
   
 
