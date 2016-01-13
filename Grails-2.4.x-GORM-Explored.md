@@ -11,9 +11,9 @@ Grails 의 ORM 인 GORM 을 사용하면서 도메인 모델과 물리적인 DB 
 
 ## Two Domains
 
-### [[Grails 2.4.x GORM Explored : Simple One-to-one Case1]]
+### [[GORM : unidirectional many to one relationship]]
 
-Payment1 도메인이 Order1 도메인 개체 하나를 속성으로 포함한다. hasOne, hasMany, belongsTo 
+여러 Order1 이 하나의 Payment1 으로 연결된다. hasOne, hasMany, belongsTo 연결을 갖지 않고, Order1 의 속성으로 Payment1 개체를 하나 갖는다.
 
 ----
 작성 중
