@@ -12,6 +12,10 @@
   * Delivery Pipeline Plugin ?
 * Grails plugin
 
+## ldap setup
+
+* 사내 LDAP 설정 가이드를 따라 설정하면 Configure Global Security 설정으로 로그인 기능이 작동한다.
+
 ## git and credentials
 
 * 사내 github 에서 source code 를 clone 하기 위해서는 접근권한을 얻어야 한다. 이를 위한 설정방법이 여러가지가 있으나, jenkins 가 설치된 서버에서 ssh-keygen 으로 ssh public/private key 를 생성하고, 이 public key 를 github repository 에 추가하는 방법을 사용한다.
@@ -24,3 +28,4 @@
 * jenkins 의 item configure 에서 앞에서 설정한 값들을 사용한다.  
   소스코드 관리를 Git 으로 선택한 후, Repository URL, Credentials 를 설정한다. 이후 빌드 테스트 과정에서 정상적으로 소스코드를 가져오는지 확인한다.
 
+## 
