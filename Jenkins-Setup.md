@@ -43,6 +43,7 @@
 
 * 내부 maven repository 에 접근하지 못한다는 에러 메시지가 발생할 수 있다.  
   ~/.m2/settings.xml 의 문제로 추측하고 여러가지 시도를 해 보았으나, 실제 문제의 원인은 proxy 서버의 접근제어 문제였다. Build With Grails 의 프로퍼티 설정에서 다음과 같이 http.nonProxyHosts 설정을 추가하여 내부서버는 proxy 서버를 통하지 않도록 설정한다.
+
   ```
 grails.env=sandbox
 https.proxyHost=proxy.daumkakao.io
