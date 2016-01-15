@@ -41,6 +41,14 @@
 
 ## Maven Project Configuration
 
-* Local Maven Repository 를 추가할 필요가 있다.  
-  기본 설정값은 ~/.m2/repository 이다. ~/.m2/settings.xml 파일을 적절히 구성하여야 한다. 기존 사내에서 사용하던 maven settings.xml 을 참조하여 적용한다.
+* 내부 maven repository 에 접근하지 못한다는 에러 메시지가 발생할 수 있다.  
+  ~/.m2/settings.xml 의 문제로 추측하고 여러가지 시도를 해 보았으나, 실제 문제의 원인은 proxy 서버의 접근제어 문제였다. Build With Grails 의 프로퍼티 설정에서 다음과 같이 http.nonProxyHosts 설정을 추가하여 내부서버는 proxy 서버를 통하지 않도록 설정한다.
+  ```
+grails.env=sandbox
+https.proxyHost=proxy.daumkakao.io
+https.proxyPort=3128
+http.proxyHost=proxy.daumkakao.io
+http.proxyPort=3128
+http.nonProxyHosts=localhost|127.0.0.0/8|192.168.0.0/16|10.0.0.0/8|172.16.0.0/12|*.daumkakao.io|*.daumcorp.com|*.daum.net|*.kakao.com|*.iwilab.com|*.daumkakao.com
+  ``` 
 
