@@ -12,6 +12,11 @@
   * Delivery Pipeline Plugin ?
 * Grails plugin
 
+### HTTP Proxy 설정
+
+* Jenkins 관리 > 플러그인 관리 > 고급 메뉴에서 HTTP Proxy 를 설정할 수 있다.  
+  서버, 포트 등을 지정한 후, 화면의 가장 아래 오른쪽에 보이는 "지금 확인" 버튼을 누르면, 업데이트 사이트로부터 갱신이 가능하다. 여기에서 설정한 프록시 설정은 이후 JDK, Grails 자동설치 등에서도 사용된다.
+
 ## ldap setup
 
 * 사내 LDAP 설정 가이드를 따라 설정하면 Configure Global Security 설정으로 로그인 기능이 작동한다.
@@ -28,4 +33,7 @@
 * jenkins 의 item configure 에서 앞에서 설정한 값들을 사용한다.  
   소스코드 관리를 Git 으로 선택한 후, Repository URL, Credentials 를 설정한다. 이후 빌드 테스트 과정에서 정상적으로 소스코드를 가져오는지 확인한다.
 
-## 
+## JDK, Grails Setup
+
+* Jenkins 관리 > 시스템설정 메뉴의 설정만으로 JDK, Grails 를 설치할 수 있다. 
+
