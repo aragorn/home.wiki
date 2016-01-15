@@ -37,3 +37,8 @@
 
 * Jenkins 관리 > 시스템설정 메뉴의 설정만으로 JDK, Grails 를 설치할 수 있다. 
 
+## Maven Project Configuration
+
+* Local Maven Repository 를 추가할 필요가 있다.  
+  기본 설정값은 ~/.m2/repository 이다. ~/.m2/settings.xml 파일을 적절히 구성하여야 한다. 기존 사내에서 사용하던 maven settings.xml 을 참조하여 적용한다.
+
