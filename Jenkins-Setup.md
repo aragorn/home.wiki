@@ -11,6 +11,8 @@
 * Build Pipeline Plugin
   * Delivery Pipeline Plugin ?
 * Grails plugin
+* user build vars plugin
+* inheritance-plugin
 
 ### HTTP Proxy 설정
 
