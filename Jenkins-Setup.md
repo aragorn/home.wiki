@@ -58,3 +58,26 @@ http.nonProxyHosts=localhost|127.0.0.0/8|192.168.0.0/16|10.0.0.0/8|172.16.0.0/12
 * JVM 실행 옵션을 추가하기 위해 환경변수를 설정할 필요가 있다. 예를 들어 target 을 war 로 하여 빌드를 진행하는 도중, 메모리 부족으로 빌드가 실패하는 경우가 발생할 수 있다. Grails Build 설정에서는 JVM 옵션을 변경하기 위한 설정을 제공하지 않는 것으로 보인다.
 * Environment Injector Plugin 을 설치하면, Build Configure 에서 'Inject environment variables to the build process' 항목이 추가된다. 이 설정에서 아래와 같은 옵션을 추가할 수 있다.
   * ```JAVA_OPTS=-server -noverify -Xms2G -Xmx6G -XX:+UseParallelGC```
+
+## codenarc and violations plugin
+
+* https://grails.org/plugin/codenarc
+* https://wiki.jenkins-ci.org/display/JENKINS/Violations
+
+Grails 에서 codenarc plugin 을 BuildConfig.groovy 에 적용하고, Jenkins 에서 Violations 플러그인을 설치하면, codenarc 의 정적 분석 결과를 jenkins 에서 바로 확인할 수 있다.
+
+violations 플러그인 홈페이지나 문서에서 친절한 설정방법을 알려주지 않아서 설정 과정이 까다롭다면 까다롭다.
+
+* jenkins 에서 violations plugin 을 설치한 후, Project configuration 에서 Violations Report 를 생성할 수 있다. '빌드 후 조치' 항목에서 'Report Violations' 항목을 선택하면 된다. Freestyle project 뿐만 아니라, Inheritance project 유형에도 이 설정을 추가할 수 있다.
+* codenarc 를 사용하는 경우, XML filename pattern 으로 ```**/CodeNarc-Report.xml``` 와 같은 값을 입력하면 된다. 빌드가 성공하면, 해당 빌드를 상세조회하는 화면의 왼쪽 메뉴에 ```Violations``` 라는 메뉴가 추가된 것을 확인할 수 있다. 이 메뉴를 선택하면, 분석 리포트를 살펴볼 수 있다. 
+* Grails 의 경우, multi-module project 를 사용하는 경우가 많다. 이 경우, 리포트 생성 후 각 파일의 상세 리포트를 조회할 수 없는 현상이 발생할 수 있다. XML 기반의 리포트와 소스코드 연결을 하지 못해서 나타나는 현상인데, 이 문제를 해결하려면 Project configuration 에서 ```Faux Project Path``` 라는 값을 적절히 입력하여야 한다. 이 값을 어떻게 입력해야 하는지 문서에서 잘 설명하지 않는데, 이 값은 jenkins 의 workspace + project directory 경로를 대체하는 값이며, 절대경로를 입력해야만 한다.
+  * https://github.com/jenkinsci/violations-plugin/blob/master/src/main/java/hudson/plugins/violations/ViolationsCollector.java  
+    이 코드의 private void doType(), findFiles(workspace, name) 메쏘드를 참고하면 된다. Faux Project Path 가 설정된 경우, workspace 가 이 설정값으로 대체된다.
+* 사내 CI 서버에서 사용한 설정값은 아래와 같다.  
+  ```/var/lib/jenkins/workspace/sandbox.grails2.common.codenarc/common```  
+  * /var/lib/jenkins - 젠킨스 홈디렉토리 경로이며, ubuntu 서버의 기본 설정값이다.
+  * workspace - 젠킨스에서 사용하는 워크스페이스 경로
+  * sandbox.grails2.common.codenarc - 젠킨스에서 설정한 Project 의 이름
+  * common - Grails 의 module 이름  
+    common/grails-app/, common/src/ 과 같은 경로에 실제 소스코드가 위치한다.
+
