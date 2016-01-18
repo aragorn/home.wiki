@@ -37,7 +37,7 @@
 
 ## JDK, Grails Setup
 
-* Jenkins 관리 > 시스템설정 메뉴의 설정만으로 JDK, Grails 를 설치할 수 있다. 
+* Jenkins 관리 > 시스템설정 메뉴의 설정만으로 JDK, Grails 를 설치할 수 있다.
 
 ## Maven Project Configuration
 
@@ -53,3 +53,8 @@ http.proxyPort=3128
 http.nonProxyHosts=localhost|127.0.0.0/8|192.168.0.0/16|10.0.0.0/8|172.16.0.0/12|*.daumkakao.io|*.daumcorp.com|*.daum.net|*.kakao.com|*.iwilab.com|*.daumkakao.com
   ``` 
 
+## JVM Options By Environment Variables
+
+* JVM 실행 옵션을 추가하기 위해 환경변수를 설정할 필요가 있다. 예를 들어 target 을 war 로 하여 빌드를 진행하는 도중, 메모리 부족으로 빌드가 실패하는 경우가 발생할 수 있다. Grails Build 설정에서는 JVM 옵션을 변경하기 위한 설정을 제공하지 않는 것으로 보인다.
+* Environment Injector Plugin 을 설치하면, Build Configure 에서 'Inject environment variables to the build process' 항목이 추가된다. 이 설정에서 아래와 같은 옵션을 추가할 수 있다.
+** ```JAVA_OPTS=-server -noverify -Xms2G -Xmx6G -XX:+UseParallelGC```
