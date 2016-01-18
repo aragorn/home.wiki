@@ -73,7 +73,7 @@ violations 플러그인 홈페이지나 문서에서 친절한 설정방법을 �
 * Grails 의 경우, multi-module project 를 사용하는 경우가 많다. 이 경우, 리포트 생성 후 각 파일의 상세 리포트를 조회할 수 없는 현상이 발생할 수 있다. XML 기반의 리포트와 소스코드 연결을 하지 못해서 나타나는 현상인데, 이 문제를 해결하려면 Project configuration 에서 ```Faux Project Path``` 라는 값을 적절히 입력하여야 한다. 이 값을 어떻게 입력해야 하는지 문서에서 잘 설명하지 않는데, 이 값은 jenkins 의 workspace + project directory 경로를 대체하는 값이며, 절대경로를 입력해야만 한다.
   * https://github.com/jenkinsci/violations-plugin/blob/master/src/main/java/hudson/plugins/violations/ViolationsCollector.java  
     이 코드의 private void doType(), findFiles(workspace, name) 메쏘드를 참고하면 된다. Faux Project Path 가 설정된 경우, workspace 가 이 설정값으로 대체된다.
-* 사내 CI 서버에서 사용한 설정값은 아래와 같다.  
+* 사내 CI 서버에서 사용한 Faux Project Path 설정값은 아래와 같다.  
   * ```/var/lib/jenkins/workspace/sandbox.grails2.common.codenarc/common```
   * /var/lib/jenkins - 젠킨스 홈디렉토리 경로이며, ubuntu 서버의 기본 설정값이다.
   * workspace - 젠킨스에서 사용하는 워크스페이스 경로
