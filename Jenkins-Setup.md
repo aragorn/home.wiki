@@ -110,3 +110,8 @@ slave 노드를 추가로 구성한다.
 * slave node 연결 후, 동시에 실행할 job 의 수 등을 설정한 후, job 을 실행한다.
   * slave node 에 git 이 설치되어 있지 않다면, 에러가 발생할 수 있다. `sudo apt-get install git --yes` 로 git 을 설치한다.
   * jenkins 에서 사용할 JDK, Grails 등이 slave node 에서 자동으로 설치된다.
+
+## Grails and Jenkins
+
+* 가상서버의 메모리를 8GB 로 할당한 경우, Grails Build 작업을 4개 이상 실행하면, 메모리 부족으로 작업이 정상적으로 실행되지 않는다. Grails Build 과정에서 Java 프로세스가 RSS 2.5GB 이상 사용하는 상태를 종종 확인할 수 있다. 8GB 서버 기준으로 최대 3개 작업을 동시에 실행하도록 설정한다.
+
