@@ -81,3 +81,18 @@ violations 플러그인 홈페이지나 문서에서 친절한 설정방법을 �
   * common - Grails 의 module 이름  
     common/grails-app/, common/src/ 과 같은 경로에 실제 소스코드가 위치한다.
 
+## Slave Instances
+
+slave 노드를 추가로 구성한다.
+* http://systemscitizen.com/2014/05/02/ubuntu-jenkins-slave-using-ssh/
+
+* 새로운 VM 인스턴스를 생성한다.
+  * slave node 에는 jenkins 를 apt-get 으로 설치하지 않는다.
+  * JDK 를 설치한다.
+* /etc/group, /etc/passwd 의 마지막 그룹, 계정의 GID, UID 를 확인한다.
+  * 이번 서버의 경우, ntp group 이 GID 111, UID 106 이다.
+  * jenkin 를 설치하는 경우, 다음과 같은 계정이 만들어진다.  
+```jenkins:x:107:112:Jenkins,,,:/var/lib/jenkins:/bin/bash```
+* sudo groupadd -g 112 jenkins
+* sudo useradd -g 112 
+
