@@ -114,4 +114,10 @@ slave 노드를 추가로 구성한다.
 ## Grails and Jenkins
 
 * 가상서버의 메모리를 8GB 로 할당한 경우, Grails Build 작업을 4개 이상 실행하면, 메모리 부족으로 작업이 정상적으로 실행되지 않는다. Grails Build 과정에서 Java 프로세스가 RSS 2.5GB 이상 사용하는 상태를 종종 확인할 수 있다. 8GB 서버 기준으로 최대 3개 작업을 동시에 실행하도록 설정한다.
+* best practice to estimate java heap size
+  * http://www.mkyong.com/java/find-out-your-java-heap-memory-size/
+  * http://docs.oracle.com/cd/E15523_01/web.1111/e13814/jvm_tuning.htm#PERFM150
+* 아래와 같이 최소 heap size 를 줄이면, 실행 도중 최대 메모리가 1.6GB 정도로 줄어든다.  
+  `JAVA_OPTS=-server -noverify  -Xms512M -Xmx4G -XX:+UseParallelGC`
+* java heap size 의 적절한 설정값을 알아내기 위해 충분한 테스트가 필요하다.
 
