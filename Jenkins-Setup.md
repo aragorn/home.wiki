@@ -95,3 +95,5 @@ slave 노드를 추가로 구성한다.
    `jenkins:x:107:112:Jenkins,,,:/var/lib/jenkins:/bin/bash`
 * `sudo groupadd -g 112 jenkins`
 * `sudo useradd -u 107 -g 112 -c Jenkins -m -d /var/lib/jenkins -s /bin/bash jenkins`
+* `su - jenkins`
+* .ssh/authorized_keys 에 master 노드 jenkins 계정의 ssh public key 를 복사해서 넣는다.
