@@ -93,6 +93,5 @@ slave 노드를 추가로 구성한다.
   * 이번 서버의 경우, ntp group 이 GID 111, UID 106 이다.
   * jenkin 를 설치하는 경우, 다음과 같은 계정이 만들어진다.  
    `jenkins:x:107:112:Jenkins,,,:/var/lib/jenkins:/bin/bash`
-* sudo groupadd -g 112 jenkins
-* sudo useradd -g 112 
-
+* `sudo groupadd -g 112 jenkins`
+* `sudo useradd -u 107 -g 112 -c Jenkins -m -d /var/lib/jenkins -s /bin/bash jenkins`
