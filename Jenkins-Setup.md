@@ -98,4 +98,8 @@ slave 노드를 추가로 구성한다.
 * `su - jenkins`
 * .ssh/authorized_keys 에 master 노드 jenkins 계정의 ssh public key 를 복사해서 넣는다.
 * master node 의 jenkins 계정에서 slave node 로 ssh 연결되는지 확인한다. 인증 없이 연결되어야 한다.
+* master node 의 젠킨스 웹인터페이스에서 slave node 를 구성한다.
+  * Credential 설정에 주의해야 한다. Credential 설정을 생성할 때, Username 지정을 주의해야 한다.  
+  Kind 는 SSH Username with private key, Scope 은 Global, Username 은 jenkins, Private Key 는 From the Jenkins master ~/.ssh 를 선택한다. Username 을 jenkins@hostname 으로 지정하면 master node 에서 slave node 로 연결되지 않게 된다.
+
 
