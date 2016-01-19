@@ -1,5 +1,8 @@
 ## installation
 
+* setup an ubuntu server
+  * JDK
+  * git
 * install jenkins on ubuntu server  
   https://www.rosehosting.com/blog/install-jenkins-on-an-ubuntu-14-04-vps/
 * setup ldap configuration
