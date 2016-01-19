@@ -97,3 +97,5 @@ slave 노드를 추가로 구성한다.
 * `sudo useradd -u 107 -g 112 -c Jenkins -m -d /var/lib/jenkins -s /bin/bash jenkins`
 * `su - jenkins`
 * .ssh/authorized_keys 에 master 노드 jenkins 계정의 ssh public key 를 복사해서 넣는다.
+* master node 의 jenkins 계정에서 slave node 로 ssh 연결되는지 확인한다. 인증 없이 연결되어야 한다.
+
