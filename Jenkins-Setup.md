@@ -9,13 +9,16 @@
 
 ## plugins
 
+기본 plugin 에 추가하여 설치하는 플러그인
 * Git plugin
 * Cron Column Plugin
-* Build Pipeline Plugin
-  * Delivery Pipeline Plugin ?
 * Grails plugin
 * user build vars plugin
 * inheritance-plugin
+
+사용할 것인지 여부를 잘 모르겠다...
+* Build Pipeline Plugin ?
+  * Delivery Pipeline Plugin ?
 
 ### HTTP Proxy 설정
 
