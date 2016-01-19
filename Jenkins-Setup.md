@@ -1,6 +1,6 @@
 ## installation
 
-* setup an ubuntu server
+* setup an [[Ubuntu Server]]
   * JDK
   * git
 * install jenkins on ubuntu server  
