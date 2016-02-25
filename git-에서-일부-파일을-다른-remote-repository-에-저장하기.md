@@ -8,7 +8,7 @@
 buy repository 의 일부 파일은 feature/grails3 브랜치에서 수정하고 있다. grails-exploration repository 의 일부 파일은 master 브랜치에 반영되기를 바란다.
 
 * 먼저 buy feature/grails3 브랜치를 clone 한다.
-```
+  ```
 $ cd src/grails3
 $ git clone https://github.daumkakao.com/KakaoBuy/buy.git grails3
 $ cd grails3
