@@ -1,7 +1,7 @@
 * http://stackoverflow.com/questions/13479763/how-to-push-a-single-file-in-a-subdirectory-to-github-not-master
 * http://stackoverflow.com/questions/1384325/in-git-is-there-a-simple-way-of-introducing-an-unrelated-branch-to-a-repository
 
-=== 상황 1
+### 상황 1
 
 사내 github 의 buy project 의 일부 파일을 github.com/aragorn/grails-exploration 에 동시에 commit/push 하고 싶다. 즉, 일부 파일을 서로 다른 두 원격 repository 에 push 하고 싶은 것이다.
 
@@ -21,4 +21,15 @@ $
 ```
 
 $ git checkout --orphan github
-
+$ git rm -rf .
+$ git add remote github https://github.com/aragorn/grails-exploration.git
+$ git remote show github
+* remote github
+  Fetch URL: https://github.com/aragorn/grails-exploration.git
+  Push  URL: https://github.com/aragorn/grails-exploration.git
+  HEAD branch: master
+  Remote branch:
+    master new (next fetch will store in remotes/github)
+  Local ref configured for 'git push':
+    master pushes to master (local out of date)
+$ 
