@@ -20,13 +20,16 @@ nothing to commit, working directory clean
 $ 
 ```
 
+```
 $ git checkout --orphan grails-exploration
 $ git rm -rf .
 $ mkdir upload
 $ cp ~/src/KakaoBuy/buy/upgrade/common3 upload/
 $ git add upload
 $ git commit -m'initial commit'
+```
 
+```
 $ git remote add github https://github.com/aragorn/grails-exploration.git
 $ git remote show github
 * remote github
@@ -37,4 +40,11 @@ $ git remote show github
     master new (next fetch will store in remotes/github)
   Local ref configured for 'git push':
     master pushes to master (local out of date)
+$ git branch --set-upstream-to=github/master grails-exploration
+Branch grails-exploration set up to track remote branch master from github.
+$ git pull
+Already up-to-date!
+Merge made by the 'recursive' strategy.
 $ 
+```
+
