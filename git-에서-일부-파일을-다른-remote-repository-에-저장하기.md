@@ -20,7 +20,7 @@ nothing to commit, working directory clean
 $ 
 ```
 
-orphan branch 를 생성한다. orphan branch 는 
+orphan branch 를 생성한다.
 * What is an orphan branch?
   * http://stackoverflow.com/questions/1384325/in-git-is-there-a-simple-way-of-introducing-an-unrelated-branch-to-a-repository
   * https://git-scm.com/docs/git-checkout
