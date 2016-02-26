@@ -45,6 +45,15 @@ Branch grails-exploration set up to track remote branch master from github.
 $ git pull
 Already up-to-date!
 Merge made by the 'recursive' strategy.
+$ git push --set-upstream github grails-exploration:master
+Counting objects: 5, done.
+Delta compression using up to 8 threads.
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (5/5), 903 bytes | 0 bytes/s, done.
+Total 5 (delta 1), reused 1 (delta 0)
+To https://github.com/aragorn/grails-exploration.git
+   ec444e0..cb80188  grails-exploration -> master
+Branch grails-exploration set up to track remote branch master from github.
 $ 
 ```
 
