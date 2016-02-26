@@ -37,6 +37,7 @@ $ git add upload
 $ git commit -m'initial commit'
 ```
 
+생성한 orphan branch 의 remote repository 에 외부의 github 을 연결한다. pull, push 과정을 거쳐 동기화한다.
 ```
 $ git remote add github https://github.com/aragorn/grails-exploration.git
 $ git remote show github
