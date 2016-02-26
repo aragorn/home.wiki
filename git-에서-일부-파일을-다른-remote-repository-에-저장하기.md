@@ -1,13 +1,14 @@
 * http://stackoverflow.com/questions/13479763/how-to-push-a-single-file-in-a-subdirectory-to-github-not-master
 * http://stackoverflow.com/questions/1384325/in-git-is-there-a-simple-way-of-introducing-an-unrelated-branch-to-a-repository
 
-### 상황 1
+## 상황 1
 
 사내 github 의 buy project 의 일부 파일을 github.com/aragorn/grails-exploration 에 동시에 commit/push 하고 싶다. 즉, 일부 파일을 서로 다른 두 원격 repository 에 push 하고 싶은 것이다.
 
 buy repository 의 일부 파일은 feature/grails3 브랜치에서 수정하고 있다. grails-exploration repository 의 일부 파일은 master 브랜치에 반영되기를 바란다.
 
-먼저 buy feature/grails3 브랜치를 clone 한다. 
+### 먼저 buy feature/grails3 브랜치를 clone 한다. 
+
 ```
 $ cd src/grails3
 $ git clone https://github.daumkakao.com/KakaoBuy/buy.git grails3
@@ -20,7 +21,8 @@ nothing to commit, working directory clean
 $ 
 ```
 
-orphan branch 를 생성한다.
+### orphan branch 를 생성한다.
+
 * What is an orphan branch?
   * http://stackoverflow.com/questions/1384325/in-git-is-there-a-simple-way-of-introducing-an-unrelated-branch-to-a-repository
   * https://git-scm.com/docs/git-checkout
@@ -37,7 +39,9 @@ $ git add upload
 $ git commit -m'initial commit'
 ```
 
-생성한 orphan branch 의 remote repository 에 외부의 github 을 연결한다. pull, push 과정을 거쳐 동기화한다.
+### 생성한 orphan branch 의 remote repository 에 외부의 github 을 연결한다.
+
+pull, push 과정을 거쳐 동기화한다.
 * http://stackoverflow.com/questions/520650/make-an-existing-git-branch-track-a-remote-branch
 
 ```
