@@ -20,9 +20,14 @@ nothing to commit, working directory clean
 $ 
 ```
 
-$ git checkout --orphan github
+$ git checkout --orphan grails-exploration
 $ git rm -rf .
-$ git add remote github https://github.com/aragorn/grails-exploration.git
+$ mkdir upload
+$ cp ~/src/KakaoBuy/buy/upgrade/common3 upload/
+$ git add upload
+$ git commit -m'initial commit'
+
+$ git remote add github https://github.com/aragorn/grails-exploration.git
 $ git remote show github
 * remote github
   Fetch URL: https://github.com/aragorn/grails-exploration.git
