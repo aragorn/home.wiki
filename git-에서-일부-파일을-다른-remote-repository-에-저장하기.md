@@ -55,5 +55,21 @@ To https://github.com/aragorn/grails-exploration.git
    ec444e0..cb80188  grails-exploration -> master
 Branch grails-exploration set up to track remote branch master from github.
 $ 
+$ git remote show github
+* remote github
+  Fetch URL: https://github.com/aragorn/grails-exploration.git
+  Push  URL: https://github.com/aragorn/grails-exploration.git
+  HEAD branch: master
+  Remote branch:
+    master tracked
+  Local branch configured for 'git pull':
+    grails-exploration merges with remote master
+  Local ref configured for 'git push':
+    master pushes to master (local out of date)
+$ git push --set-upstream github grails-exploration:master
+Branch grails-exploration set up to track remote branch master from github.
+Everything up-to-date
+$ 
+$ 
 ```
 
