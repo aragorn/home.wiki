@@ -20,6 +20,13 @@ nothing to commit, working directory clean
 $ 
 ```
 
+orphan branch 를 생성한다. orphan branch 는 
+* what is an orphan branch?
+  * http://stackoverflow.com/questions/1384325/in-git-is-there-a-simple-way-of-introducing-an-unrelated-branch-to-a-repository
+  * https://git-scm.com/docs/git-checkout
+> This can be useful when you want to publish the tree from a commit without exposing its full history. You might want to do this to publish an open source branch of a project whose current tree is "clean", but whose full history contains proprietary or otherwise encumbered bits of code.
+
+
 ```
 $ git checkout --orphan grails-exploration
 $ git rm -rf .
@@ -72,4 +79,3 @@ Everything up-to-date
 $ 
 $ 
 ```
-
