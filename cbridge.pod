@@ -6,7 +6,7 @@ cbridge - bridge tool according to ConvBridge interface
 
 =head1 SOURCE
 
-L<https://github.com/aragorn/work/blob/master/bin/cbridge>
+L<https://github.com/aragorn/home/blob/master/bin/cbridge>
 
 =head1 SYNOPSIS
 
