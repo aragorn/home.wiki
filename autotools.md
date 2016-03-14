@@ -86,7 +86,7 @@ http://www.gnu.org/software/automake/manual/html_node/DESTDIR.html
 * `tar -C ...`
   * <del>앞에 링크한 레퍼런스의 문서( http://autotoolset.sourceforge.net/tutorial.html#Making-a-binary-distribution )에서 tar 명령을 사용하는데 오류가 있다. </del>
   * <del>`tar -C ... -cvf blah.tar` 라고 된 부분에서 마지막에 현재디렉토리를 가리키는 . 를 추가해야 한다. </del>
-  * `tar -C ...` 를 사용할 때, tar로 묶을 디렉토리를 . 로 지정하는 것보다, 개별 파일의 이름을 나열하는 것이 좋다.
+  * `tar -C ...` 를 사용할 때, tar로 묶을 디렉토리를 . 로 지정하는 것보다, 개별 파일의 이름을 나열하는 것이 좋다.  
     ```
 tar -C ... -cvf blah.tar `cat files.lst`
     ```
