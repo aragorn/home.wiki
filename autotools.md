@@ -11,7 +11,8 @@
 
 #### automake 기반으로 문서를 설치하려는 경우
 
-automake
+##### automake
+
 ```automake
 # Here we defines `docdir' for automake 1.9.6.
 # Automake 1.10 or later defines docdir by default.
@@ -21,7 +22,8 @@ noinst_DATA = COPYING
 dist_doc_DATA = COPYING
 ```
 
-`Error: Makefile.am:5: `dist_doc_DATA' is used but `docdir' is undefined`
+##### 에러가 발생하는 경우 - `Error: Makefile.am:5: `dist_doc_DATA' is used but `docdir' is undefined`
+
 ```
 $ ./buildconf
 + trap 'rm -f aclocal.m4 ; exit 0' 1 2 3 13 15
@@ -39,12 +41,14 @@ Makefile.am:5: `dist_doc_DATA' is used but `docdir' is undefined
 
 #### rpm spec 에서 문서파일을 지정하려 설치하려는 경우
 
-automake
+##### automake
+
 ```automake
 noinst_DATA = COPYING
 ```
 
-rpm spec
+##### rpm spec
+
 ```SPEC
 ....
 %files
