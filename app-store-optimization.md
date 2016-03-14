@@ -27,7 +27,7 @@ https://en.wikipedia.org/wiki/App_store_optimization
 
 https://www.apptweak.com/learn/apple-changes-the-appstore-algorithm-everything-you-need-to-know September 2, 2013
 
-> * Reputation comes first
+> ## Reputation comes first
 
 > Apple recently changed the App Store algorithms to push forward the best apps instead of the “most popular” apps.
 > ....
