@@ -22,7 +22,7 @@ noinst_DATA = COPYING
 dist_doc_DATA = COPYING
 ```
 
-##### 에러가 발생하는 경우 - `Error: Makefile.am:5: `dist_doc_DATA' is used but `docdir' is undefined`
+##### 에러가 발생하는 경우 - `Makefile.am:5: `dist_doc_DATA' is used but `docdir' is undefined`
 
 ```
 $ ./buildconf
@@ -71,7 +71,6 @@ noinst_DATA = COPYING
 
 * http://autotoolset.sourceforge.net/tutorial.html#Making-a-binary-distribution
 * http://www.gnu.org/software/automake/manual/html_node/DESTDIR.html  
-
 > http://www.gnu.org/software/automake/manual/html_node/DESTDIR.html
 > ... the DESTDIR should be set to the __absolute name of a directory__ into which the installation will be diverted.
 > Using `cat ../files.lst` instead of ‘.’ as argument for tar avoids entries for each subdirectory in the archive: we would not like tar to restore the modification time of /, /usr/, etc.
