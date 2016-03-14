@@ -47,6 +47,7 @@ https://blog.kissmetrics.com/app-store-optimization/ Jun 24, 2013 ??
 > * Title – The keyword placed in the title should be the one with the heaviest search traffic. Spend time researching which keyword that is, because changing your title often to include different keywords can be detrimental. As your app begins to rank higher and gain more reviews, news of your app will begin to spread by word of mouth. Changing the title can make it difficult for word to spread about your app.
 > * Keywords – To improve your search rankings, you need to know which keywords are relevant and used most often by your target audience. It is helpful to monitor competitors in order to realize how you compare week to week.
 In addition to being the most important factors for ASO, the fact that the title and keywords can be modified easily means that you can regularly optimize them.
+
 > ### Secondary Factors:
 > * Total # of Downloads – Your number of downloads are extremely important to ASO, but you don’t have complete control over them.
 > * Ratings and Reviews – Also important and difficult to control. However, there are ways to incentivize happy users to rate and review.
