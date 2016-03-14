@@ -78,6 +78,7 @@ branch merge 과정에서 conflict 가 발생한 경우, 다음과 같은 충돌
 SourceTree 에 함께 배포되는 External Merge Tool 을 이용하면 소스파일을 편리하게 비교할 수 있습니다.
 
 1. SourceTree 에서 branch merge 를 시도할 때, Conflict 가 발생한 소스파일을 선택한 후, Actions -> Resolve Conflict -> Launch External Merge Tool 을 선택합니다.
+  * ![Launch External Merge Tool](https://raw.githubusercontent.com/aragorn/home/master/images/filemerge_1.png)
 
 2. FileMerge 라는 외부 툴이 실행되며, 파일을 비교할 수 있습니다. 파일 비교창의 내용을 간단히 설명하면 아래와 같습니다.
   * 왼쪽 상단에는 현재 작업 중인 branch 의 소스파일을 보여줍니다.
