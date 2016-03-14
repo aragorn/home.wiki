@@ -9,5 +9,6 @@ Welcome to the home wiki!
 
 ## bash
 
-* [[bash - mutex]]
+* [[bash mutex]] - bash script 에서 mutex 또는 semaphore 를 이용하려면 어떻게 하는 것이 좋을지?
+
 
