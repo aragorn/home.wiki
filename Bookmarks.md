@@ -118,7 +118,7 @@ https://sites.google.com/site/murmurhash/
 * Making AJAX Applications Crawlable
   * Hash fragment - https://developers.google.com/webmasters/ajax-crawling/docs/specification?csw=1
 
-> Traditionally, hash fragments (that is, everything after # in the URL) have been used to indicate one portion of a static HTML document. By contrast, AJAX applications often use hash fragments in another function, namely to indicate state. For example, when a user navigates to the URL http://www.example.com/ajax.html#key1=value1&key2=value2, the AJAX application will parse the hash fragment and move the application to the "key1=value1&key2=value2" state. This is similar in spirit to moving to a portion of a static document, that is, the traditional use of hash fragments. History (the back button) in AJAX applications is generally handled with these hash fragments as well. Why are hash fragments used in this way? While the same effect could often be achieved with query parameters (for example, ?key1=value1&key2=value2), hash fragments have the advantage that in and of themselves, they do not incur an HTTP request and thus no round-trip from the browser to the server and back. In other words, when navigating from www.example.com/ajax.html to www.example.com/ajax.html#key1=value1&key2=value2, the web application moves to the state key1=value1&key2=value2 without a full page refresh. As such, hash fragments are an important tool in making AJAX applications fast and responsive. Importantly, however, hash fragments are not part of HTTP requests (and as a result they are not sent to the server), which is why our approach must handle them in a new way. See RFC 3986 for more details on hash fragments.
+> Traditionally, hash fragments (that is, everything after # in the URL) have been used to indicate one portion of a static HTML document. By contrast, AJAX applications often use hash fragments in another function, namely to indicate state. For example, when a user navigates to the URL `http://www.example.com/ajax.html#key1=value1&key2=value2`, the AJAX application will parse the hash fragment and move the application to the "key1=value1&key2=value2" state. This is similar in spirit to moving to a portion of a static document, that is, the traditional use of hash fragments. History (the back button) in AJAX applications is generally handled with these hash fragments as well. Why are hash fragments used in this way? While the same effect could often be achieved with query parameters (for example, `?key1=value1&key2=value2`), hash fragments have the advantage that in and of themselves, they do not incur an HTTP request and thus no round-trip from the browser to the server and back. In other words, when navigating from `www.example.com/ajax.html` to `www.example.com/ajax.html#key1=value1&key2=value2`, the web application moves to the state `key1=value1&key2=value2` without a full page refresh. As such, hash fragments are an important tool in making AJAX applications fast and responsive. Importantly, however, hash fragments are not part of HTTP requests (and as a result they are not sent to the server), which is why our approach must handle them in a new way. See RFC 3986 for more details on hash fragments.
 
 
 #### contents syndication protocol
@@ -132,6 +132,7 @@ https://sites.google.com/site/murmurhash/
 #### Lectures
 
 * http://cs.nyu.edu/courses/spring11/G22.2580-001/
+
 > We will discuss the design of a Web search engine and the extraction of information off the Web. Topics include 
 > Web crawlers. 
 > Database design. 
@@ -201,6 +202,7 @@ https://sites.google.com/site/murmurhash/
   * 한국저작권위원회 https://www.copyright.or.kr/info/ground_view.do?bd_seq=6229&cPage=86 
 
 > 지금까지 살펴본 바와 같이 검색엔진을 통한 “링크 문제”는 저작권 관련 문제에 있어서 중요한 이슈중 하나임에는 틀림이 없다. 특히 썸네일 이미지의 사용은 우리나라에서도 문제가 되었었다. 그러나 썸네일 이미지에 대해 우리 대법원은 썸네일 판결10)을 통해서 
+> 
 > 1 검색사이트에 썸네일 이미지의 형태로 게시된 공소외인의 사진작품들은 공소외인의 개인 홈페이지에서 이미 공표된 것인 점, 
 > 2 피고인 회사가 썸네일 이미지를 제공한 주요한 목적은 상업적인 성격은 간접적이고 부차적인 것에 불과한 점, 
 > 3 썸네일 이미지는 일반 사진작품의 심미적이고 예술적인 목적을 가지고 있지 않고 사진의 본질적인 면에 서 사용한 것으로는 보기 어려운 점, 
