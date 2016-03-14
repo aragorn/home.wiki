@@ -10,7 +10,7 @@ Welcome to the home wiki!
 ## bash
 
 * [[bash mutex]] - bash script 에서 mutex 또는 semaphore 를 이용하려면 어떻게 하는 것이 좋을지?
-* [[bash add_user]]
+* [[bash add_user]] - 리눅스 시스템 계정을 일괄 생성하기
 
 ## 참고할 메모
 
