@@ -4,7 +4,7 @@
 * example
  * java -jar ~/svn-migration-scripts.jar create-disk-image 15 GitMigration
  * prepare authors.txt
- * git svn clone --trunk=/dha_dic/trunk --branches=/dha_dic/branches --authors-file=authors.txt --username=ssdbuilder http://source.daumcorp.com/private/dha dha_dic
+ * git svn clone --trunk=/myproject/trunk --branches=/myproject/branches --authors-file=authors.txt --username=aragorn http://subversion.company.com/private/myproject myproject
  * git push -u origin --all
 
    ```
