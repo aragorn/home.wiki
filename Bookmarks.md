@@ -178,6 +178,7 @@ https://sites.google.com/site/murmurhash/
 > * Have anchor text that is similar to the driving query;
 > * Have some of the query terms within the URL itself; or
 > * Have a short link distance to a page that is known to be hot.
+> 
 > With a good ordering strategy, it seems to be possible to build crawlers that can rather quickly obtain a significant portion of the hot pages. This can be extremely useful when we are trying to crawl large portions of the Web, when are resources are limited, or when we need to revisit pages often to detect changes.
 
 
@@ -189,40 +190,59 @@ https://sites.google.com/site/murmurhash/
 
 ### Robots Exclusion Standard
 
-http://en.wikipedia.org/wiki/Robots_Exclusion_Standard
-http://en.wikipedia.org/wiki/Sitemaps
-웹로봇의 정의
-오프라인 브라우저와 무슨 차이? 
-수집과 검색 노출의 차이
-저작권 이슈
-검색결과에 노출하는 경우, 저작권자의 허락이나 동의가 있어야 하나?
-검색엔진과 저작권제도, 2008년 제34호, 한국저작권위원회 https://www.copyright.or.kr/info/ground_view.do?bd_seq=6229&cPage=86 
-지금까지 살펴본 바와 같이 검색엔진을 통한 “링크 문제”는 저작권 관련 문제에 있어서 중요한 이슈중 하나임에는 틀림이 없다. 특히 썸네일 이미지의 사용은 우리나라에서도 문제가 되었었다. 그러나 썸네일 이미지에 대해 우리 대법원은 썸네일 판결10)을 통해서 1 검색사이트에 썸네일 이미지의 형태로 게시된 공소외인의 사진작품들은 공소외인의 개인 홈페이지에서 이미 공표된 것인 점, 2 피고인 회사가 썸네일 이미지를 제공한 주 요한 목적은 상업적인 성격은 간접적이고 부차적인 것에 불과한 점, 3 썸네일 이미지는 일반 사진작품의 심미적이고 예술적인 목적을 가지고 있지 않고 사진의 본질적인 면에 서 사용한 것으로는 보기 어려운 점, 4 썸네일이미지를 게시한 것이 공소외인의 작품사 진에 대한 수요를 대체한다거나 공소외인의 사진 저작물에 대한 저작권침해의 가능성을 높이는 것으로 보기는 어려운 점, 5 이미지 검색을 이용하는 사용자들도 썸네일 이미지 를 작품사진으로 감상하기보다는 이미지와 관련된 사이트를 찾아가는 통로로 인식할 가 능성이 높은 점 및 썸네일 이미지의 사용은 검색사이트를 이용하는 사용자들에게 보다 완결된 정보를 제공하기 위한 공익적 측면이 강한 점 등을 이유로 썸네일의 사용은 정 당한 범위안에서 공정한 관행에 합치되게 사용한 것이고 판시하였다. 
-10) 대법원 2006.2.9. 선고 2005도7793 판결
-http://googleblog.blogspot.kr/2007/02/robots-exclusion-protocol.html
-https://developers.google.com/webmasters/control-crawl-index/docs/robots_txt
-도메인
-한글 도메인 관련 : IDN
-Coding Style
-생략
-Documentation
-프로그램, 소스코드에 대한 문서는 1) 코드 파일 내 내장하는 방법을 우선적으로 선택하고, 2) 곤란한 경우, 별도 위키 문서로 작성합니다.
-문서를 작성할 때에는 일반적인 오픈소스 프로그램의 문서 수준에 준하여 작성합니다.
-Python - pydoc
-Perl - perlpod, the Plain Old Documentation format
-ex1 - http://search.cpan.org/~codechild/XML-Bare/Bare.pm
-ex2 - http://search.cpan.org/~mattp/Test-WWW-Selenium/lib/WWW/Selenium.pm
-example
-Yet Another Trie
-Web Redering
-http://en.wikipedia.org/wiki/Web_browser_engine
-http://phantomjs.org/
-PhantomJS is a headless WebKit scriptable with a JavaScript API. It has fast and native support for various web standards: DOM handling, CSS selector, JSON, Canvas, and SVG.
-Selenium http://docs.seleniumhq.org/ 
-Selenium automates browsers. That's it. What you do with that power is entirely up to you. Primarily it is for automating web applications for testing purposes, but is certainly not limited to just that. Boring web-based administration tasks can (and should!) also be automated as well.
-Python selenium binding http://selenium.googlecode.com/git/docs/api/py/index.html
-Perl Selenium Binding http://search.cpan.org/~mattp/Test-WWW-Selenium-1.36/lib/WWW/Selenium.pm
-Webkit Perl Binding 에 대한 소개자료, html presentation http://potyl.github.io/Talk-WebKit-Perl/ - 화살표 키로 화면 넘기면 됩니다.
-아이디어
-몇가지 자료조사를 해 본 바로는 phantomjs 가 간단하고 사용하기 편리해 보인다. 임의의 javascript code를 실행하기도 편리하고, python, perl 등 여러 개발언어에서 binding 을 지원하는 장점도 있다. 우분투 ?? 버전에서 phantomjs 1.4.0+dfsg-1 버전이 바이너리 패키지로 제공된다. --김정겸, 2013-08-22
+* http://en.wikipedia.org/wiki/Robots_Exclusion_Standard
+* http://en.wikipedia.org/wiki/Sitemaps
+* 웹로봇의 정의
+  * 오프라인 브라우저와 무슨 차이? 
+  * 수집과 검색 노출의 차이
+* 저작권 이슈
+  * 검색결과에 노출하는 경우, 저작권자의 허락이나 동의가 있어야 하나?
+* 검색엔진과 저작권제도, 2008년 제34호
+  * 한국저작권위원회 https://www.copyright.or.kr/info/ground_view.do?bd_seq=6229&cPage=86 
 
+> 지금까지 살펴본 바와 같이 검색엔진을 통한 “링크 문제”는 저작권 관련 문제에 있어서 중요한 이슈중 하나임에는 틀림이 없다. 특히 썸네일 이미지의 사용은 우리나라에서도 문제가 되었었다. 그러나 썸네일 이미지에 대해 우리 대법원은 썸네일 판결10)을 통해서 
+> 1. 검색사이트에 썸네일 이미지의 형태로 게시된 공소외인의 사진작품들은 공소외인의 개인 홈페이지에서 이미 공표된 것인 점, 
+> 2. 피고인 회사가 썸네일 이미지를 제공한 주요한 목적은 상업적인 성격은 간접적이고 부차적인 것에 불과한 점, 
+> 3. 썸네일 이미지는 일반 사진작품의 심미적이고 예술적인 목적을 가지고 있지 않고 사진의 본질적인 면에 서 사용한 것으로는 보기 어려운 점, 
+> 4. 썸네일이미지를 게시한 것이 공소외인의 작품사 진에 대한 수요를 대체한다거나 공소외인의 사진 저작물에 대한 저작권침해의 가능성을 높이는 것으로 보기는 어려운 점, 
+> 5. 이미지 검색을 이용하는 사용자들도 썸네일 이미지 를 작품사진으로 감상하기보다는 이미지와 관련된 사이트를 찾아가는 통로로 인식할 가능성이 높은 점 및 썸네일 이미지의 사용은 검색사이트를 이용하는 사용자들에게 보다 완결된 정보를 제공하기 위한 공익적 측면이 강한 점 
+> 
+> 등을 이유로 썸네일의 사용은 정 당한 범위안에서 공정한 관행에 합치되게 사용한 것이고 판시하였다. 
+> 
+> 10) 대법원 2006.2.9. 선고 2005도7793 판결
+
+* http://googleblog.blogspot.kr/2007/02/robots-exclusion-protocol.html
+* https://developers.google.com/webmasters/control-crawl-index/docs/robots_txt
+
+### 도메인
+
+* 한글 도메인 관련 : IDN
+  * http://en.wikipedia.org/wiki/Internationalized_domain_name
+
+### Coding Style
+
+* 생략
+
+### Documentation
+
+* 프로그램, 소스코드에 대한 문서는 1) 코드 파일 내 내장하는 방법을 우선적으로 선택하고, 2) 곤란한 경우, 별도 위키 문서로 작성합니다.
+* 문서를 작성할 때에는 일반적인 오픈소스 프로그램의 문서 수준에 준하여 작성합니다.
+* Python - pydoc
+* Perl - perlpod, the Plain Old Documentation format
+  * ex1 - http://search.cpan.org/~codechild/XML-Bare/Bare.pm
+  * ex2 - http://search.cpan.org/~mattp/Test-WWW-Selenium/lib/WWW/Selenium.pm
+
+### Web Redering
+
+* http://en.wikipedia.org/wiki/Web_browser_engine
+* http://phantomjs.org/
+  * PhantomJS is a headless WebKit scriptable with a JavaScript API. It has fast and native support for various web standards: DOM handling, CSS selector, JSON, Canvas, and SVG.
+* Selenium http://docs.seleniumhq.org/ 
+  * Selenium automates browsers. That's it. What you do with that power is entirely up to you. Primarily it is for automating web applications for testing purposes, but is certainly not limited to just that. Boring web-based administration tasks can (and should!) also be automated as well.
+* Python selenium binding http://selenium.googlecode.com/git/docs/api/py/index.html
+* Perl Selenium Binding http://search.cpan.org/~mattp/Test-WWW-Selenium-1.36/lib/WWW/Selenium.pm
+* Webkit Perl Binding 에 대한 소개자료, html presentation http://potyl.github.io/Talk-WebKit-Perl/ - 화살표 키로 화면 넘기면 됩니다.
+
+#### 아이디어
+
+* 몇가지 자료조사를 해 본 바로는 phantomjs 가 간단하고 사용하기 편리해 보인다. 임의의 javascript code를 실행하기도 편리하고, python, perl 등 여러 개발언어에서 binding 을 지원하는 장점도 있다. 우분투 ?? 버전에서 phantomjs 1.4.0+dfsg-1 버전이 바이너리 패키지로 제공된다. --김정겸, 2013-08-22
