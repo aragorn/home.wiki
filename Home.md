@@ -14,4 +14,5 @@ Welcome to the home wiki!
 ## 참고할 메모
 
 * [[apache portable runtime]]
-* 
+* [[app store optimization]]
+
