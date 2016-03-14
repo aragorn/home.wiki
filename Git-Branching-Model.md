@@ -99,7 +99,7 @@ SourceTree 에 함께 배포되는 External Merge Tool 을 이용하면 소스�
 ### sandbox, alpha 브랜치를 따로 관리하는 장점이 무엇인가요?
 
 * 여러 개발자가 서로 다른 릴리즈 일정으로 개발 작업을 진행할 때, feature 브랜치를 가능하면 자주 merge 하여 코드 테스트, QA 테스트를 진행하고자 합니다. 이때 코드의 충돌이 없는지 자주 머지하고 테스트 스테이지에 배포하여 테스트하기 위해 사용하는 브랜치가 sandbox, alpha 브랜치입니다.
-# 서로 독립적으로 개발하는 feature 를 테스트 스테이지에서 통합 테스트를 원활히 수행하는 것이 sandbox, alpha 브랜치를 관리하는 용도입니다. 한마디로 표현하면, Continuous Integration 을 branch 이며, alpha, sandbox 에서 feature branch 들을 병합하는 과정이 Continuous Integration 그 자체입니다.
+* 서로 독립적으로 개발하는 feature 를 테스트 스테이지에서 통합 테스트를 원활히 수행하는 것이 sandbox, alpha 브랜치를 관리하는 용도입니다. 한마디로 표현하면, Continuous Integration 을 branch 이며, alpha, sandbox 에서 feature branch 들을 병합하는 과정이 Continuous Integration 그 자체입니다.
 
 ## 구매하기 개발 관례
 
