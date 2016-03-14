@@ -1,5 +1,3 @@
-### note
-
 #### apr_pools.h is NOT thread safe
 
 http://apr.apache.org/docs/apr/1.5/apr__pools_8h.html
