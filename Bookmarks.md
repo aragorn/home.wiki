@@ -3,7 +3,7 @@
   http://www.ibm.com/developerworks/library/j-ts1/
 * Counting Queries per Request with Hibernate and Spring
   http://knes1.github.io/blog/2015/2015-07-08-counting-queries-per-request-with-hibernate-and-spring.html
-* JVM Garbage Collection
+* JVM Garbage Collection  
   http://yckwon2nd.blogspot.kr/2014/04/garbage-collection.html?m=1
 
 ### 정리 안 됨 2
