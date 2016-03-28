@@ -6,7 +6,35 @@
 
 ### 문서 단위로 유사 중복을 판별하는 방법
 
-텍스트로 구성된 문서에서 유사 중복을 판별하는 방법으로 여러가지가 알고리즘이 있다.
+텍스트로 구성된 문서에서 유사 중복을 판별하는 방법으로 여러가지가 알고리즘이 있다. 이 가운데, 먼저 한 쌍의 문서가 주어졌을 때, 이 문서의 유사 중복 여부를 높은 Precision, Recall 을 보장하는 알고리즘을 구현한다.
+
+일반적으로 문서를 단어 단위로 구분하여 [Bag of Words](https://en.wikipedia.org/wiki/Bag-of-words_model) 를 구성하는 방법이 있는데, 이는 문장 내의 단어 구성이 유사하면, 실질적으로 상당히 다른 문장이더라도 유사도가 높게 측정되는 제약이 있다.
+
+표절, 스크랩, 일부 단어를 대체하는 어뷰징 포스팅, 미러링 페이지 등 실질적으로 문장 구성이 거의 유사한 텍스트의 중복을 판별하는 방법으로는 어절 단위의 Shingle 을 사용하는 것이 적당하다. 한국어 텍스트를 기준으로 실험한 결과, 문장부호를 제거한 어절 단위 Trigram Shingle 을 사용하는 경우, 정확율과 재현율이 모두 높게 나오는 결과를 얻을 수 있었다.
+
+어절 단위 Trigram Shingle 을 적용하는 경우, 문서 내에서 개별 feature 는 Trigram Shingle 을 사용하고, 유사도는 이 feature들을 대상으로 [Jaccard similarity coefficient](https://en.wikipedia.org/wiki/Jaccard_index)를 계산하는 방법으로 좋은 결과를 얻을 수 있다.
+
+Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하고, 직관적으로 이해하기 용이하다.
+
+### 여러 문서의 유사 중복 계산의 복잡도
+
+Bag of Words 를 적용하든, Trigram Shingle 을 적용하든, 문서 단위의 유사 중복 계산 방식은 기본적으로 주어진 한 쌍의 문서에 대해 유사도를 측정한다. N개의 문서집합이 주어진 경우, 모든 문서에 대해 서로 유사도를 측정하는 것이 간단한 접근 방법이며, 이 경우 `N x ( N - 1 )`의 time complexity 를 갖는 계산을 수행해야 한다. 수백건 이상의 문서 집합에 대해서는 실질적으로 적용할 수 없는 방법이다.
+
+이 문제는 다차원 공간에서 [Nearest neighbor search](https://en.wikipedia.org/wiki/Nearest_neighbor_search) 문제로 볼 수 있다.
+
+이 문제를 해결하는 방법 가운데, 실용적으로 접근 가능한 방법으로 [Locality sensitive hashing](https://en.wikipedia.org/wiki/Locality-sensitive_hashing) 을 적용한 사례가 잘 알려져 있다. Locality sensitive hashing 은 다차원 벡터의 차원을 축소시키는 hash function 을 적용시킬 때, 암호화 hash 와 달리, 유사한 항목들의 충돌 확률이 높이는 hash function 을 적용시키는 방식이다. hash value 을 도출한 후에는, 이 hash value 사이의 hamming distance 가 가까운 것을 유사한 항목으로 볼 수 있다.
+
+Locality sensitive hashing 구현 방법으로 여러가지가 알려져 있는데, 구현이 간단하면서 충분히 좋은 성능을 보여주는 방식으로 Simhash 가 적당하다.
+
+### Simhash 계산 방법
+
+Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약된다.
+
+
+
+
+
+### 레퍼런스
 
 * Longest Common Subsequence - Lian’en Huang et al, 2008, "Achieving both High Precision and High Recall in Near-duplicate Detection" (http://sewm.pku.edu.cn/TianwangLiterature/2008/2008-CIKM-Achieving%20both%20high%20precision%20and%20high%20recall%20in%20near-duplicate%20detection.pdf)
 * Moses S. Charikar, "Similarity Estimation Techniques from Rounding Algorithms", In proceedings of the 34th Annual ACM Symposium on Theory of Computing, pp. 380-388, 2002 (http://www.cs.princeton.edu/courses/archive/spr04/cos598B/bib/CharikarEstim.pdf)
