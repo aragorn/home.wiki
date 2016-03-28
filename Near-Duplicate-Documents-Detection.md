@@ -58,6 +58,15 @@ Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약
 * 합산된 값들을 다시 1, 0 의 비트벡터로 전환한다. 0 이상의 값은 1, 0 미만의 값은 0 으로 치환하는 방식을 적용하면 된다. 경계값인 0에 대해 1 또는 0 어느 것을 할당하여도 무방하나, 보통은 0 이상의 값에 대해 1을 할당하는 방식으로 구현하고 있다.
 * 이 비트벡터를 Simhash fingerprint 값으로 사용한다.
 
+### Large scale similarity calculation by prefix matching
+
+참고 : Gurmeet Singh, Manku; Das Sarma, Anish (2007), "Detecting near-duplicates for web crawling", Proceedings of the 16th international conference on World Wide Web. ACM,. (http://www.wwwconference.org/www2007/papers/paper215.pdf)
+
+Manku 의 논문에서 구체적인 구현 방법이 제시되어 있으나, 이 방법을 지칭하는 이름이 붙어 있지 않은 것 같다.
+
+Simhash 와 같은 짧은 고정길이의 locality sensitive hash value를 구한 이후, 다음 단계는 많은 문서의 hash value 에 대해 [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance) 를 계산하는 것이다. 주어진 두 해시값의 hamming distance 는 두 값의 XOR 값에서 hamming count 를 계산하면 된다.
+
+
 ### 레퍼런스
 
 * Longest Common Subsequence - Lian’en Huang et al, 2008, "Achieving both High Precision and High Recall in Near-duplicate Detection" (http://sewm.pku.edu.cn/TianwangLiterature/2008/2008-CIKM-Achieving%20both%20high%20precision%20and%20high%20recall%20in%20near-duplicate%20detection.pdf)
