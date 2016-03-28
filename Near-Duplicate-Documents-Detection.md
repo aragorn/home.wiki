@@ -34,7 +34,7 @@ Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약
 
 * 문서에서 feature, weight 를 추출한다. 여러가지 방식으로 feature, weight 를 추출할 수 있는데, 한국어 문서의 경우, 문장부호를 제외한 Trigram Shingle 을 사용할 수 있다. 이때, weight 는 의미가 없어진다. 단어를 사용하는 경우에는 [Inverse Document Frequency](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) 와 같은 weight를 사용할 수 있는데, Trigram Shingle 의 경우에는 IDF 가 의미가 없어지기에 1 로 둘 수 있다. 그러나, weight 를 적절히 할당하여 성능일 높이겠다면, 실험을 통해 탐색할 수 있을 것이다.
   * "Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약된다."라는 문장이 주어진 경우, Trigram Shingle을 아래와 같이 추출할 수 있다.
-  ```
+  ```Groovy
 [
   'Simhash 계산 방법을',
   '계산 방법을 간단히',
