@@ -30,7 +30,7 @@ Locality sensitive hashing 구현 방법으로 여러가지가 알려져 있는�
 
 Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약된다.
 
-
+![Detecting Near-Duplicates for Web Crawling - Kunwar Aditya Raghuwanshi](https://raw.githubusercontent.com/aragorn/home/master/images/07_Raghuwanshi_KunwarAditya-Slide6.png)
 
 
 
@@ -47,4 +47,3 @@ Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약
 (http://www.cse.unsw.edu.au/~lxue/WWW08.pdf)
 * Bayardo, R. J., Ma, Y., & Srikant, R. (2007), "Scaling up all pairs similarity search", In Proceedings of the 16th international conference on World Wide Web (WWW ’07), pp. 131–140, New York, NY. ACM.
 (http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.102.2601&rep=rep1&type=pdf)
-
