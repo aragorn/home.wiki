@@ -32,7 +32,29 @@ Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약
 
 ![Detecting Near-Duplicates for Web Crawling - Kunwar Aditya Raghuwanshi](https://raw.githubusercontent.com/aragorn/home/master/images/07_Raghuwanshi_KunwarAditya-Slide6.png)
 
-
+* 문서에서 feature, weight 를 추출한다. 여러가지 방식으로 feature, weight 를 추출할 수 있는데, 한국어 문서의 경우, 문장부호를 제외한 Trigram Shingle 을 사용할 수 있다. 이때, weight 는 의미가 없어진다. 단어를 사용하는 경우에는 [Inverse Document Frequency](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) 와 같은 weight를 사용할 수 있는데, Trigram Shingle 의 경우에는 IDF 가 의미가 없어지기에 1 로 둘 수 있다. 그러나, weight 를 적절히 할당하여 성능일 높이겠다면, 실험을 통해 탐색할 수 있을 것이다.
+  * "Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약된다."라는 문장이 주어진 경우, Trigram Shingle을 아래와 같이 추출할 수 있다.
+  ```
+[
+  'Simhash 계산 방법을',
+  '계산 방법을 간단히',
+  '방법을 간단히 정리하면',
+  '간단히 정리하면 다음의',
+  '정리하면 다음의 슬라이드로',
+  '다음의 슬라이드로 요약된다'
+]
+  ```
+* feature 에 대해 적당한 hash function 을 적용한다. 최종적으로 64bit fingerprint 를 얻겠다면, 이 단계에서 64bit hash value를 얻어야 한다. MD5, SHA1 등 일반적으로 알려진 암호화 hash를 사용할 수 있다. Trigram Shingle에 MD5를 적용하겠다면, 'Simhash 계산 방법을'와 같은 문자열에 대해 MD5 digest를 얻은 후, 상위 64bit 또는 하위 64bit 을 선택하면 된다.
+* 여러 feature 에 대해 얻은 64bit hash value 에 대해, 비트 단위로 0 또는 1 의 값을 갖는 리스트를 만든다. 64bit hash value를 계산하였으므로, 64개의 0 또는 1의 값을 갖는 리스트가 각 feature 별로 만들어질 것이다.
+* 여러 feature 의 0 또는 1의 값을 갖는 리스트에 대해, 1은 +weight, 0은 -weight로 간주하여, 리스트의 같은 위치의 값들을 합산한다. 슬라이드의 예시를 설명한다면, 다음과 같다.
+  * ` 13 = +w1 + w2 + ... - wn`
+  * `108 = -w1 + w2 + ... - wn`
+  * `-22 = -w1 - w2 + ... + wn`
+  * ` -5 = +w1 - w2 + ... - wn`
+  * `-32 = +w1 - w2 + ... - wn`
+  * ` 55 = -w1 - w2 + ... + wn`
+* 합산된 값들을 다시 1, 0 의 비트벡터로 전환한다. 0 이상의 값은 1, 0 미만의 값은 0 으로 치환하는 방식을 적용하면 된다. 경계값인 0에 대해 1 또는 0 어느 것을 할당하여도 무방하나, 보통은 0 이상의 값에 대해 1을 할당하는 방식으로 구현하고 있다.
+* 이 비트벡터를 Simhash fingerprint 값으로 사용한다.
 
 ### 레퍼런스
 
