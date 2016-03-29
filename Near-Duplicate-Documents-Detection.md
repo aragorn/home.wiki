@@ -102,6 +102,7 @@ long d1  = 0b01001010_10001110_10010100_10010010_11001110_10001010_10010100_1011
 
 ### 레퍼런스
 
+* Bilegsaikhan Naidan; Leonid Boytsov; Eric Nyberg, 2015, "Permutation Search Methods are Efficient, Yet Faster Search is Possible" (http://www.vldb.org/pvldb/vol8/p1618-naidan.pdf)
 * Longest Common Subsequence - Lian’en Huang et al, 2008, "Achieving both High Precision and High Recall in Near-duplicate Detection" (http://sewm.pku.edu.cn/TianwangLiterature/2008/2008-CIKM-Achieving%20both%20high%20precision%20and%20high%20recall%20in%20near-duplicate%20detection.pdf)
 * Moses S. Charikar, "Similarity Estimation Techniques from Rounding Algorithms", In proceedings of the 34th Annual ACM Symposium on Theory of Computing, pp. 380-388, 2002 (http://www.cs.princeton.edu/courses/archive/spr04/cos598B/bib/CharikarEstim.pdf)
 * Gurmeet Singh, Manku; Das Sarma, Anish (2007), "Detecting near-duplicates for web crawling", Proceedings of the 16th international conference on World Wide Web. ACM,. (http://www.wwwconference.org/www2007/papers/paper215.pdf)
