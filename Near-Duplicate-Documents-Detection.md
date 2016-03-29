@@ -44,7 +44,7 @@ Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약
           '정리하면 다음의 슬라이드로',
           '다음의 슬라이드로 요약된다'
         ]
-    ```
+        ```
 
 * feature 에 대해 적당한 hash function 을 적용한다. 최종적으로 64bit fingerprint 를 얻겠다면, 이 단계에서 64bit hash value를 얻어야 한다. MD5, SHA1 등 일반적으로 알려진 암호화 hash를 사용할 수 있다. Trigram Shingle에 MD5를 적용하겠다면, 'Simhash 계산 방법을'와 같은 문자열에 대해 MD5 digest를 얻은 후, 상위 64bit 또는 하위 64bit 을 선택하면 된다.
 * 여러 feature 에 대해 얻은 64bit hash value 에 대해, 비트 단위로 0 또는 1 의 값을 갖는 리스트를 만든다. 64bit hash value를 계산하였으므로, 64개의 0 또는 1의 값을 갖는 리스트가 각 feature 별로 만들어질 것이다.
