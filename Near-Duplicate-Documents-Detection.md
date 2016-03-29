@@ -78,6 +78,8 @@ Simhash fingerprint 가 좋은 품질의 locality sensitive hashing 이라는 �
 
 그러나, 여러 문서에 대해 유사도를 계산하기 위해서는, 단순하게 접근할 경우 `N x ( N - 1 )`의 time complexity를 갖는 것은 동일하다.
 
+Hamming weight 계산을 빠르게 처리할 수 있는 알고리즘, [POPCNT 등의 CPU hardware instruction](https://en.wikipedia.org/wiki/SSE4#POPCNT_and_LZCNT)이 알려져 있다. 그러나 Hadoop을 사용하는 경우, 성능 차이를 구분하기 어렵다.
+
 ### Large scale similarity calculation by permutation and prefix matching
 
 참고 : Gurmeet Singh, Manku; Das Sarma, Anish (2007), "Detecting near-duplicates for web crawling", Proceedings of the 16th international conference on World Wide Web. ACM,. (http://www.wwwconference.org/www2007/papers/paper215.pdf)
@@ -99,7 +101,24 @@ Manku 의 논문에서 구체적인 구현 방법이 제시되어 있으나, 이
 
 3. fingerprint d1, d2 가 주어진 경우, 이 둘이 유사 중복이라면, 서로 다른 4개 이내의 비트가 a, b, c, d, e 영역에 위치할 수 있다. 이때 영역의 수가 5개 이므로, 5개의 영역 가운데 적어도 하나는 d1, d2 가 서로 일치하게 된다. 다르게 표현하면, [비둘기 집의 원리](https://en.wikipedia.org/wiki/Pigeonhole_principle)에 따라, 4개 이내의 비트가 5개 영역에 위치한 경우, 적어도 1개 이상의 영역은 해당 비트가 존재하지 않는다. 따라서, d1, d2 는 a, b, c, d, e 중 적어도 하나의 영역은 값이 일치한다.
 4. fingerprint 의 5개 영역의 순서를 바꾸는 조합, permutation 을 만든다. 이 경우는 abcde, bcdea, cdeab, deabc, eabcd 와 같은 다섯개 조합을 만든다.
-  * abcde 조합의 경우, a를 기준으로 fingerprint를 정렬하면, a가 일치하는 fingerprint값들이 정렬된 리스트 중 한 곳에 몰리게 된다. bcde 영역에서 
+  * abcde 조합의 경우, a를 기준으로 fingerprint를 정렬하면, a가 일치하는 fingerprint값들이 정렬된 리스트 중 한 곳에 몰리게 된다. a의 값이 일치하는 fingerprint들에 대해서 bcde 영역을 대상으로 hamming weight를 계산하여 4 이하인 경우를 찾으면 된다.
+  * bcdea 조합의 경우, b를 기준으로 fingerprint를 정렬하면, b가 일치하는 fingerprint값이 들이 한 곳에 몰리게 된다. cdea 영역을 대상으로 hamming weight를 계산한다.
+  * 나머지 조합의 경우에도 마찬가지로 계산한다.
+5. 각 permutation에 대해 첫번째 영역을 prefix라 하고, prefix가 일치하는 fingerprint값들에 대해서만 hamming weight를 `N ( N - 1 )` 시간복잡도를 적용하여 계산한다. 각 조합에 대해 유사도 검사를 완료하면, 주어진 fingerprint 와 max hamming distance(=4)에 대해, 유사중복 쌍을 빠짐없이 찾을 수 있게 된다.
+
+### Hadoop 기반 Map-Reduce 처리를 위한 입출력 설계
+
+Permutation and prefix matching 구현을 Hadoop 기반 Map-Reduce 프로세스로 구현하면 전수 데이터에 대해 수십분 이내의 짧은 시간에 중복 검사를 수행하고 중복 쌍을 찾아낼 수 있다. 실제 구현을 해 보면, 일부 문서에 대해서는 중복 쌍이 다수 존재하는 특성이 있다. 예를 들어, 블로그 개설 축하 메시지가 수십만건 이상 시스템에서 생성되어 중복될 수 있다. 이러한 예외적인 데이터가 존재하는 경우, 데이터 분포가 골고루 분포하지 않아, 일부 Reduce 작업이 다른 경우보다 수배~수십배 오래 걸리는 현상이 발생한다. 이러한 경우를 고려하여, 다음와 같은 복합적인 데이터 처리 프로세스를 적용하는 것이 효과적이다.
+
+* 입력 데이터 예시
+
+    ```
+문서ID \t Fingerprint \t 문서작성시각
+    ```
+
+* 출
+
+
 
 ### 레퍼런스
 
