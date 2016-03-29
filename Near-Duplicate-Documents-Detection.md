@@ -58,14 +58,47 @@ Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약
 * 합산된 값들을 다시 1, 0 의 비트벡터로 전환한다. 0 이상의 값은 1, 0 미만의 값은 0 으로 치환하는 방식을 적용하면 된다. 경계값인 0에 대해 1 또는 0 어느 것을 할당하여도 무방하나, 보통은 0 이상의 값에 대해 1을 할당하는 방식으로 구현하고 있다.
 * 이 비트벡터를 Simhash fingerprint 값으로 사용한다.
 
-### Large scale similarity calculation by prefix matching
+### Hamming distance of hash value
+
+Simhash fingerprint 를 계산하면, 이 fingerprint 를 이용해 유사도를 계산할 수 있다. 두 fingerprint의 유사도는 두 fingerprint의 [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)를 사용한다. 주어진 두 해시값의 hamming distance 는 두 값의 XOR 값에서 [hamming weight](https://en.wikipedia.org/wiki/Hamming_weight) 또는 population count 를 계산하면 된다.
+
+```Groovy
+long d1  = 0b0100_1010_1000_1110_1001_0100_1001_0010
+long d2  = 0b1100_1110_1000_1010_1001_0100_1011_0010
+
+d1 ^ d2 == 0b1000_0100_0000_0100_0000_0000_0010_0000
+hamming_weight( d1 ^ d2 ) == 4
+```
+
+Simhash fingerprint 가 좋은 품질의 locality sensitive hashing 이라는 것은, 64bit fingerprint를 기준으로 hamming distance 3~4 이내인 쌍을 유사중복으로 간주할 때, Precision과 Recall이 높게 나온다는 것이다. 실제 구현한 Simhash fingerprint 가 그런 특성을 갖는지, 샘플 데이터를 이용해 검증평가하는 과정이 필요하다.
+
+일반적으로는 64bit fingerprint 를 기준으로 hamming distance 4 또는 5 이내를 유사 중복으로 간주하는 방법을 많이 사용한다.
+
+가변길이인 본문 전체에 대해 Bag of Words 또는 Trigram Shingle 기반으로 Jaccard index 를 이용해 중복 정도를 판별하는 방법과 달리, Fingerprint 의 Hamming distance 로 유사 여부를 판단하는 것은 문서 단위로 8byte 정도의 짧은 고정길이 값을 이용해 유사도를 계산할 수 있다는 장점이 있다.
+
+그러나, 여러 문서에 대해 유사도를 계산하기 위해서는, 단순하게 접근할 경우 `N x ( N - 1 )`의 time complexity를 갖는 것은 동일하다.
+
+### Large scale similarity calculation by permutation and prefix matching
 
 참고 : Gurmeet Singh, Manku; Das Sarma, Anish (2007), "Detecting near-duplicates for web crawling", Proceedings of the 16th international conference on World Wide Web. ACM,. (http://www.wwwconference.org/www2007/papers/paper215.pdf)
 
-Manku 의 논문에서 구체적인 구현 방법이 제시되어 있으나, 이 방법을 지칭하는 이름이 붙어 있지 않은 것 같다.
+여러 문서의 64bit fingerprint 가 주어진 경우, hamming distance 4 이내를 유사 중복이라고 가정하자. 5 이상의 값을 갖는 경우는 유사 중복이 아니므로, 유사도를 계산하지 않아도 된다. 5 이상의 값을 갖는 쌍들에 대해 유사도를 검사하지 않고, 4 이내의 값을 갖는 쌍의 후보들에 대해서만 유사도를 계산해 보는 알고리즘을 적용하면, `O ( N log(N) )` 의 시간복잡도로 모든 중복을 검출할 수 있으며, 이 알고리즘을 Permutation and prefix matching 이라고 한다.
 
-Simhash 와 같은 짧은 고정길이의 locality sensitive hash value를 구한 이후, 다음 단계는 많은 문서의 hash value 에 대해 [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance) 를 계산하는 것이다. 주어진 두 해시값의 hamming distance 는 두 값의 XOR 값에서 hamming count 를 계산하면 된다.
+Manku 의 논문에서 구체적인 구현 방법이 제시되어 있으나, 이 방법을 지칭하는 이름이 붙어 있지 않은 것 같다. 조금 긴 이름이기는 하나, Permutation and prefix matching 이라고 지칭하는 것이 적당할 것으로 생각된다.
 
+간단히 이 알고리즘을 작동 방식을 설명 또는 증명하면 다음과 같다.
+
+1. 64bit fingerprint 에서 4개 이내의 비트가 다른 경우를 찾고자 한다.
+2. 64bit fingerprint 를 적당히 5개 영역으로 구분한다. 앞에서부터 13bit, 13bit, 13bit, 13bit, 12bit 로 가능하면 크기가 비슷하게 구분한다. 이 영역을 앞에서부터 a, b, c, d, e 라고 이름 붙인다.   
+
+```Groovy
+long d1  = 0b01001010_10001110_10010100_10010010_11001110_10001010_10010100_10110010
+             ~~~~~~~~~~~~~~_______________~~~~~~~~~~~~~~_______________~~~~~~~~~~~~~
+                   a              b              c             d             e
+```
+
+3. fingerprint d1, d2 가 주어진 경우, 이 둘이 유사 중복이라면, 서로 다른 4개 이내의 비트가 a, b, c, d, e 영역에 위치할 수 있다. 이때 영역의 수가 5개 이므로, 5개의 영역 가운데 적어도 하나는 d1, d2 가 서로 일치하게 된다. 다르게 표현하면, [비둘기 집의 원리](https://en.wikipedia.org/wiki/Pigeonhole_principle)에 따라, 4개 이내의 비트가 5개 영역에 위치한 경우, 적어도 1개 이상의 영역은 해당 비트가 존재하지 않는다.
+4. 
 
 ### 레퍼런스
 
