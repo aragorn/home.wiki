@@ -105,12 +105,54 @@ Manku 의 논문에서 구체적인 구현 방법이 제시되어 있으나, 이
   * bcdea 조합의 경우, b를 기준으로 fingerprint를 정렬하면, b가 일치하는 fingerprint값이 들이 한 곳에 몰리게 된다. cdea 영역을 대상으로 hamming weight를 계산한다.
   * 나머지 조합의 경우에도 마찬가지로 계산한다.
 5. 각 permutation에 대해 첫번째 영역을 prefix라 하고, prefix가 일치하는 fingerprint값들에 대해서만 hamming weight를 `N ( N - 1 )` 시간복잡도를 적용하여 계산한다. 각 조합에 대해 유사도 검사를 완료하면, 주어진 fingerprint 와 max hamming distance(=4)에 대해, 유사중복 쌍을 빠짐없이 찾을 수 있게 된다.
+  * prefix 가 일치하는 fingerprint 값들을 효과적으로 찾기 위해, prefix 를 기준으로 전체 데이터를 정렬하면 된다.
 
-문서가 100억개 주어지고 
+위와 같은 경우, prefix가 일치하는 문서가 평균적으로 몇 개 나타날 것인지 예측해 보자. 문서가 100억개 주어지고, 64bit fingerprint, max hamming distance = 4인 경우, 가장 작은 bit를 갖는 영역의 크기가 12bit 이다. 12bit 값의 cardinality는 4096 이다. 100억개의 문서에 대해 12bit prefix가 일치하는 문서들의 수는 평균 `100억 / 4096 = 약 24,414` 이 된다.
 
-실제 구현에서는 다른 방식의 조합을 적용하여 더 효과적인 구현을 할 수 있다. max hamming distance 를 m 이라 하면, m+1 개의 영역을 나누지 않고, m+2 개의 영역을 나눌 수 있다. m=3인 경우, 5개의 영역으로 나누는 경우, 모든 중복 쌍은 적어도 2개 이상의 영역의 값이 일치하게 된다. 이 경우, prefix 와 나머지 영역을 다음과 같은 조합으로 만들 수 있다.
-  * ab + cde, ac + bde, ad + bce, ae + bcd : 5개
-  * ac + bde
+위의 방식으로 중복 검사를 하는 경우, 평균적으로 24,414 개의 문서들에 대해 `N x ( N - 1 )`의 hamming weight를 계산하여 중복 쌍을 찾아야 한다.
+
+#### Permutation 생성 방식 변경
+
+실제 구현에서는 다른 방식의 조합을 적용하여 더 효과적인 구현을 할 수 있다. max hamming distance 를 m 이라 하면, m+1 개의 영역을 나누지 않고, m+2 개의 영역을 나눌 수 있다. m=4인 경우, 6개의 영역으로 나누게 되며, 모든 중복 쌍은 적어도 2개 이상의 영역의 값이 일치하게 된다. 이 경우, prefix 와 나머지 영역을 다음과 같은 조합으로 만들 수 있다.
+
+* ab + cdef, ac + bdef, ad + bcef, ae + bcdf, af + bcde : 5개
+* bc + adef, bd + acef, be + acdf, bf + acde : 4개
+* cd + abef, ce + abdf, cf + abde : 3개
+* de + abcf, df + abce : 2개
+* ef + abcd : 1개
+
+도합 15개의 조합이 만들어지며, 각 영역의 크기는 10~11bit 가 된다. 일반화하면, m+2 개의 영역을 만드는 경우, `( m + 2 ) x ( m + 1 ) / 2` 의 조합이 만들어지며, 영역의 크기는 `floor( 64 / ( m + 2 ) )`가 된다. 이때, prefix가 2개 영역의 조합이 되므로, m = 4인 경우,  prefix의 크기가 최소 20bit 가 된다. 
+
+20bit 의 cardinality는 1,048,576 이며, 100억개의 문서가 주어졌을 때, 20bit prefix가 일치하는 문서의 수는 평균 `100억 / 1,048,576 = 약 95`가 된다. 즉, `N x ( N - 1 )`의 비교를 할 문서수가 95가 되기에, 시간 복잡도가 크게 줄어드는 결과를 얻을 수 있다.
+
+대신, `( m + 2 ) x ( m + 1 ) / 2`의 fingerprint 조합을 만들어내야 하는 부담이 생긴다.
+
+Permutation 을 다양하게 생성하는 방식에 대해서는 Manku(2007)의 논문에서 상세히 다루고 있다.
+
+#### 재귀적인 Permutation and prefix matching 방식
+
+Fingerprint를 m + 1 개 영역으로 나누는 경우, m = 4 이면, prefix 가 일치하는 조건의 문서수가 평균적으로 약 24,414 개 발생한다. 실제로는 이보다 훨씬 더 큰 수의 문서들이 몰리는 경우도 발생한다. 수만~수십만의 문서의 prefix가 일치하는 경우, `N x ( N - 1 )`의 시간복잡도로 비교하는 것은 상당한 부담이 된다.
+
+64bit fingerprint에서 가장 작은 prefix는 12bit이며, 남은 fingerprint는 52bit 이다. 남은 fingerprint 에 대해 다시 permutation and prefix matching 방식을 적용할 수 있으며, 이 경우 fingerprint 조합 테이블을 만드는 공간 복잡도를 감수할 수 있으면, 시간 복잡도를 충분히 줄일 수 있다.
+
+52bit 의 fingerprint 를 갖는 문서가 10만개 주어진 경우, 이 가운데 다시 4개 이하의 hamming distance를 갖는 중복 쌍을 찾으면 된다. 처음 64bit fingerprint 가 주어졌을 때와 마찬가지로, 52bit fingerprint 에 대해 영역을 5개로 나누고, permutation and prefix matching 알고리즘을 반복한다면, 다음과 같이 fingerprint 영역을 나눌 수 있다.
+
+```
+long fp  = 0b01001010_10001110_10010100_10010010_11001110_10001010_1001
+             ~~~~~~~~~~~~_____________~~~~~~~~~~~____________~~~~~~~~~~
+                   a           b           c           d          e
+```
+
+각 영역은 10~11bit 의 크기를 갖게 되며, 5개의 permutation 을 만드는 경우, 공간복잡도는 다음과 같이 된다.
+
+* fingerprint, document id, datetime, 3개의 입력값을 다룬다고 가정하자. 각각 8byte 으로 데이터를 표현할 수 있으며, 하나의 문서는 24byte 로 표현 가능하다. 사람이 읽기 편한 alphanumeric 문자만을 사용한다면, base64url encoding 등을 적용하는 경우, 약 40바이트 이내로 하나의 문서 정보를 표현할 수 있다.
+* 10만개의 문서에 대해 5개 조합을 만드는 경우, `10만 x 5개 x 40byte`의 메모리를 사용하여 permutation 을 표현할 수 있으며, 이 값을 계산하면 약 19MB 가 된다.
+
+이때, prefix 크기의 최소비트는 10bit 이며, cardinality는 1024이다. prefix 가 일치하는 문서의 수는 평균 `10만 / 1,048 = 약 97` 이 된다.
+
+Fingerprint 조합 테이블을 생성하고 정렬하는 비용은 `O( N x log(N) )` 이기에 비용이 작고, 10만건의 문서에 대해 약 19MB 정도의 메모리를 일시적으로 사용하는 것으로 구현이 가능하다.
+
+이 경우, 조합을 `( m + 2 ) x ( m + 1 ) / 2` 개 생성하는 방식에 비해, 처음 조합을 생성하는 수는 m+1 개를 만들면 되기에 부담이 적고, Hadoop 을 이용하는 경우 reduce job 에서 20MB 정도의 메모리를 사용하여 중복검사를 수행하는 기능을 구현하면 되기에, 전체 시스템 구현에 있어서 부담이 적다. Hadoop map-reduce 기반으로 구현하는 경우, 결국 reduce job 의 hamming distance 계산 작업이 병목이 되며, CPU Bound 되는 작업이기에 물리 서버 내에서 CPU core 수 x 2~3배 정도의 job을 동시에 실행하는 것이 성능 최적점이 된다. 동시에 reduce job 이 50개 가량 실행되는 경우, 하나의 job 이 20MB 정도의 메모리를 더 사용하는 것은 메모리 자원 측면에서 부담되지 않는다.
 
 ### Hadoop 기반 Map-Reduce 처리를 위한 입출력 설계
 
