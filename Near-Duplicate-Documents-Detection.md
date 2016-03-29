@@ -97,8 +97,9 @@ Manku 의 논문에서 구체적인 구현 방법이 제시되어 있으나, 이
                    a              b              c             d             e
     ```
 
-3. fingerprint d1, d2 가 주어진 경우, 이 둘이 유사 중복이라면, 서로 다른 4개 이내의 비트가 a, b, c, d, e 영역에 위치할 수 있다. 이때 영역의 수가 5개 이므로, 5개의 영역 가운데 적어도 하나는 d1, d2 가 서로 일치하게 된다. 다르게 표현하면, [비둘기 집의 원리](https://en.wikipedia.org/wiki/Pigeonhole_principle)에 따라, 4개 이내의 비트가 5개 영역에 위치한 경우, 적어도 1개 이상의 영역은 해당 비트가 존재하지 않는다.
-4. 
+3. fingerprint d1, d2 가 주어진 경우, 이 둘이 유사 중복이라면, 서로 다른 4개 이내의 비트가 a, b, c, d, e 영역에 위치할 수 있다. 이때 영역의 수가 5개 이므로, 5개의 영역 가운데 적어도 하나는 d1, d2 가 서로 일치하게 된다. 다르게 표현하면, [비둘기 집의 원리](https://en.wikipedia.org/wiki/Pigeonhole_principle)에 따라, 4개 이내의 비트가 5개 영역에 위치한 경우, 적어도 1개 이상의 영역은 해당 비트가 존재하지 않는다. 따라서, d1, d2 는 a, b, c, d, e 중 적어도 하나의 영역은 값이 일치한다.
+4. fingerprint 의 5개 영역의 순서를 바꾸는 조합, permutation 을 만든다. 이 경우는 abcde, bcdea, cdeab, deabc, eabcd 와 같은 다섯개 조합을 만든다.
+  * abcde 조합의 경우, a를 기준으로 fingerprint를 정렬하면, a가 일치하는 fingerprint값들이 정렬된 리스트 중 한 곳에 몰리게 된다. bcde 영역에서 
 
 ### 레퍼런스
 
