@@ -84,7 +84,7 @@ Hamming weight 계산을 빠르게 처리할 수 있는 알고리즘, [POPCNT �
 
 참고 : Gurmeet Singh, Manku; Das Sarma, Anish (2007), "Detecting near-duplicates for web crawling", Proceedings of the 16th international conference on World Wide Web. ACM,. (http://www.wwwconference.org/www2007/papers/paper215.pdf)
 
-여러 문서의 64bit fingerprint 가 주어진 경우, hamming distance 4 이내를 유사 중복이라고 가정하자. 5 이상의 값을 갖는 경우는 유사 중복이 아니므로, 유사도를 계산하지 않아도 된다. 5 이상의 값을 갖는 쌍들에 대해 유사도를 검사하지 않고, 4 이내의 값을 갖는 쌍의 후보들에 대해서만 유사도를 계산해 보는 알고리즘을 적용하면, `O ( N log(N) )` 의 시간복잡도로 모든 중복을 검출할 수 있으며, 이 알고리즘을 Permutation and prefix matching 이라고 한다.
+여러 문서의 64bit fingerprint 가 주어진 경우, hamming distance 4 이내를 유사 중복이라고 가정하자. 5 이상의 값을 갖는 경우는 유사 중복이 아니므로, 유사도를 계산하지 않아도 된다. 5 이상의 값을 갖는 쌍들에 대해 유사도를 검사하지 않고, 4 이내의 값을 갖는 쌍의 후보들에 대해서만 유사도를 계산해 보는 알고리즘을 적용하면, `O ( N log(N) )` 의 시간복잡도로 모든 중복을 검출할 수 있으며, 이 알고리즘을 Permutation and prefix matching 이라고 하겠다.
 
 Manku 의 논문에서 구체적인 구현 방법이 제시되어 있으나, 이 방법을 지칭하는 이름이 붙어 있지 않은 것 같다. 조금 긴 이름이기는 하나, Permutation and prefix matching 이라고 지칭하는 것이 적당할 것으로 생각된다.
 
