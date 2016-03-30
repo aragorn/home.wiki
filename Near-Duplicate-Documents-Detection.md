@@ -77,13 +77,19 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
   | 알고리즘               | 유사도값    | 순서         | 빈도         | 길이 제약      |
   | -------------------- |:-----------:|:-----------:|:-----------:|:-------------:|
-  | Cosine similarity    | 0 ~ 1       | Ignored     | Respected   | Variable and may be different   |
-  | Levenshtein distance | 0 이상 거리  | Respected   | Respected   | Variable and may be different   |
-  | Longest common subsequence | 0 ~ 1 | 
- 
-  cosine similarity 는 순서 무관, 빈도 존중, hamming distance 는 길이가 같아야 함, edit distance 는 순서 존중, jaccard coefficient 는 순서 무관, 빈도 무관.
+  | Cosine similarity    | 0 ~ 1       | Ignored     | Respected   | No   |
+  | Levenshtein distance | 0 이상 거리  | Respected   | Respected   | No   |
+  | Longest common subsequence | 0 ~ 1 | Respected   | Respected   | No   |
+  | Hamming distance     | 0 이상 거리  | Respected    | Respected   | Yes  |
+  | Jaccard index        | 0 ~ 1       | Ignored     | Ignored     | No    |
 
-
+  위 테이블에서 각 항목의 의미는 다음과 같다.
+    * 유사도값 : 0 ~ 1 사이의 유사도값을 얻는지, 또는 0 이상의 거리만을 얻는지 여부.
+    * 순서 : 유사도를 판별하는 개별 feature 들의 출현 순서가 유사도에 반영되면 Respected, 아니면 Ignored.
+    * 빈도 : 유사도를 판별하는 개별 feature 들의 출현 빈도가 유사도에 반영되면 Respected, 아니면 Ignored.
+      * 순서가 유사도에 반영되면, 빈도가 유사도에 반영하는 것은 당연하다.
+    * 길이 제약 : 비교 대상 값의 길이가 가변 길이이거나 서로 달라도 되는지 여부로 Hamming distance 는 길이가 동일해야 한다.
+      * Jaccard index 는 기본적으로 feature 의 출현 순서를 무시하게 되는데, Shingle 과 같은 기법으로 feature 의 출현 순서에 따라 묶음을 만들게 되면, feature 의 출현 순서를 유사도에 반영하게 되는 효과를 얻게 된다.
 
 ### 여러 문서의 유사 중복 계산의 복잡도
 
