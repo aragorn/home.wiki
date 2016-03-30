@@ -48,6 +48,9 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
   Longest common subsequence 를 구한 경우, 순서열 x의 길이를 `|x|`라 표현할 때, `Resemblance(A, B) = |LCS| / ( |A| + |B| - |LCS| )` 가 된다. 즉, LCS길이를 (A길이 + B길이 - LCS길이) 로 나눈 값이다.
 
+  Longest common subsequence 기반의 Resemblance 는 0 ~ 1 사이의 값을 갖는다.
+
+
 * Hamming distance
 
   길이가 동일한 문자열에 대해 각 위치의 문자가 동일하지 않은 것의 갯수를 [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)라 한다. 이론적으로는 비교하는 대상이 문자 또는 기호이고, 문자나 기호(symbol)를 필요에 따라 정의하면 된다. 일반적인 응용사례에서는 이진 문자열을 사용하며, bit 단위로 동일한지 여부를 판단한다. 즉, 기호를 bit 로 보는 것이다.
@@ -64,9 +67,20 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
 * Jaccard index
 
-  주어진 두 집합에서 교집합의 크기를 상대적인 값으로 계산한 값이다. `Jaccard(A, B) = | 교집합(A,B) | / | 합집합(A,B) |`로 표현할 수 있다. 문자열을 비교할 때에는 문자열을 적절한 기준으로 구분하여 원소로 간주하여, 이 원소들의 집합을 사용하며, 영문의 경우에는 단어를 원소로 간주하는 방식을 쓰는 경우가 많다.  
+  주어진 두 집합에서 교집합의 크기를 상대적인 값으로 계산한 값이다. `Jaccard(A, B) = | 교집합(A,B) | / | 합집합(A,B) |`로 표현할 수 있다. 문자열을 비교할 때에는 문자열을 적절한 기준으로 구분하여 원소로 간주하여, 이 원소들의 집합을 사용하며, 영문의 경우에는 단어를 원소로 간주하는 방식을 쓰는 경우가 많다. 문자열을 집합으로 치환하기 때문에, 문자열 내의 단어 출현 순서를 무시하게 되는 효과가 발생한다.
+
+  Jaccard index 는 0 ~ 1 사이의 값을 가지며, 동일한 두 집합의 Jaccard index 는 1 이 된다.
 
 * 요약
+
+  여러가지 유사도 계산 알고리즘이 알려져 있으며, 이 가운데 어느 것이 우월하거나 더 좋다고 일반화할 수 없다. 필요한 응용 사례에 가장 적절한 방식을 선택하는 것이 좋으며, 이를 위해 이 알고리즘들의 특징을 잘 파악할 필요가 있다.
+
+  | 알고리즘               | 유사도값    | 순서         | 빈도         | 길이 제약      |
+  | -------------------- |:-----------:|:-----------:|:-----------:|:-------------:|
+  | Cosine similarity    | 0 ~ 1       | Ignored     | Respected   | Variable and may be different   |
+  | Levenshtein distance | 0 이상 거리  | Respected   | Respected   | Variable and may be different   |
+  | Longest common subsequence | 0 ~ 1 | 
+ 
   cosine similarity 는 순서 무관, 빈도 존중, hamming distance 는 길이가 같아야 함, edit distance 는 순서 존중, jaccard coefficient 는 순서 무관, 빈도 무관.
 
 
