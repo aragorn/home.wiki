@@ -25,7 +25,10 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 * Cosine similarity
 
   좁은 의미의 [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity)는 두 벡터의 내적을 두 벡터의 절대값으로 나눈 값이다. 두 벡터가 얼마나 방향이 일치하는지 정도를 알려주는 값이다. 텍스트 문서가 주어진 경우, cosine similarity 를 계산하는 일반적인 접근 방법은 문서 내의 단어를 벡터 공간의 기저(base)로 간주하고, 이 단어들의 출현 빈도를 벡터 성분(vector component)의 크기로 표현하는 것이다. 다른 말로 표현하면, term frequency vector 라 표현한다.
+
   Cosine similarity 의 특징은 벡터 성분의 크기가 비슷한 정도를 존중하는 것으로, 문서들에서 동일 단어가 나타났더라도, 그 출현 빈도가 유사한 경우, 더 높은 유사도 점수를 갖는 특징을 갖는다. 반면에 단어의 출현 순서는 유사도에 무관하다.
+
+  Cosine similarity 는 0 ~ 1 사이의 값을 갖는다.
 
 * Edit distance
 
@@ -35,6 +38,8 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
   편집 연산을 적절히 정의하는 것도 필요하다. 일반적으로는 [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance)의 연산을 사용하며, edit distance 라고 하면 보통은 Levenshtein distance 를 가리킨다. Levenshtein distance 에서는 단위 기호에 대한 삽입, 삭제, 대체, 세 가지 연산을 사용한다. 각 연산의 비용을 동일하게 볼 수도 있고, 적당한 가중치를 부여할 수도 있다.
 
+  Edit distance 를 이용해 두 입력의 유사도를 0 ~ 1 사이로 계산하는 방법은 수학적으로 의미가 없어 사용하지 않는다. Edit distance 는 0 이상의 값으로 표현된다.
+
 * Longest common subsequence
 
   여러 아이템을 갖는 순서를 가진 나열(순서열, sequence)이 두 개 주어졌을 때, 아이템이 출현한 순서가 두 나열에서 공통적으로 존재하면서, 가장 길이가 긴 순서를 찾아내는 알고리즘이다. 직관적으로 간단히 이해하겠다면, 유닉스의 표준 도구인 [diff(1)](https://en.wikipedia.org/wiki/Diff_utility)의 작동 방식을 살펴보면 된다. Edit distance 를 계산할 때, 삽입, 삭제, 두 가지 연산만을 적용하는 것과 동등한 문제이기도 하다.
@@ -43,8 +48,12 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
   Longest common subsequence 를 구한 경우, 순서열 x의 길이를 `|x|`라 표현할 때, `Resemblance(A, B) = |LCS| / ( |A| + |B| - |LCS| )` 가 된다. 즉, LCS길이를 (A길이 + B길이 - LCS길이) 로 나눈 값이다.
 
-* 
+* Hamming distance
 
+* Jaccard index
+
+* 요약
+  cosine similarity 는 순서 무관, 빈도 존중, hamming distance 는 길이가 같아야 함, edit distance 는 순서 존중, jaccard coefficient 는 순서 무관, 빈도 무관.
 
 
 
@@ -201,6 +210,8 @@ Permutation and prefix matching 구현을 Hadoop 기반 Map-Reduce 프로세스�
 * 출력 데이터
 
 작성 중
+
+* https://en.wikipedia.org/wiki/Triangle_inequality
 
 
 
