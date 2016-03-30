@@ -50,6 +50,19 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
 * Hamming distance
 
+  [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)는 길이가 동일한 문자열에 대해 각 위치의 문자가 동일하지 않은 정도를 말한다. 이론적으로는 비교하는 대상이 문자 또는 기호이나, 일반적인 응용사례에서는 이진 문자열을 사용하며, bit 단위로 동일한지 여부를 판단한다.
+
+    ```Groovy
+    long d1  = 0b0100_1010_1000_1110_1001_0100_1001_0010
+    long d2  = 0b1100_1110_1000_1010_1001_0100_1011_0010
+
+    d1 ^ d2 == 0b1000_0100_0000_0100_0000_0000_0010_0000
+    hamming_weight( d1 ^ d2 ) == 4
+    ```
+
+
+
+
 * Jaccard index
 
 * 요약
