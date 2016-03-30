@@ -26,7 +26,9 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 * Edit distance
 
   두 문자열이 주어졌을 때, 하나의 문자열을 몇번의 수정 연산을 적용하여 다른 문자열로 변형시킬 수 있는지 알아내어, 그 최소 수정 연산의 횟수로 문자열의 다른 정도 또는 비슷한 정도를 계산하는 알고리즘을 [편집 거리(Edit distance)](https://en.wikipedia.org/wiki/Edit_distance)라고 한다.
+
   Edit distance 를 계산할 때에는 문자열을 구성하는 문자 또는 기호의 최소단위가 정의되어야 한다. 한글의 경우는 자소, 음절, 어절  단위를 최소단위로 정의할 수 있으며, 영어의 경우에는 알파벳, 단어를 최소단위로 정의할 수 있다.
+
   편집 연산을 적절히 정의하는 것도 필요하다. 일반적으로는 [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance)의 연산을 사용하며, edit distance 라고 하면 보통은 Levenshtein distance 를 가리킨다. Levenshtein distance 에서는 단위 기호에 대한 삽입, 삭제, 대체, 세 가지 연산을 사용한다.
 
 ### 여러 문서의 유사 중복 계산의 복잡도
