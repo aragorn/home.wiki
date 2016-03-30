@@ -16,6 +16,19 @@
 
 Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하고, 직관적으로 이해하기 용이하다.
 
+#### 유사도를 계산하는 주요 알고리즘
+
+* Cosine similarity
+
+  좁은 의미의 [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity)는 두 벡터의 내적을 두 벡터의 절대값으로 나눈 값이다. 두 벡터가 얼마나 방향이 일치하는지 정도를 알려주는 값이다. 텍스트 문서가 주어진 경우, cosine similarity 를 계산하는 일반적인 접근 방법은 문서 내의 단어를 벡터 공간의 기저(base)로 간주하고, 이 단어들의 출현 빈도를 벡터 성분(vector component)의 크기로 표현하는 것이다. 다른 말로 표현하면, term frequency vector 라 표현한다.
+  Cosine similarity 의 특징은 벡터 성분의 크기가 비슷한 정도를 존중하는 것으로, 문서들에서 동일 단어가 나타났더라도, 그 출현 빈도가 유사한 경우, 더 높은 유사도 점수를 갖는 특징을 갖는다. 반면에 단어의 출현 순서는 유사도에 무관하다.
+
+* Edit distance
+
+  두 문자열이 주어졌을 때, 하나의 문자열을 몇번의 수정 연산을 적용하여 다른 문자열로 변형시킬 수 있는지 알아내어, 그 최소 수정 연산의 횟수로 문자열의 다른 정도 또는 비슷한 정도를 계산하는 알고리즘을 [편집 거리(Edit distance)](https://en.wikipedia.org/wiki/Edit_distance)라고 한다.
+  Edit distance 를 계산할 때에는 문자열을 구성하는 문자 또는 기호의 최소단위가 정의되어야 한다. 한글의 경우는 자소, 음절, 어절  단위를 최소단위로 정의할 수 있으며, 영어의 경우에는 알파벳, 단어를 최소단위로 정의할 수 있다.
+  편집 연산을 적절히 정의하는 것도 필요하다. 일반적으로는 [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance)의 연산을 사용하며, edit distance 라고 하면 보통은 Levenshtein distance 를 가리킨다. Levenshtein distance 에서는 단위 기호에 대한 삽입, 삭제, 대체, 세 가지 연산을 사용한다.
+
 ### 여러 문서의 유사 중복 계산의 복잡도
 
 Bag of Words 를 적용하든, Trigram Shingle 을 적용하든, 문서 단위의 유사 중복 계산 방식은 기본적으로 주어진 한 쌍의 문서에 대해 유사도를 측정한다. N개의 문서집합이 주어진 경우, 모든 문서에 대해 서로 유사도를 측정하는 것이 간단한 접근 방법이며, 이 경우 `N x ( N - 1 )`의 time complexity 를 갖는 계산을 수행해야 한다. 수백건 이상의 문서 집합에 대해서는 실질적으로 적용할 수 없는 방법이다.
