@@ -76,7 +76,7 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
   여러가지 유사도 계산 알고리즘이 알려져 있으며, 이 가운데 어느 것이 우월하거나 더 좋다고 일반화할 수 없다. 필요한 응용 사례에 가장 적절한 방식을 선택하는 것이 좋으며, 이를 위해 이 알고리즘들의 특징을 잘 파악할 필요가 있다.
 
   | 알고리즘               | 유사도값    | 순서         | 빈도         | 길이 제약      |
-  | -------------------- |:-----------:|:-----------:|:-----------:|:-------------:|
+  | -------------------- |:----------- |:----------- |:----------- |:------------- |
   | Cosine similarity    | 0 ~ 1       | Ignored     | Respected   | No   |
   | Levenshtein distance | 0 이상 거리  | Respected   | Respected   | No   |
   | Longest common subsequence | 0 ~ 1 | Respected   | Respected   | No   |
