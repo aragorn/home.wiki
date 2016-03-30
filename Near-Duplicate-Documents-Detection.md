@@ -71,6 +71,10 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
   Jaccard index 는 0 ~ 1 사이의 값을 가지며, 동일한 두 집합의 Jaccard index 는 1 이 된다.
 
+* Euclidean distance
+
+  2차원 공간 또는 3차원 공간에서 일상생활에서 인지하는 두 장소의 거리이다. 다차원 공간을 다룰 때에는 Euclidean distance 가 유용하지 않기 때문에, 보통 사용하지 않는다. 자세한 것은 [Why is Euclidean distance not a good metric in high dimensions?](http://stats.stackexchange.com/questions/99171/why-is-euclidean-distance-not-a-good-metric-in-high-dimensions) 라는 질의 응답을 참고하면 도움이 된다.
+
 * 요약
 
   여러가지 유사도 계산 알고리즘이 알려져 있으며, 이 가운데 어느 것이 우월하거나 더 좋다고 일반화할 수 없다. 필요한 응용 사례에 가장 적절한 방식을 선택하는 것이 좋으며, 이를 위해 이 알고리즘들의 특징을 잘 파악할 필요가 있다.
