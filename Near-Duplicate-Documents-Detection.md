@@ -41,7 +41,7 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
   [Longest common subsequence](https://en.wikipedia.org/wiki/Longest_common_subsequence_problem)는 [Longest common substring](https://en.wikipedia.org/wiki/Longest_common_substring_problem) 과 비슷해 보이지만, 다른 문제이다. 전자는 아이템의 출현 순서가 일치하면 되고, 그 중간에 다른 아이템이 삽입되어 있어도 무방하다. 후자는 substring 이기에, 아이템의 출현 사이에 다른 아이템이 삽입되어 있으면 안 된다.
 
-  Longest common subsequence 를 구한 경우, `Resemblance(A, B) = |LCS| / ( |A| + |B| - |LCS| )` 가 된다.
+  Longest common subsequence 를 구한 경우, 순서열 x의 길이를 `|x|`라 표현할 때, `Resemblance(A, B) = |LCS| / ( |A| + |B| - |LCS| )` 가 된다. 즉, LCS길이를 (A길이 + B길이 - LCS길이) 로 나눈 값이다.
 
 * 
 
