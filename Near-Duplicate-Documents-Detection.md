@@ -4,6 +4,10 @@
 
 뉴스, 블로그, 웹문서, 이미지, 쇼핑상품 등을 대상으로 하는 검색서비스를 구현할 때, 수억건 이상의 다수 문서를 검색엔진에 색인하여 서비스를 제공하게 된다. 다수의 데이터를 색인하는 경우, 실질적으로 동일한 문서 또는 유사한 문서가 다수 존재하게 되며, 이러한 중복 문서들은 검색결과의 품질을 떨어뜨리는 원인이 된다. 동시에 문서의 중복을 빠르고 정확하게 판별하는 전처리 시스템을 갖추게 되면, 중복된 문서의 정보를 이용해 주요 랭킹 요소로 사용할 수 있다.
 
+### 개요
+
+수억건 이상의 문서데이터에 대해 유사문서 쌍을 찾아내고 고유ID 또는 원본 문서를 찾아내는 알고리즘과 시스템의 구현 방법을 제시한다. 알고리즘 측면에서 다차원 공간에서 다수의 벡터가 주어진 경우, 모든 벡터들에 대해 Nearest neighbour search 결과를 도출해 내는 시스템을 구현하는 것이다. Locality sensitive hashing, Permutation and prefix matching 을 적용하여 시간 복잡도를 낮추는 대량 데이터 처리 방법을 제시한다. 높은 정확도, 재현률을 보장할 수 있는 알고리즘을 적용하기 위해, Locality sensitive hashing 과 병행하여 계산 비용이 높은 비교 알고리즘을 조합하는 기술적 방법을 제시한다. 아울러, 알고리즘과 시스템의 품질을 측정하기 위해 샘플 데이터에 대한 수작업 정답데이터를 구성하고, 이를 기반으로 정확률, 재현률을 측정하는 방법을 소개한다.
+
 ### 문서 단위로 유사 중복을 판별하는 방법
 
 텍스트로 구성된 문서에서 유사 중복을 판별하는 방법으로 여러가지가 알고리즘이 있다. 이 가운데, 먼저 한 쌍의 문서가 주어졌을 때, 이 문서의 유사 중복 여부를 높은 Precision, Recall 을 보장하는 알고리즘을 구현한다.
@@ -29,7 +33,20 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
   Edit distance 를 계산할 때에는 문자열을 구성하는 문자 또는 기호의 최소단위가 정의되어야 한다. 한글의 경우는 자소, 음절, 어절  단위를 최소단위로 정의할 수 있으며, 영어의 경우에는 알파벳, 단어를 최소단위로 정의할 수 있다.
 
-  편집 연산을 적절히 정의하는 것도 필요하다. 일반적으로는 [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance)의 연산을 사용하며, edit distance 라고 하면 보통은 Levenshtein distance 를 가리킨다. Levenshtein distance 에서는 단위 기호에 대한 삽입, 삭제, 대체, 세 가지 연산을 사용한다.
+  편집 연산을 적절히 정의하는 것도 필요하다. 일반적으로는 [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance)의 연산을 사용하며, edit distance 라고 하면 보통은 Levenshtein distance 를 가리킨다. Levenshtein distance 에서는 단위 기호에 대한 삽입, 삭제, 대체, 세 가지 연산을 사용한다. 각 연산의 비용을 동일하게 볼 수도 있고, 적당한 가중치를 부여할 수도 있다.
+
+* Longest common subsequence
+
+  여러 아이템을 갖는 순서를 가진 나열(순서열, sequence)이 두 개 주어졌을 때, 아이템이 출현한 순서가 두 나열에서 공통적으로 존재하면서, 가장 길이가 긴 순서를 찾아내는 알고리즘이다. 직관적으로 간단히 이해하겠다면, 유닉스의 표준 도구인 [diff(1)](https://en.wikipedia.org/wiki/Diff_utility)의 작동 방식을 살펴보면 된다. Edit distance 를 계산할 때, 삽입, 삭제, 두 가지 연산만을 적용하는 것과 동등한 문제이기도 하다.
+
+  [Longest common subsequence](https://en.wikipedia.org/wiki/Longest_common_subsequence_problem)는 [Longest common substring](https://en.wikipedia.org/wiki/Longest_common_substring_problem) 과 비슷해 보이지만, 다른 문제이다. 전자는 아이템의 출현 순서가 일치하면 되고, 그 중간에 다른 아이템이 삽입되어 있어도 무방하다. 후자는 substring 이기에, 아이템의 출현 사이에 다른 아이템이 삽입되어 있으면 안 된다.
+
+  Longest common subsequence 를 구한 경우, `Resemblance(A, B) = |LCS| / ( |A| + |B| - |LCS| )` 가 된다.
+
+* 
+
+
+
 
 ### 여러 문서의 유사 중복 계산의 복잡도
 
