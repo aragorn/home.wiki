@@ -56,7 +56,7 @@ Bag of Words 를 적용하든, Trigram Shingle 을 적용하든, 문서 단위�
 
 이 문제를 해결하는 방법 가운데, 실용적으로 접근 가능한 방법으로 [Locality sensitive hashing](https://en.wikipedia.org/wiki/Locality-sensitive_hashing) 을 적용한 사례가 잘 알려져 있다. Locality sensitive hashing 은 다차원 벡터의 차원을 축소시키는 hash function 을 적용시킬 때, 암호화 hash 와 달리, 유사한 항목들의 충돌 확률이 높이는 hash function 을 적용시키는 방식이다. hash value 을 도출한 후에는, 이 hash value 사이의 hamming distance 가 가까운 것을 유사한 항목으로 볼 수 있다.
 
-Locality sensitive hashing 구현 방법으로 여러가지가 알려져 있는데, 구현이 간단하면서 충분히 좋은 성능을 보여주는 방식으로 Simhash 가 적당하다.
+Locality sensitive hashing 구현 방법으로 [MinHash(min-wise independent permutations)](https://en.wikipedia.org/wiki/MinHash), Simhash 등 여러가지가 알려져 있는데, 구현이 간단하면서 충분히 좋은 성능을 보여주는 방식으로 Simhash 가 적당하다.
 
 ### Simhash 계산 방법
 
