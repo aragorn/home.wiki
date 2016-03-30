@@ -10,11 +10,11 @@
 
 ### 문서 단위로 유사 중복을 판별하는 방법
 
-텍스트로 구성된 문서에서 유사 중복을 판별하는 방법으로 여러가지가 알고리즘이 있다. 이 가운데, 먼저 한 쌍의 문서가 주어졌을 때, 이 문서의 유사 중복 여부를 높은 Precision, Recall 을 보장하는 알고리즘을 구현한다.
+텍스트로 구성된 문서에서 유사 중복을 판별하는 방법으로 여러가지가 알고리즘이 있다. 이 가운데, 먼저 한 쌍의 문서에 대해 유사 중복을 판별하는데 있어, 높은 정확률(Precision), 재현률(Recall) 을 보여주는 알고리즘을 구현한다.
 
 일반적으로 문서를 단어 단위로 구분하여 [Bag of Words](https://en.wikipedia.org/wiki/Bag-of-words_model) 를 구성하는 방법이 있는데, 이는 문장 내의 단어 구성이 유사하면, 실질적으로 상당히 다른 문장이더라도 유사도가 높게 측정되는 제약이 있다.
 
-표절, 스크랩, 일부 단어를 대체하는 어뷰징 포스팅, 미러링 페이지 등 실질적으로 문장 구성이 거의 유사한 텍스트의 중복을 판별하는 방법으로는 어절 단위의 Shingle 을 사용하는 것이 적당하다. 한국어 텍스트를 기준으로 실험한 결과, 문장부호를 제거한 어절 단위 Trigram Shingle 을 사용하는 경우, 정확율과 재현율이 모두 높게 나오는 결과를 얻을 수 있었다.
+표절, 스크랩, 일부 단어를 대체하는 어뷰징 포스팅, 미러링 페이지 등 실질적으로 문장 구성이 거의 유사한 텍스트의 중복을 판별하는 방법으로는 어절 단위의 [Shingle](https://en.wikipedia.org/wiki/W-shingling) 을 사용하는 것이 적당하다. 한국어 텍스트를 기준으로 실험한 결과, 문장부호를 제거한 어절 단위 Trigram Shingle 을 사용하는 경우, 정확율과 재현율이 모두 높게 나오는 결과를 얻을 수 있었다.
 
 어절 단위 Trigram Shingle 을 적용하는 경우, 문서 내에서 개별 feature 는 Trigram Shingle 을 사용하고, 유사도는 이 feature들을 대상으로 [Jaccard similarity coefficient](https://en.wikipedia.org/wiki/Jaccard_index)를 계산하는 방법으로 좋은 결과를 얻을 수 있다.
 
@@ -32,17 +32,19 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
 * Edit distance
 
-  두 문자열이 주어졌을 때, 하나의 문자열을 몇번의 수정 연산을 적용하여 다른 문자열로 변형시킬 수 있는지 알아내어, 그 최소 수정 연산의 횟수로 문자열의 다른 정도 또는 비슷한 정도를 계산하는 알고리즘을 [편집 거리(Edit distance)](https://en.wikipedia.org/wiki/Edit_distance)라고 한다.
+  두 문자열이 주어졌을 때, 하나의 문자열에 몇 번의 수정 연산을 적용하여 다른 문자열로 변형시킬 수 있는지 알아내어, 그 최소 수정 연산의 횟수로 문자열의 다른 정도 또는 비슷한 정도를 계산하는 알고리즘을 [편집 거리(Edit distance)](https://en.wikipedia.org/wiki/Edit_distance)라고 한다.
 
   Edit distance 를 계산할 때에는 문자열을 구성하는 문자 또는 기호의 최소단위가 정의되어야 한다. 한글의 경우는 자소, 음절, 어절  단위를 최소단위로 정의할 수 있으며, 영어의 경우에는 알파벳, 단어를 최소단위로 정의할 수 있다.
 
-  편집 연산을 적절히 정의하는 것도 필요하다. 일반적으로는 [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance)의 연산을 사용하며, edit distance 라고 하면 보통은 Levenshtein distance 를 가리킨다. Levenshtein distance 에서는 단위 기호에 대한 삽입, 삭제, 대체, 세 가지 연산을 사용한다. 각 연산의 비용을 동일하게 볼 수도 있고, 적당한 가중치를 부여할 수도 있다.
+  편집 연산을 적절히 정의하는 것도 필요하다. 일반적으로는 [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance)의 연산을 사용하며, edit distance 라고 하면 보통은 Levenshtein distance 를 가리킨다. Levenshtein distance 에서는 기호에 대한 삽입, 삭제, 대체, 세 가지 연산을 사용한다. 각 연산의 비용을 동일하게 볼 수도 있고, 적당한 가중치를 부여할 수도 있다.
 
   Edit distance 를 이용해 두 입력의 유사도를 0 ~ 1 사이로 계산하는 방법은 수학적으로 의미가 없어 사용하지 않는다. Edit distance 는 0 이상의 값으로 표현된다.
 
 * Longest common subsequence
 
   여러 아이템을 갖는 순서를 가진 나열(순서열, sequence)이 두 개 주어졌을 때, 아이템이 출현한 순서가 두 나열에서 공통적으로 존재하면서, 가장 길이가 긴 순서를 찾아내는 알고리즘이다. 직관적으로 간단히 이해하겠다면, 유닉스의 표준 도구인 [diff(1)](https://en.wikipedia.org/wiki/Diff_utility)의 작동 방식을 살펴보면 된다. Edit distance 를 계산할 때, 삽입, 삭제, 두 가지 연산만을 적용하는 것과 동등한 문제이기도 하다.
+
+  [diff(1)](https://en.wikipedia.org/wiki/Diff_utility)의 경우, 아이템 단위를 텍스트 파일의 줄(line)로 보는 것이다. 두 텍스트파일에서 어떤 줄의 문자열이 일치하면 동일한 아이템으로 간주하고, 줄 단위로 삽입, 삭제 연산을 계산하게 된다. 텍스트의 유사도를 계산할 때, 영어는 단어나 알파벳, 한국어는 어절, 음절, 자소 등을 아이템 단위로 삼을 수 있으며, 각각의 경우 유사도 계산값이 달라질 것이므로, 의도하는 목적에 따라 적절한 아이템 기준을 잡아야 한다.
 
   [Longest common subsequence](https://en.wikipedia.org/wiki/Longest_common_subsequence_problem)는 [Longest common substring](https://en.wikipedia.org/wiki/Longest_common_substring_problem) 과 비슷해 보이지만, 다른 문제이다. 전자는 아이템의 출현 순서가 일치하면 되고, 그 중간에 다른 아이템이 삽입되어 있어도 무방하다. 후자는 substring 이기에, 아이템의 출현 사이에 다른 아이템이 삽입되어 있으면 안 된다.
 
