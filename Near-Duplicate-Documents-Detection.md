@@ -73,7 +73,7 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
 * Jaccard index
 
-  주어진 두 집합에서 교집합의 크기를 상대적인 값으로 계산한 값이다. `Jaccard(A, B) = | 교집합(A,B) | / | 합집합(A,B) |`로 표현할 수 있다. 문자열을 비교할 때에는 문자열을 적절한 기준으로 구분하여 원소로 간주하여, 이 원소들의 집합을 사용하며, 영문의 경우에는 단어를 원소로 간주하는 방식을 쓰는 경우가 많다. 문자열을 집합으로 치환하기 때문에, 문자열 내의 단어 출현 순서를 무시하게 되는 효과가 발생한다.
+  주어진 두 집합에서 합집합의 크기 대비 교집합의 크기를 계산한 값이다. `Jaccard(A, B) = | 교집합(A,B) | / | 합집합(A,B) |`로 표현할 수 있다. 문자열을 비교할 때에는 문자열을 적절한 기준으로 구분하여 원소로 간주하여, 이 원소들의 집합을 사용하며, 영문의 경우에는 단어를 원소로 간주하는 방식을 쓰는 경우가 많다. 문자열을 집합으로 치환하기 때문에, 문자열 내의 단어 출현 순서를 무시하게 되는 효과가 발생한다.
 
   Jaccard index 는 0 ~ 1 사이의 값을 가지며, 동일한 두 집합의 Jaccard index 는 1 이 된다.
 
@@ -83,7 +83,7 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
 * 요약
 
-  여러가지 유사도 계산 알고리즘이 알려져 있으며, 이 가운데 어느 것이 우월하거나 더 좋다고 일반화할 수 없다. 필요한 응용 사례에 가장 적절한 방식을 선택하는 것이 좋으며, 이를 위해 이 알고리즘들의 특징을 잘 파악할 필요가 있다.
+  여러가지 유사도 계산 알고리즘이 알려져 있으며, 이 가운데 어느 것이 우월하거나 더 좋다고 일반화할 수 없다. 필요한 응용 사례에 가장 적절한 방식을 선택하는 것이 좋으며, 이를 위해 각 알고리즘의 특징을 잘 파악할 필요가 있다.
 
   | 알고리즘               | 유사도값    | 순서         | 빈도         | 길이 제약      |
   | -------------------- |:----------- |:----------- |:----------- |:------------- |
@@ -94,7 +94,7 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
   | Jaccard index        | 0 ~ 1       | Ignored     | Ignored     | No    |
 
   위 테이블에서 각 항목의 의미는 다음과 같다.
-    * 유사도값 : 0 ~ 1 사이의 유사도값을 얻는지, 또는 0 이상의 거리만을 얻는지 여부.
+    * 유사도값 : 0 ~ 1 사이의 유사도값을 얻는지, 또는 0 이상의 거리를 얻는지 여부.
     * 순서 : 유사도를 판별하는 개별 feature 들의 출현 순서가 유사도에 반영되면 Respected, 아니면 Ignored.
       * Jaccard index 는 집합으로 데이터를 다루기에 feature 의 출현 순서를 무시하게 되는데, Shingle 과 같은 기법으로 feature 의 출현 순서에 따라 묶음을 만들게 되면, feature 의 출현 순서를 유사도에 반영하게 되는 효과를 얻게 된다.
     * 빈도 : 유사도를 판별하는 개별 feature 들의 출현 빈도가 유사도에 반영되면 Respected, 아니면 Ignored.
@@ -103,26 +103,26 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
 ### 여러 문서의 유사 중복 계산의 복잡도
 
-Bag of Words 를 적용하든, Trigram Shingle 을 적용하든, 문서 단위의 유사 중복 계산 방식은 기본적으로 주어진 한 쌍의 문서에 대해 유사도를 측정한다. N개의 문서집합이 주어진 경우, 모든 문서에 대해 서로 유사도를 측정하는 것이 간단한 접근 방법이며, 이 경우 `N x ( N - 1 )`의 time complexity 를 갖는 계산을 수행해야 한다. 수백건 이상의 문서 집합에 대해서는 실질적으로 적용할 수 없는 방법이다.
+Bag of Words 를 적용하든, Trigram Shingle 을 적용하든, 문서 단위의 유사 중복 계산 방식은 기본적으로 주어진 한 쌍의 문서에 대해 유사도를 측정한다. N개의 문서집합이 주어진 경우, 모든 문서에 대해 서로 유사도를 측정하는 것이 간단한 접근 방법이며, 이 경우 `N x ( N - 1 )`의 time complexity 를 갖는 계산을 수행해야 한다. 수만 건 이상의 문서 집합에 대해서는 실질적으로 적용할 수 없는 방법이다.
 
 이 문제는 다차원 공간에서 [Nearest neighbor search](https://en.wikipedia.org/wiki/Nearest_neighbor_search) 문제로 볼 수 있다.
 
-이 문제를 해결하는 방법 가운데, 실용적으로 접근 가능한 방법으로 [Locality sensitive hashing](https://en.wikipedia.org/wiki/Locality-sensitive_hashing) 을 적용한 사례가 잘 알려져 있다. Locality sensitive hashing 은 다차원 벡터의 차원을 축소시키는 hash function 을 적용시킬 때, 암호화 hash 와 달리, 유사한 항목들의 충돌 확률이 높이는 hash function 을 적용시키는 방식이다. hash value 을 도출한 후에는, 이 hash value 사이의 hamming distance 가 가까운 것을 유사한 항목으로 볼 수 있다.
+이 문제를 해결하는 방법 가운데, 실용적으로 접근 가능한 방법으로 [Locality sensitive hashing](https://en.wikipedia.org/wiki/Locality-sensitive_hashing)이 잘 알려져 있다. Locality sensitive hashing 은 다차원 벡터의 차원을 축소시켜 계산량을 줄이는 기법이며, 차원을 축소시키는 hash function 을 적용시킬 때, 암호화 hash 와 달리, 유사한 항목들의 충돌 확률이 높이는 hash function 을 적용한다. hash value 을 도출한 후에는, 이 hash value 사이의 hamming distance 가 가까운 것을 유사한 항목으로 볼 수 있다.
 
-Locality sensitive hashing 구현 방법으로 [MinHash(min-wise independent permutations)](https://en.wikipedia.org/wiki/MinHash), Simhash 등 여러가지가 알려져 있는데, 구현이 간단하면서 충분히 좋은 성능을 보여주는 방식으로 Simhash 가 적당하다.
+Locality sensitive hashing 구현 방법으로 [MinHash(min-wise independent permutations)](https://en.wikipedia.org/wiki/MinHash), SimHash 등 여러가지가 알려져 있는데, 구현이 간단하면서 충분히 좋은 성능을 보여주는 방식으로 SimHash 가 적당하다.
 
-### Simhash 계산 방법
+### SimHash 계산 방법
 
-Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약된다.
+SimHash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약된다.
 
 ![Detecting Near-Duplicates for Web Crawling - Kunwar Aditya Raghuwanshi](https://raw.githubusercontent.com/aragorn/home/master/images/07_Raghuwanshi_KunwarAditya-Slide6.png)
 
 * 문서에서 feature, weight 를 추출한다. 여러가지 방식으로 feature, weight 를 추출할 수 있는데, 한국어 문서의 경우, 문장부호를 제외한 Trigram Shingle 을 사용할 수 있다. 이때, weight 는 의미가 없어진다. 단어를 사용하는 경우에는 [Inverse Document Frequency](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) 와 같은 weight를 사용할 수 있는데, Trigram Shingle 의 경우에는 IDF 가 의미가 없어지기에 1 로 둘 수 있다. 그러나, weight 를 적절히 할당하여 성능일 높이겠다면, 실험을 통해 탐색할 수 있을 것이다.
-  * "Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약된다."라는 문장이 주어진 경우, Trigram Shingle을 아래와 같이 추출할 수 있다.
+  * "SimHash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약된다."라는 문장이 주어진 경우, Trigram Shingle을 아래와 같이 추출할 수 있다.
 
         ```Groovy
         [
-          'Simhash 계산 방법을',
+          'SimHash 계산 방법을',
           '계산 방법을 간단히',
           '방법을 간단히 정리하면',
           '간단히 정리하면 다음의',
@@ -131,7 +131,7 @@ Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약
         ]
         ```
 
-* feature 에 대해 적당한 hash function 을 적용한다. 최종적으로 64bit fingerprint 를 얻겠다면, 이 단계에서 64bit hash value를 얻어야 한다. MD5, SHA1 등 일반적으로 알려진 암호화 hash를 사용할 수 있다. Trigram Shingle에 MD5를 적용하겠다면, 'Simhash 계산 방법을'와 같은 문자열에 대해 MD5 digest를 얻은 후, 상위 64bit 또는 하위 64bit 을 선택하면 된다.
+* feature 에 대해 적당한 hash function 을 적용한다. 최종적으로 64bit fingerprint 를 얻겠다면, 이 단계에서 64bit hash value를 얻어야 한다. MD5, SHA1 등 일반적으로 알려진 암호화 hash를 사용할 수 있다. Trigram Shingle에 MD5를 적용하겠다면, 'SimHash 계산 방법을'와 같은 문자열에 대해 MD5 digest를 얻은 후, 상위 64bit 또는 하위 64bit 을 선택하면 된다.
 * 여러 feature 에 대해 얻은 64bit hash value 에 대해, 비트 단위로 0 또는 1 의 값을 갖는 리스트를 만든다. 64bit hash value를 계산하였으므로, 64개의 0 또는 1의 값을 갖는 리스트가 각 feature 별로 만들어질 것이다.
 * 여러 feature 의 0 또는 1의 값을 갖는 리스트에 대해, 1은 +weight, 0은 -weight로 간주하여, 리스트의 같은 위치의 값들을 합산한다. 슬라이드의 예시를 설명한다면, 다음과 같다.
   * ` 13 = +w1 + w2 + ... - wn`
@@ -141,11 +141,11 @@ Simhash 계산 방법을 간단히 정리하면 다음의 슬라이드로 요약
   * `-32 = +w1 - w2 + ... - wn`
   * ` 55 = -w1 - w2 + ... + wn`
 * 합산된 값들을 다시 1, 0 의 비트벡터로 전환한다. 0 이상의 값은 1, 0 미만의 값은 0 으로 치환하는 방식을 적용하면 된다. 경계값인 0에 대해 1 또는 0 어느 것을 할당하여도 무방하나, 보통은 0 이상의 값에 대해 1을 할당하는 방식으로 구현하고 있다.
-* 이 비트벡터를 Simhash fingerprint 값으로 사용한다.
+* 이 비트벡터를 SimHash fingerprint 값으로 사용한다.
 
 ### Hamming distance of hash value
 
-Simhash fingerprint 를 계산하면, 이 fingerprint 를 이용해 유사도를 계산할 수 있다. 두 fingerprint의 유사도는 두 fingerprint의 [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)를 사용한다. 주어진 두 해시값의 hamming distance 는 두 값의 XOR 값에서 [hamming weight](https://en.wikipedia.org/wiki/Hamming_weight) 또는 population count 를 계산하면 된다.
+SimHash fingerprint 를 계산하면, 이 fingerprint 를 이용해 유사한 정도 또는 다른 정도를 계산할 수 있다. 두 fingerprint의 [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)를 다른 정도로 사용한다. 주어진 두 해시값의 hamming distance 는 두 값의 XOR 값에서 [hamming weight](https://en.wikipedia.org/wiki/Hamming_weight) 또는 population count 를 계산하면 된다.
 
 ```Groovy
 long d1  = 0b0100_1010_1000_1110_1001_0100_1001_0010
@@ -155,9 +155,9 @@ d1 ^ d2 == 0b1000_0100_0000_0100_0000_0000_0010_0000
 hamming_weight( d1 ^ d2 ) == 4
 ```
 
-Simhash fingerprint 가 좋은 품질의 locality sensitive hashing 이라는 것은, 64bit fingerprint를 기준으로 hamming distance 3~4 이내인 쌍을 유사중복으로 간주할 때, Precision과 Recall이 높게 나온다는 것이다. 실제 구현한 Simhash fingerprint 가 그런 특성을 갖는지, 샘플 데이터를 이용해 검증평가하는 과정이 필요하다.
+SimHash fingerprint 가 좋은 품질의 locality sensitive hashing 이라는 것의 의미는, 64bit fingerprint를 기준으로 hamming distance 3~4 이내인 쌍을 유사중복으로 간주할 때, Precision과 Recall이 높게 나온다는 것이다. 실제 구현한 SimHash fingerprint 가 그런 특성을 갖는지, 샘플 데이터를 이용해 검증평가하는 과정이 필요하다.
 
-일반적으로는 64bit fingerprint 를 기준으로 hamming distance 4 또는 5 이내를 유사 중복으로 간주하는 방법을 많이 사용한다.
+일반적으로는 64bit fingerprint 를 기준으로 hamming distance 3, 4 또는 5 이내인 것을 유사 중복으로 간주하는 방법을 많이 사용한다. 어떤 값을 threshold 로 사용할 것인지는 품질 측정을 통해 판단하는 것이 좋으나, Recall 을 높이겠다면 큰 값을 사용하고, Precision 을 높이겠다면 작은 값을 사용하면 된다.
 
 가변길이인 본문 전체에 대해 Bag of Words 또는 Trigram Shingle 기반으로 Jaccard index 를 이용해 중복 정도를 판별하는 방법과 달리, Fingerprint 의 Hamming distance 로 유사 여부를 판단하는 것은 문서 단위로 8byte 정도의 짧은 고정길이 값을 이용해 유사도를 계산할 수 있다는 장점이 있다.
 
@@ -169,11 +169,11 @@ Hamming weight 계산을 빠르게 처리할 수 있는 알고리즘, [POPCNT �
 
 참고 : Gurmeet Singh, Manku; Das Sarma, Anish (2007), "Detecting near-duplicates for web crawling", Proceedings of the 16th international conference on World Wide Web. ACM,. (http://www.wwwconference.org/www2007/papers/paper215.pdf)
 
-여러 문서의 64bit fingerprint 가 주어진 경우, hamming distance 4 이내를 유사 중복이라고 가정하자. 5 이상의 값을 갖는 경우는 유사 중복이 아니므로, 유사도를 계산하지 않아도 된다. 5 이상의 값을 갖는 쌍들에 대해 유사도를 검사하지 않고, 4 이내의 값을 갖는 쌍의 후보들에 대해서만 유사도를 계산해 보는 알고리즘을 적용하면, `O ( N log(N) )` 의 시간복잡도로 모든 중복을 검출할 수 있으며, 이 알고리즘을 Permutation and prefix matching 이라고 하겠다.
+여러 문서의 64bit fingerprint 가 주어진 경우, hamming distance 4 이내를 유사 중복이라고 가정하자. 5 이상의 값을 갖는 경우는 유사 중복이 아니므로, 유사도를 계산하지 않아도 된다. 5 이상의 값을 갖는 쌍들에 대해 유사도를 검사하지 않고, 4 이내의 값을 갖는 쌍의 후보들에 대해서만 유사도를 계산해 보는 알고리즘을 적용하면, `O ( N log(N) )` 의 시간복잡도에 모든 중복을 검출할 수 있으며, 이 알고리즘을 Permutation and prefix matching 이라고 하겠다.
 
 Manku 의 논문에서 구체적인 구현 방법이 제시되어 있으나, 이 방법을 지칭하는 이름이 붙어 있지 않은 것 같다. Naidan(2015)의 논문에서는 Permutation Search Method 라고 지칭하기도 한다. 조금 긴 이름이기는 하나, Permutation and prefix matching 이라고 지칭하는 것이 적당할 것으로 생각된다.
 
-간단히 이 알고리즘을 작동 방식을 설명 또는 증명하면 다음과 같다.
+구체적인 예시와 함께 이 알고리즘의 작동 방식을 설명하면 다음과 같다.
 
 1. 64bit fingerprint 에서 4개 이내의 비트가 다른 경우를 찾고자 한다.
 2. 64bit fingerprint 를 적당히 5개 영역으로 구분한다. 앞에서부터 13bit, 13bit, 13bit, 13bit, 12bit 로 가능하면 크기가 비슷하게 구분한다. 이 영역을 앞에서부터 a, b, c, d, e 라고 이름 붙인다.
