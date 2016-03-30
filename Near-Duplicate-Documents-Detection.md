@@ -47,6 +47,7 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
   [diff(1)](https://en.wikipedia.org/wiki/Diff_utility)의 경우, 아이템 단위를 텍스트 파일의 줄(line)로 보는 것이다. 두 텍스트파일에서 어떤 줄의 문자열이 일치하면 동일한 아이템으로 간주하고, 줄 단위로 삽입, 삭제 연산을 계산하게 된다. 텍스트의 유사도를 계산할 때, 영어는 단어나 알파벳, 한국어는 어절, 음절, 자소 등을 아이템 단위로 삼을 수 있으며, 각각의 경우 유사도 계산값이 달라질 것이므로, 의도하는 목적에 따라 적절한 아이템 기준을 잡아야 한다.
 
   diff(1) 를 실행할 때, 다음과 같이 옵션을 지정하는 경우, 두 파일의 Longest common subsequence 만을 출력해서 살펴볼 수 있다.
+
   `diff --old-line-format='' --new-line-format='' --unchanged-line-format='%L' file1.txt file2.txt`
 
   [Longest common subsequence](https://en.wikipedia.org/wiki/Longest_common_subsequence_problem)는 [Longest common substring](https://en.wikipedia.org/wiki/Longest_common_substring_problem) 과 비슷해 보이지만, 다른 문제이다. 전자는 아이템의 출현 순서가 일치하면 되고, 그 중간에 다른 아이템이 삽입되어 있어도 무방하다. 후자는 substring 이기에, 아이템의 출현 사이에 다른 아이템이 삽입되어 있으면 안 된다.
