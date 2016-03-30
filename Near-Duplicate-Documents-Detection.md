@@ -50,20 +50,21 @@ Jaccard similarity coefficient 는 유사도 계산 과정을 직접 확인하�
 
 * Hamming distance
 
-  [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)는 길이가 동일한 문자열에 대해 각 위치의 문자가 동일하지 않은 정도를 말한다. 이론적으로는 비교하는 대상이 문자 또는 기호이나, 일반적인 응용사례에서는 이진 문자열을 사용하며, bit 단위로 동일한지 여부를 판단한다.
+  길이가 동일한 문자열에 대해 각 위치의 문자가 동일하지 않은 것의 갯수를 [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance)라 한다. 이론적으로는 비교하는 대상이 문자 또는 기호이고, 문자나 기호(symbol)를 필요에 따라 정의하면 된다. 일반적인 응용사례에서는 이진 문자열을 사용하며, bit 단위로 동일한지 여부를 판단한다. 즉, 기호를 bit 로 보는 것이다.
 
     ```Groovy
     long d1  = 0b0100_1010_1000_1110_1001_0100_1001_0010
     long d2  = 0b1100_1110_1000_1010_1001_0100_1011_0010
 
     d1 ^ d2 == 0b1000_0100_0000_0100_0000_0000_0010_0000
-    hamming_weight( d1 ^ d2 ) == 4
+    hamming_distance(d1, d2) == hamming_weight( d1 ^ d2 ) == 4
     ```
 
-
-
+  위의 예시와 같이 길이가 동일한 두 값을 Binary String 간주하고, 두 문자열의 XOR 을 계산한 후, 비트값 1의 갯수를 센 값이 Hamming distance 이다.
 
 * Jaccard index
+
+  주어진 두 집합에서 교집합의 크기를 상대적인 값으로 계산한 값이다. `Jaccard(A, B) = | 교집합(A,B) | / | 합집합(A,B) |`로 표현할 수 있다. 문자열을 비교할 때에는 문자열을 적절한 기준으로 구분하여 원소로 간주하여, 이 원소들의 집합을 사용하며, 영문의 경우에는 단어를 원소로 간주하는 방식을 쓰는 경우가 많다.  
 
 * 요약
   cosine similarity 는 순서 무관, 빈도 존중, hamming distance 는 길이가 같아야 함, edit distance 는 순서 존중, jaccard coefficient 는 순서 무관, 빈도 무관.
