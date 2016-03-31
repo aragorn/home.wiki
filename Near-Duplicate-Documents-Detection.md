@@ -261,6 +261,7 @@ Permutation and prefix matching 구현을 Hadoop 기반 Map-Reduce 프로세스�
 
 ### 레퍼런스
 
+* Efficient Similarity Query Processing (http://www.cse.unsw.edu.au/~weiw/project/simjoin.html)
 * Bilegsaikhan Naidan; Leonid Boytsov; Eric Nyberg, 2015, "Permutation Search Methods are Efficient, Yet Faster Search is Possible" (http://www.vldb.org/pvldb/vol8/p1618-naidan.pdf)
 * Longest Common Subsequence - Lian’en Huang et al, 2008, "Achieving both High Precision and High Recall in Near-duplicate Detection" (http://sewm.pku.edu.cn/TianwangLiterature/2008/2008-CIKM-Achieving%20both%20high%20precision%20and%20high%20recall%20in%20near-duplicate%20detection.pdf)
 * Moses S. Charikar, "Similarity Estimation Techniques from Rounding Algorithms", In proceedings of the 34th Annual ACM Symposium on Theory of Computing, pp. 380-388, 2002 (http://www.cs.princeton.edu/courses/archive/spr04/cos598B/bib/CharikarEstim.pdf)
