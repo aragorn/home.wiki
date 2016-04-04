@@ -10,7 +10,16 @@
 
 ### 목차
 
-[[_TOC_]]
+* [문서 단위로 유사 중복을 판별하는 방법](#문서-단위로-유사-중복을-판별하는-방법)
+  * [유사도를 계산하는 주요 알고리즘](#유사도를-계산하는-주요-알고리즘) 
+* [여러 문서의 유사 중복 계산의 복잡도](#여러-문서의-유사-중복-계산의-복잡도) 
+* [SimHash 계산 방법](#simhash-계산-방법)
+* [Hamming distance of hash value](#hamming-distance-of-hash-value)
+* [Large scale similarity calculation by permutation and prefix matching](#large-scale-similarity-calculation-by-permutation-and-prefix-matching)
+  * [Permutation 생성 방식 변경](#permutation-생성-방식-변경)
+  * [재귀적인 Permutation and prefix matching 방식](#재귀적인-permutation-and-prefix-matching-방식)
+* [Hadoop 기반 Map-Reduce 처리를 위한 입출력 설계](#hadoop-기반-map-reduce-처리를-위한-입출력-설계)
+* [레퍼런스](#레퍼런스)
 
 ### 문서 단위로 유사 중복을 판별하는 방법
 
