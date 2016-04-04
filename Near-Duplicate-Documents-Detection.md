@@ -18,8 +18,8 @@
 * [Large scale similarity calculation by permutation and prefix matching](#large-scale-similarity-calculation-by-permutation-and-prefix-matching)  - 1차 완료
   * [Permutation 생성 방식 변경](#permutation-생성-방식-변경)
   * [재귀적인 Permutation and prefix matching 방식](#재귀적인-permutation-and-prefix-matching-방식)
-* [Hadoop 기반 Map-Reduce 처리를 위한 입출력 설계](#hadoop-기반-map-reduce-처리를-위한-입출력-설계)
-  * 작성중
+* [Hadoop 기반 Map-Reduce 처리를 위한 입출력 설계](#hadoop-기반-map-reduce-처리를-위한-입출력-설계) - 작성 중
+  * 절차 1) 중복쌍 찾기, 2) 유사 중복쌍 찾기, 3) 유사 중복쌍의 중복제거, 4) 원본문서 찾기, 5) 중복쌍과 유사 중복쌍의 병합
   * 중복 해시값의 전처리
   * LSH 와 Uncompressed text 의 병합
 * Online Processing of Streaming Data - 준비 중
