@@ -42,9 +42,10 @@ sudo apt-get install oracle-java8-installer
 * ```apt-get install haveged -y``` 명령으로 haveged 를 설치한다.
 
 * 참고할 자료
-** http://stackoverflow.com/questions/27612209/spring-boot-application-wont-boot-at-startup-inside-docker
-** https://blog.pivotal.io/pivotal-cloud-foundry/features/challenges-with-randomness-in-multi-tenant-linux-container-platforms
-** http://scott.quine.io/2015/05/10/when-dev-random-fights-back.html
+  * http://stackoverflow.com/questions/27612209/spring-boot-application-wont-boot-at-startup-inside-docker
+  * https://blog.pivotal.io/pivotal-cloud-foundry/features/challenges-with-randomness-in-multi-tenant-linux-container-platforms
+  * http://scott.quine.io/2015/05/10/when-dev-random-fights-back.html
+
 ## 참고할 자료
 
 * http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html
