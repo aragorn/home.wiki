@@ -30,7 +30,7 @@ sudo apt-get install oracle-java8-installer
 
 ### haveged(8) 설치
 
-* haveged - Generate random numbers and feed linux random device.
+* haveged - Generate random numbers and feed linux random device.  
   The  HAVEGE  (HArdware  Volatile Entropy Gathering and Expansion) algorithm harvests the indirect effects of hardware events on hidden processor state (caches, branch predictors, memory translation tables, etc) to generate a random sequence.
 * Spring Boot 애플리케이션을 실행할 때, 초기화 단계에서 멈추는 현상이 발생할 수 있다. ```gradle bootRun --debug```로 실행하는 경우, 아래와 같은 로깅 메시지에서 멈추는 현상이다. 리눅스 시스템의 막수 생성기에 충분한 엔트로피 입력이 주어지지 않아서 발생하는 현상이다.
 
