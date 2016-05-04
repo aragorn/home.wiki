@@ -39,8 +39,7 @@ sudo apt-get install oracle-java8-installer
 18:28:35.613 [QUIET] [system.out] DEBUG web.Application - Running with Spring Boot v1.3.3.RELEASE, Spring v4.2.4.RELEASE
 18:28:35.613 [QUIET] [system.out] INFO web.Application - The following profiles are active: test
     ```
-
-** ```apt-get install haveged -y``` 명령으로 haveged 를 설치한다.
+* ```apt-get install haveged -y``` 명령으로 haveged 를 설치한다.
 
 * 참고할 자료
 ** http://stackoverflow.com/questions/27612209/spring-boot-application-wont-boot-at-startup-inside-docker
