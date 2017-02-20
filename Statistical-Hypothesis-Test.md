@@ -1,8 +1,6 @@
 
 # Chi Square
 
-* Simple explanation of calculating and understanding
-  * http://practicalsurveys.com/reporting/chisquare.php
 * Tutorial: Pearson's Chi-square Test for Independence
   * http://www.ling.upenn.edu/~clight/chisquared.htm
 
