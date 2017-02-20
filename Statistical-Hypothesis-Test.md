@@ -10,7 +10,7 @@
 * 데이터 집합에서 일부분을 임의로 배제하지 않아야 한다.
 * 각 카테고리의 빈도가 최소 5가 되어야 한다. 5 미만의 빈도인 경우, Chi-square 테스트에 적절하지 않다.
 * Degrees of Freedom
-** Totals of the margins 가 주어진 경우, 카테고리의 셀 가운데 몇개를 채우는 경우, 나머지 값을 모두 채울 수 있는지?
-** (R-1) * (C-1) 로 계산
+  * Totals of the margins 가 주어진 경우, 카테고리의 셀 가운데 몇개를 채우는 경우, 나머지 값을 모두 채울 수 있는지?
+  * (R-1) * (C-1) 로 계산
 * Building a Model of Expected Data 
 
