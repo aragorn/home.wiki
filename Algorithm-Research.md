@@ -12,6 +12,9 @@
 
 * https://en.wikipedia.org/wiki/Matching_(graph_theory)
   * See Definition section. *matched*, *maximal matching*, *maximum matching*, *perfect matching*, *near perfect matching*.
-  * 
+  * In weighted bipartite graphs, finding a **maximum weighted bipartite matching** is known as the assignment problem.
 
-## 
+## Assignment Problem
+
+* https://en.wikipedia.org/wiki/Assignment_problem
+* https://en.wikipedia.org/wiki/Hungarian_algorithm
