@@ -18,3 +18,8 @@
 
 * https://en.wikipedia.org/wiki/Assignment_problem
 * https://en.wikipedia.org/wiki/Hungarian_algorithm
+
+## Estimating Probablity
+
+* https://en.wikipedia.org/wiki/Beta_distribution
+* http://egloos.zum.com/nullmodel/v/3790240
