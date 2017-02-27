@@ -1,7 +1,3 @@
-## Flow network
-
-* https://en.wikipedia.org/wiki/Flow_network
-
 ## Bipartite
 
 * https://en.wikipedia.org/wiki/Bipartite_graph
@@ -14,6 +10,10 @@
   * See Definition section. *matched*, *maximal matching*, *maximum matching*, *perfect matching*, *near perfect matching*.
   * In weighted bipartite graphs, finding a **maximum weighted bipartite matching** is known as the assignment problem.
 
+## Flow network
+
+* https://en.wikipedia.org/wiki/Flow_network
+
 ## Assignment Problem
 
 * https://en.wikipedia.org/wiki/Assignment_problem
@@ -23,3 +23,4 @@
 
 * https://en.wikipedia.org/wiki/Beta_distribution
 * http://egloos.zum.com/nullmodel/v/3790240
+
