@@ -1,3 +1,10 @@
+## Problems
+
+* assignment problem
+* clustering
+* estimating probability
+  * simple beta distribution
+
 ## Bipartite
 
 * https://en.wikipedia.org/wiki/Bipartite_graph
@@ -18,6 +25,11 @@
 
 * https://en.wikipedia.org/wiki/Assignment_problem
 * https://en.wikipedia.org/wiki/Hungarian_algorithm
+
+## Clustering
+
+* https://en.wikipedia.org/wiki/Hierarchical_clustering
+* https://en.wikipedia.org/wiki/Single-linkage_clustering
 
 ## Estimating Probability
 
