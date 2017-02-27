@@ -1,3 +1,6 @@
+
+* https://paper.dropbox.com/doc/Machine-Learning-Deep-Learning-Study-Guides-1aNx7WJ7c3NWf71qnEPOI
+
 ### 정리 안 됨 1
 * Transaction strategies: Understanding transaction pitfalls
   http://www.ibm.com/developerworks/library/j-ts1/
