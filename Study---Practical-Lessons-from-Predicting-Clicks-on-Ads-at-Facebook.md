@@ -20,12 +20,35 @@ My keywords
 * Normalized Cross-Entropy
   * the average log loss per impression divided by what the average log loss per impression would
 be if a model predicted the background click through rate (CTR) for every impression
-  * 
+  * the predictive log loss normalized by the entropy of the background CTR. The background CTR is the average empirical CTR of the training data set.
+  * Normalized Logarithmic Loss
+  * The lower, the better.
+    * the closer the background CTR is to either 0 or 1, the easier it is to achieve a better log loss.
+  * a component in calculating Relative Information Gain (RIG) 
+    * RIG = 1 − NE
+* Calibration
+  * the ratio of the average estimated CTR and empirical CTR
+  * The less the calibration differs from 1, the better the model is.
+* Area-Under-ROC (AUC)
+  * NE measures the goodness of predictions, AUC measures ranking quality without considering calibration.
+  * See \[12\] J. Yi, Y. Chen, J. Li, S. Sett, and T. W. Yan. Predictive model performance: Offline and online evaluations. In KDD, pages 1294–1302, 2013.
 
 My keywords
 * average log loss
+* Normalized Logarithmic Loss
+* relative information gain
+* Area-Under-ROC
 
-## probabilistic linear classifiers and online learning algorithms
+## Prediction Model Structure
+
+* probabilistic linear classifiers and online learning algorithms
+* a hybrid model structure: the concatenation of boosted decision trees and of a probabilistic sparse linear classifier
+* online learning schemes - Stochastic Gradient Descent (SGD) algorithm
+  * L. Bottou. Online algorithms and stochastic approximations. In D. Saad, editor, Online Learning
+and Neural Networks. Cambridge University Press, Cambridge, UK, 1998. revised, oct 2012.
+
+
+### 
 
 
 ## key component required for the online learning layer, the online joiner
