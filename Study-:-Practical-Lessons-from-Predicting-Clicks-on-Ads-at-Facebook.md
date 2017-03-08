@@ -246,12 +246,24 @@ be shown, such as the device used by the users or the current page that the user
 
 ## Discussion
 
+Hybrid model architecture for click prediction
 * Data freshness matters. - worth retraining at least daily.
 * Transforming real-valued input features with boosted decision trees significantly increases the prediction accuracy of probabilistic linear classifiers.
 * Best online learning method: LR with per-coordinate learning rate, which ends up being comparable in performance
 with BOPR.
 
+tradeoff between memory and latency
+* tradeoff between the number of boosted decision trees and accuracy
+* aggressively reduce the number of active features by measuring feature importance
+* historical features are superior to context features
+
 ## References
 
 1. [Photon: Fault-tolerant and Scalable Joining of Continuous Data Streams](https://research.google.com/pubs/pub41318.html)
-2. 
+2. [On-Line Learning in Neural Networks](https://www.cambridge.org/core/books/on-line-learning-in-neural-networks/7D901F98C2A4F1CF69648FDAEF6877CD)
+  * http://www.cambridge.org/catalogue/catalogue.asp?isbn=0511836589
+  * [Online algorithms and stochastic approximations](https://pdfs.semanticscholar.org/e861/7e0970802fce2506b703877b5459c72611c7.pdf)
+
+3.
+4.
+
