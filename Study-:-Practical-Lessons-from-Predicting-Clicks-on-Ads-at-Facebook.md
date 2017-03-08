@@ -33,6 +33,8 @@ be if a model predicted the background click through rate (CTR) for every impres
   * NE measures the goodness of predictions, AUC measures ranking quality without considering calibration.
   * See \[12\] J. Yi, Y. Chen, J. Li, S. Sett, and T. W. Yan. Predictive model performance: Offline and online evaluations. In KDD, pages 1294–1302, 2013.
 
+See [Logarithmic Loss]
+
 My keywords
 * average log loss
 * Normalized Logarithmic Loss
