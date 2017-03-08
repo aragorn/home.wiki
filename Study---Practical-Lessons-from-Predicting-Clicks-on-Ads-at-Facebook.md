@@ -43,13 +43,40 @@ My keywords
 
 * probabilistic linear classifiers and online learning algorithms
 * a hybrid model structure: the concatenation of boosted decision trees and of a probabilistic sparse linear classifier
-* online learning schemes - Stochastic Gradient Descent (SGD) algorithm
+
+* Stochastic Gradient Descent (SGD)
+  * online learning schemes - Stochastic Gradient Descent (SGD) algorithm applied to sparse linear classifiers.
   * L. Bottou. Online algorithms and stochastic approximations. In D. Saad, editor, Online Learning
 and Neural Networks. Cambridge University Press, Cambridge, UK, 1998. revised, oct 2012.
 
+* Bayesian online learning scheme for probit regression (BOPR)
+  * compute p(w|y, x) ( _weight vector_ ) and project it back to the closest factorizing Gaussian
+approximation of p(w) ( _prior_ ).
 
-### 
+* Logistic Regression
+  * compare BOPR to an SGD of the likelihood function
+  * computing the derivative of the log-likelihood and walk a per-coordinate depending step size in the direction of this gradient
 
+* 
+
+References - \[2\], \[7\]
+
+My keywords
+* ....
+
+### Decision tree feature transforms
+
+* Simple ways
+  * For continuous features, a simple trick for learning non-linear transformations is to bin the feature and treat the bin index as a categorical feature.
+  * building tuple input features
+    * For categorical features, the brute force approach consists in taking the Cartesian product
+    * For continuous features, one can do joint binning, using for example a k-d tree
+
+* boosted decision trees
+
+My keywords
+* bin the feature : ??
+* boosted decision trees
 
 ## key component required for the online learning layer, the online joiner
 
