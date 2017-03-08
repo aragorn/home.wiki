@@ -93,6 +93,43 @@ My keywords
 
 ### Data freshness
 
+* the effect of training data freshness on predictive performance
+  * train a model on one particular day and test it on consecutive days.
+  * NE can be reduced by approximately 1% by going from training weekly to training daily.
+    *  worth retraining on a daily basis.
+
+* It may take more than 24 hours to build a boosting model with hundreds of trees from hundreds of millions of instances with a single core cpu.
+  * In a practical case, the training can be done within a few hours via sufficient concurrency in a multi-core
+machine with large amount of memory for holding the whole training set.
+
+### Online linear classifier
+
+* In order to maximize data freshness.
+* several ways of setting learning rates for SGD-based online learning for logistic regression
+  * Per-coordinate learning rate : learning rate for feature i at iteration t
+    * proposed in \[8\]
+  * Per-weight square root learning rate
+  * Per-weight learning rate
+  * Global learning rate
+  * Constant learning rate
+
+* SGD with per-coordinate learning rate achieves the best prediction accuracy
+  * with a NE almost 5% lower than when using per weight learning rate, which performs worst.
+
+* BOPR update equation for the mean is most similar to per-coordinate learning rate version of SGD for LR.
+  * very similar prediction performance in terms of both NE and also calibration.
+
+* advantages of LR over BOPR
+  * model size is half, given that there is only a weight associated to each sparse feature value, rather than a mean and a variance.
+  * In terms of computational expense at prediction time, the LR model requires one inner product, while BOPR models needs two inner products.
+
+* One important advantage of BOPR over LR
+  * Being a Bayesian formulation, it provides a full predictive distribution over the probability of click.
+  * can be used to compute percentiles of the predictive distribution.
+
+My keywords
+* 그다지...
+
 ## key component required for the online learning layer, the online joiner
 
 
