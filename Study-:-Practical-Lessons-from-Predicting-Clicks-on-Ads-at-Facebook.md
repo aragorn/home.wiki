@@ -151,9 +151,107 @@ My keywords
       * looses some of the clicks
         * "click coverage" = clicks successfully joined to impressions / all clicks
 
+* study on the window size and efficiency can be found at \[6\]
+  * easy to reduce this bias to decimal points of a percentage with waiting window sizes that result in manageable memory requirements.
+  * utilizing a request ID as the primary component of the join predicate. A request ID is generated every time a user performs an action (snipped).
 
+* schematic data and model flow
+  * user visits service -> request to the ranker for candidate ads
+  * ads 
+    * -> are passed to user's device
+    * ad and associated features used in ranking -> impression stream
+  * user clicks -> click stream
+  * online joiner : merge impression and click using hash queue -> training stream
 
-## trade accuracy for memory and compute time
+* To achieve the stream-to-stream join the system utilizes a HashQueue consisting of a First-InFirst-Out queue as a buffer window and a hash map for fast random access to label impressions.
 
+* protection mechanisms against anomalies that could corrupt the online learning system
+  * If the click stream becomes stale because of some data infrastructure issue, the online joiner will produce training data that has a very small or even zero empirical CTR.
+  * automatically disconnect the online trainer from the online joiner if the real-time training data distribution changes abruptly.
 
-## tradeoff between training data volume and accuracy
+## Containing Memory and Latency
+
+* trade accuracy for memory and compute time
+
+### Number of boosting trees
+
+* We vary the number of trees from 1 to 2,000 and train the models on one full day of data, and test the prediction performance on the next day. We constrain that no more than 12 leaves in each tree.
+  * normalized entropy as an evaluation metric
+  * Almost all NE improvement comes from the first 500 trees.
+
+### Boosting feature importance
+
+* use the statistic Boosting Feature Importance, which aims to capture the cumulative loss reduction attributable to a feature.
+  * a small number of features contributes the majority of explanatory power while the remaining features have
+only a marginal contribution.
+  * the top 10 features are responsible for about half of the total feature importance, while the last 300 features contribute less than 1% feature importance.
+
+* usefulness of historical and contextual features.
+  * not able to reveal the detail on the actual features we use.
+  * Some example contextual features can be local time of day, day of week, etc. Historical features can be the cumulative number of clicks on an ad, etc.
+
+### Historical features
+
+* two types: contextual features and historical features
+  * contextual features - depends exclusively on current information regarding the context in which an ad is to
+be shown, such as the device used by the users or the current page that the user is on.
+  * historical features - depends on previous interaction for the ad or user
+    * the click through rate of the ad in last week, or the average click through rate of the user
+
+* historical features provide considerably more explanatory power than contextual features
+  * The top 10 features ordered by importance are all historical features.
+  * Among the top 20 features, there are only 2 contextual features despite historical feature occupying roughly 75% of the features in this dataset.
+
+* It should be noticed that contextual features are very important to handle the cold start problem.
+  * For new users and ads.
+
+* test the feature dependency on data freshness
+  * the model with contextual features relies more heavily on data freshness than historical features. 
+  * since historical features describe long-time accumulated user behaviour, which is much more stable than contextual features.
+
+## Coping with Massive Training Data
+
+* tradeoff between training data volume and accuracy
+* a small fraction of a day's worth of data > many hundreds of millions of instances.
+* down sampling
+  * uniform subsampling and negative down sampling
+
+### Uniform subsampling
+
+* a tempting approach
+  * easy to implement
+  * the resulting model can be used without modification on both the subsampled training data and non-subsampled test data.
+* By using only 10% of the data, the normalized entropy is only a 1% reduction in performance relative to the entire training data set.
+
+**My questions**
+ * How to do a uniform subsampling actually?
+
+### Negative down sampling
+
+* the negative down sampling rate has significant effect on the performance of the trained model. 
+* The best performance is achieved with negative down sampling rate set to 0.025.
+
+**My questions**
+ * How to do a negative down sampling actually?
+
+### Model Re-Calibration
+
+* Negative downsampling can speed up training and improve model performance.
+* if a model is trained in a data set with negative downsampling, it also calibrates the prediction in the downsampling space.
+  * if the average CTR before sampling is 0.1% and we do a 0.01 negative downsampling, the empirical CTR will become roughly 10%.
+  * need to re-calibrate the model for live traffic experiment and get back to the 0.1% prediction
+
+**My questions**
+ * Didn't understand negative downsampling.
+
+## Discussion
+
+* Data freshness matters. - worth retraining at least daily.
+* Transforming real-valued input features with boosted decision trees significantly increases the prediction accuracy of probabilistic linear classifiers.
+* Best online learning method: LR with per-coordinate learning rate, which ends up being comparable in performance
+with BOPR.
+
+## References
+
+1. [Photon: Fault-tolerant and Scalable Joining of Continuous Data Streams](https://research.google.com/pubs/pub41318.html)
+2. 
