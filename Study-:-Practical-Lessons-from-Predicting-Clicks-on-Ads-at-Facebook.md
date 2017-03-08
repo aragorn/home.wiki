@@ -74,6 +74,13 @@ My keywords
 
 * boosted decision trees
   * follows Gradient Boosting Machine (GBM) \[5\], where the classic L2-TreeBoost algorithm is used.
+* boosted decision tree based transformation
+  * a supervised feature encoding that converts a real-valued vector into a compact binary-valued vector.
+  * a traversal from root node to a leaf node = a rule on certain features
+  * Fitting a linear classifier on the binary vector = learning weights for the set of rules
+  * Boosted decision trees are trained in a batch manner.
+* My questions
+  * Could not understand differences between LR+Trees, LR only and Trees only. A typical feature engineering experiment will shave off a couple of tens of a percent of relative NE. Then if the lower NE is better, why 96.58% NE is so important?
 
 My keywords
 * bin the feature : ??
