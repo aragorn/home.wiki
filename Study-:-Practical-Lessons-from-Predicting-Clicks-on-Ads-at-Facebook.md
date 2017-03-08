@@ -81,7 +81,7 @@ My keywords
   * Boosted decision trees are trained in a batch manner.
 
 **My questions**
-  * Could not understand differences between LR+Trees, LR only and Trees only. A typical feature engineering experiment will shave off a couple of tens of a percent of relative NE. Then if the lower NE is better, why 96.58% NE is so important?
+  * Could not understand differences between LR+Trees, LR only and Trees only. A typical feature engineering experiment will shave off a couple of tens of a percent of relative NE. Then where the lower NE is better, why 96.58% NE is so important?
 
 My keywords
 * bin the feature : ??
