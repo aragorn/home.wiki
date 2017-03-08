@@ -263,7 +263,14 @@ tradeoff between memory and latency
 2. [On-Line Learning in Neural Networks](https://www.cambridge.org/core/books/on-line-learning-in-neural-networks/7D901F98C2A4F1CF69648FDAEF6877CD)
   * http://www.cambridge.org/catalogue/catalogue.asp?isbn=0511836589
   * [Online algorithms and stochastic approximations](https://pdfs.semanticscholar.org/e861/7e0970802fce2506b703877b5459c72611c7.pdf)
-
-3.
-4.
+3. O. Chapelle and L. Li. An empirical evaluation of thompson sampling.
+4. Internet advertising and the generalized second price auction: Selling billions of dollars worth of keywords.
+5. Greedy function approximation: A gradient boosting machine.
+6. Processing sliding window multi-joins in continuous queries over data streams.
+7. Web-scale bayesian click-through rate prediction for sponsored search advertising in Microsoft’s Bing search engine.
+8. Ad click prediction: a view from the trenches.
+9. Predicting clicks: Estimating the click-through rate for new ads.
+10. Data warehousing and analytics infrastructure at facebook.
+11. Position auctions.
+12. Predictive model performance: Offline and online evaluations.
 
