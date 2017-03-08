@@ -139,6 +139,17 @@ My keywords
 * experimental system that generates real-time training data used to train the linear classifier via online learning.
   * "online joiner"
   * join labels (click/no-click) to training inputs (ad impressions) in an online manner.
+  * The online joiner outputs a real-time training data stream to an infrastructure called Scribe \[10\].
+
+* no such thing as a "no click" button the user can press.
+  * if the user did not click the ad after a fixed, and sufficiently long period of time after seeing the ad.
+  * The length of the waiting time window needs to be tuned carefully.
+    * too long
+      * delays the real-time training data
+      * increases the memory allocated to buffering impressions
+    * too short
+      * looses some of the clicks
+        * "click coverage" = clicks successfully joined to impressions / all clicks
 
 
 
