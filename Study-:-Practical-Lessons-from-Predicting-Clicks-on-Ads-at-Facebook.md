@@ -79,6 +79,9 @@ My keywords
   * a traversal from root node to a leaf node = a rule on certain features
   * Fitting a linear classifier on the binary vector = learning weights for the set of rules
   * Boosted decision trees are trained in a batch manner.
+* significant relative improvement of tree feature transformations
+  * decrease Normalized Entropy by more more than 3.4% relative to the Normalized Entropy of the model with no tree transforms.
+  * the majority of feature engineering experiments only manage to decrease Normalized Entropy by a fraction of a percentage.
 
 **My questions**
   * Could not understand differences between LR+Trees, LR only and Trees only. A typical feature engineering experiment will shave off a couple of tens of a percent of relative NE. Then where the lower NE is the better, why 96.58% NE is so important?
@@ -86,6 +89,8 @@ My keywords
 My keywords
 * bin the feature : ??
 * boosted decision trees
+
+### Data freshness
 
 ## key component required for the online learning layer, the online joiner
 
