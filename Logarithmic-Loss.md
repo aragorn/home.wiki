@@ -9,3 +9,5 @@
   where N is the number of examples, M is the number of classes, and ![y_ij](http://mathurl.com/h9k8rs2.png) is a binary variable indicating whether class j was correct for example i.
 * When the number of classes is 2 (M=2)  
   ![logloss when M=2](http://mathurl.com/jopfhfs.png)
+* https://www.quora.com/What-is-an-intuitive-explanation-for-the-log-loss-function  
+  `The log loss function is simply the objective function to minimize, in order to  fit a log linear probability model to a set of binary labeled examples. Recall that a log linear model assumes that the log-odds of the conditional probability of the target given the features is a weighted linear combination of features . These weights are the parameters of the model which we'd like to learn.`
