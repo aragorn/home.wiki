@@ -18,7 +18,13 @@ My keywords
 
 * Normalized Entropy(NE) and calibration as major evaluation metric
 * Normalized Cross-Entropy
+  * the average log loss per impression divided by what the average log loss per impression would
+be if a model predicted the background click through rate (CTR) for every impression
   * 
+
+My keywords
+* average log loss
+
 ## probabilistic linear classifiers and online learning algorithms
 
 
