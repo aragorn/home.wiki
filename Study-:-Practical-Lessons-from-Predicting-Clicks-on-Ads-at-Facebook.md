@@ -132,7 +132,9 @@ machine with large amount of memory for holding the whole training set.
 My keywords
 * 그다지...
 
-## key component required for the online learning layer, the online joiner
+## Online Data Joiner
+
+* key component required for the online learning layer, the online joiner
 
 
 ## trade accuracy for memory and compute time
