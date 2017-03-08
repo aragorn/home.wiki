@@ -85,6 +85,7 @@ My keywords
 
 **My questions**
   * Could not understand differences between LR+Trees, LR only and Trees only. A typical feature engineering experiment will shave off a couple of tens of a percent of relative NE. Then where the lower NE is the better, why 96.58% NE is so important?
+    * A: It sounds like that a feature engineering experiments would decrease NE by around 0.2%.
 
 My keywords
 * bin the feature : ??
