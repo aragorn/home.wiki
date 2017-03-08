@@ -265,8 +265,10 @@ tradeoff between memory and latency
   * [Online algorithms and stochastic approximations](https://pdfs.semanticscholar.org/e861/7e0970802fce2506b703877b5459c72611c7.pdf)
 3. O. Chapelle and L. Li. An empirical evaluation of thompson sampling.
 4. Internet advertising and the generalized second price auction: Selling billions of dollars worth of keywords.
-5. Greedy function approximation: A gradient boosting machine.
-6. Processing sliding window multi-joins in continuous queries over data streams.
+5. [Greedy function approximation: A gradient boosting machine](https://projecteuclid.org/euclid.aos/1013203451)
+  * https://projecteuclid.org/download/pdf_1/euclid.aos/1013203451
+6. [Processing sliding window multi-joins in continuous queries over data streams](http://dl.acm.org/citation.cfm?id=1315495)
+  * http://www.cs.virginia.edu/~son/cs851/stream/papers/golab.pdf
 7. Web-scale bayesian click-through rate prediction for sponsored search advertising in Microsoft’s Bing search engine.
 8. Ad click prediction: a view from the trenches.
 9. Predicting clicks: Estimating the click-through rate for new ads.
