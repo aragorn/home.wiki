@@ -136,6 +136,10 @@ My keywords
 ## Online Data Joiner
 
 * key component required for the online learning layer, the online joiner
+* experimental system that generates real-time training data used to train the linear classifier via online learning.
+  * "online joiner"
+  * join labels (click/no-click) to training inputs (ad impressions) in an online manner.
+
 
 
 ## trade accuracy for memory and compute time
