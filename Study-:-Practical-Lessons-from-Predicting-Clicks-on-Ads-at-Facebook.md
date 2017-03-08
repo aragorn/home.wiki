@@ -73,6 +73,7 @@ My keywords
     * For continuous features, one can do joint binning, using for example a k-d tree
 
 * boosted decision trees
+  * follows Gradient Boosting Machine (GBM) \[5\], where the classic L2-TreeBoost algorithm is used.
 
 My keywords
 * bin the feature : ??
