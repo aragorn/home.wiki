@@ -17,6 +17,15 @@
 
 http://stackoverflow.com/questions/1859554/what-is-entropy-and-information-gain
 
+## Kullback–Leibler divergence
+
+https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence
+
+In probability theory and information theory, the Kullback–Leibler divergence,\[1\]\[2\] also called information divergence, information gain, relative entropy, KLIC, or KL divergence, is a measure (but not a metric) of the non-symmetric difference between two probability distributions P and Q. The Kullback–Leibler divergence was originally introduced by Solomon Kullback and Richard Leibler in 1951 as the directed divergence between two distributions; Kullback himself preferred the name discrimination information.\[3\] It is discussed in Kullback's historic text, Information Theory and Statistics.\[2\]
+
+Expressed in the language of Bayesian inference, the Kullback–Leibler divergence from Q to P, denoted DKL(P‖Q), is a measure of the information gained when one revises one's beliefs from the prior probability distribution Q to the posterior probability distribution P. In other words, it is the amount of information lost when Q is used to approximate P.\[4\] In applications, P typically represents the "true" distribution of data, observations, or a precisely calculated theoretical distribution, while Q typically represents a theory, model, description, or approximation of P.
+
+
 ## Cross Entropy
 
 ### Wikipedia
