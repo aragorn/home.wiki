@@ -275,5 +275,6 @@ tradeoff between memory and latency
 9. Predicting clicks: Estimating the click-through rate for new ads.
 10. Data warehousing and analytics infrastructure at facebook.
 11. Position auctions.
-12. Predictive model performance: Offline and online evaluations.
+12. [Predictive model performance: Offline and online evaluations](http://dl.acm.org/citation.cfm?doid=2487575.2488215)
+  * http://chbrown.github.io/kdd-2013-usb/kdd/p1294.pdf
 
