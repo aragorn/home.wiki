@@ -68,7 +68,7 @@ My keywords
 
 ### Decision tree feature transforms
 
-* Simple ways
+* Simple ways to transform the input features of a linear classifier in order to improve its accuracy.
   * For continuous features, a simple trick for learning non-linear transformations is to bin the feature and treat the bin index as a categorical feature.
   * building tuple input features
     * For categorical features, the brute force approach consists in taking the Cartesian product
