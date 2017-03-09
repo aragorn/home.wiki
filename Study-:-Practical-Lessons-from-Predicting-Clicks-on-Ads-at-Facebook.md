@@ -63,8 +63,8 @@ approximation of p(w) ( _prior_ ).
 References - \[2\], \[7\]
 
 My keywords
-* SGD
-* BOPR
+* Stochastic Gradient Descent
+* Bayesian online learning scheme for probit regression, BOPR
 
 ### Decision tree feature transforms
 
@@ -92,7 +92,7 @@ My keywords
     * A: continuous feature -- transform --> categorical feature
 
 My keywords
-* boosted decision trees
+* Boosted decision trees - [[Decision Trees]]
 * Gradient Boosting Machine
 
 ### Data freshness
