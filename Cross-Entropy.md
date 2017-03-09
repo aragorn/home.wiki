@@ -24,9 +24,12 @@ http://stackoverflow.com/questions/1859554/what-is-entropy-and-information-gain
 https://en.wikipedia.org/wiki/Cross_entropy
 
 In information theory, the cross entropy between two probability distributions p and q over the same underlying set of events measures the average number of bits needed to identify an event drawn from the set, if a coding scheme is used that is optimized for an "unnatural" probability distribution q, rather than the "true" distribution p.
-정보이론에서 교차 엔트로피는 
+
+동일한 사건 집합에 대한 두 확률 분포 p, q가 있을 때, "실제" 분포인 p 가 아니라 "가상" 확률분포 q 에 최적화된 부호화 방식을 적용하였을 때, 사건 집합의 사건을 식별하는데 필요한 평균 비트수를 측정한다.
 
 ![cross entropy for discrete p and q](https://wikimedia.org/api/rest_v1/media/math/render/svg/0cb6da032ab424eefdca0884cd4113fe578f4293)
+
+### Explanations
 
 
 
