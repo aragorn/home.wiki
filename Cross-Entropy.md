@@ -7,9 +7,11 @@
   ![change in entropy](https://wikimedia.org/api/rest_v1/media/math/render/svg/b9e94797c5d1bbc306b4db93ff507214cf9f24ea)]
 * Information Theory
   * https://en.wikipedia.org/wiki/Entropy_(information_theory)  
-  In information theory, systems are modeled by a transmitter, channel, and receiver. The transmitter produces messages that are sent through the channel. The channel modifies the message in some way. The receiver attempts to infer which message was sent. In this context, entropy (more specifically, Shannon entropy) is the expected value (average) of the information contained in each message. 'Messages' can be modeled by any flow of information.  
-  ![entropy of X](https://wikimedia.org/api/rest_v1/media/math/render/svg/548b7c047f49db00920b3360bccd4267fa482261)  
-  ![entropy of X](https://wikimedia.org/api/rest_v1/media/math/render/svg/9017e7f5171f1770f8bd702487f297b77df8a907)
+  In information theory, systems are modeled by a transmitter, channel, and receiver. The transmitter produces messages that are sent through the channel. The channel modifies the message in some way. The receiver attempts to infer which message was sent. In this context, entropy (more specifically, Shannon entropy) is the expected value (average) of the information contained in each message. 'Messages' can be modeled by any flow of information.
+    * Named after Boltzmann's Η-theorem, Shannon defined the entropy Η (Greek capital letter eta) of a discrete random variable X with possible values {x1, ..., xn} and probability mass function P(X) as:  
+    ![entropy of X](https://wikimedia.org/api/rest_v1/media/math/render/svg/548b7c047f49db00920b3360bccd4267fa482261)  
+    * ![entropy of X](https://wikimedia.org/api/rest_v1/media/math/render/svg/9017e7f5171f1770f8bd702487f297b77df8a907)  
+    where b is the base of the logarithm used. Common values of b are 2, Euler's number e, and 10, and the unit of entropy is shannon for b = 2, nat for b = e, and hartley for b = 10.[6] When b = 2, the units of entropy are also commonly referred to as bits.
 * Explanation on entropy using colored flashing lights
   * http://stackoverflow.com/a/1860077
 
