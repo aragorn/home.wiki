@@ -26,6 +26,7 @@ be if a model predicted the background click through rate (CTR) for every impres
     * the closer the background CTR is to either 0 or 1, the easier it is to achieve a better log loss.
   * a component in calculating Relative Information Gain (RIG) 
     * RIG = 1 − NE
+  * ![normalized cross entropy](https://github.com/aragorn/home/raw/master/images/normalized_cross_entropy.png)
 * Calibration
   * the ratio of the average estimated CTR and empirical CTR
   * The less the calibration differs from 1, the better the model is.
