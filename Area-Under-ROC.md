@@ -21,7 +21,7 @@ The graph at right(above) shows three ROC curves representing excellent, good, a
 
 ## Some quotes - 1
 
-* J. Yi, Y. Chen, J. Li, S. Sett, and T. W. Yan. Predictive model performance: Offline and online evaluations. In KDD, pages 1294–1302, 2013.
+* J. Yi, Y. Chen, J. Li, S. Sett, and T. W. Yan. [Predictive model performance: Offline and online evaluations](http://chbrown.github.io/kdd-2013-usb/kdd/p1294.pdf). In KDD, pages 1294–1302, 2013.
 
 ### 4.1 AUC
 
