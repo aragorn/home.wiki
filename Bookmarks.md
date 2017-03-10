@@ -3,6 +3,7 @@
 * http://gorakgarak.tistory.com/category/%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D/%20TensorFlow
 * http://darkpgmr.tistory.com/category/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5
 * http://norman3.github.io/prml/
+* https://www.coursera.org/learn/ml-classification
 
 ### 정리 안 됨 1
 * Transaction strategies: Understanding transaction pitfalls
