@@ -31,5 +31,31 @@ that different.
       * Start from empty decision tree
       * Split on __next best attribute (feature)__
       * Recurse
-
+  * Choosing a good attribute
+* Entropy and information gain
+  * Measuring uncertainty
+    * Good split if we are more certain about classification after split
+      * Deterministic good (all true or all false)
+      * Uniform distribution bad
+  * Entropy
+    * _More uncertainty, more entropy!_
+  * Andrew Moore’s Entropy in a nutshell
+  * Information Gain
+    * Advantage of attribute – decrease in uncertainty
+      * Entropy of Y before you split
+      * Entropy after split
+        * Weight by probability of following each branch, i.e., normalized number of records 
+    * Information gain is difference
+      * IG(X) = H(Y) - H(Y|X)
+* Decision trees with IG
+  * Learning decision trees
+    * Start from empty decision tree
+    * Split on __next best attribute (feature)__
+  * Information Gain Example
+    * Look at all the information gains...
+  * A Decision Stump
+  * Base Case One - Don't split a node if all matching records have the same output value
+  * Base Case Two - Don't split a node if none of the attributes can create multiple non-empty children
+    * No attributes can distinguish
+  * Base Cases: An idea
 
