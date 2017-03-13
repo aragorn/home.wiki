@@ -94,6 +94,7 @@ My keywords
 My keywords
 * Boosted decision trees - [[Decision Trees]]
 * Gradient Boosting Machine
+* [[Boosting]]
 
 ### Data freshness
 
