@@ -126,7 +126,7 @@ that different.
   * Technical note MaxP_of_chance is a regularization parameter that helps us bias towards simpler models
   * We'll learn to choose the value of these magic parameters soon!
 
-### Summary
+### Summary of so far
 
 What you need to know about decision trees
 * Decision trees are one of the most popular data mining tools
@@ -142,4 +142,36 @@ What you need to know about decision trees
     * Fixed depth/Early stopping
     * Pruning
     * Hypothesis testing
+
+### Bias-Variable Tradeoff
+
+* Fighting the bias-variance tradeoff
+  * Simple (a.k.a. weak) learners are good
+    * e.g., naïve Bayes, logistic regression, decision stumps (or shallow decision trees)
+    * Low variance, don't usually overfit
+  * Simple (a.k.a. weak) learners are bad
+    * High bias, can't solve hard learning problems
+  * Can we make weak learners always good???
+    * No!!!
+    * But often yes...
+* Boosting [Schapire, 1989]
+  * Idea: given a weak learner, run it multiple times on (reweighted) training data, then let learned classifiers vote.
+  * On each iteration t:
+    * weight each training example by how incorrectly it was classified
+    * Learn a hypothesis – h_of_t
+    * A strength for this hypothesis – alpha_of_t
+  * Final classifier:
+    * Practically useful
+    * Theoretically interesting
+* Learning from weighted data
+  * Sometimes not all data points are equal
+    * Some data points are more equal than others
+  * Consider a weighted dataset
+    * D(i) – weight of i th training example (xi,yi)
+  * Now, in all calculations, whenever used, i th training example counts as D(i) "examples"
+    * e.g., MLE for Naïve Bayes, redefine Count(Y=y) to be weighted count
+* Figure 1: The boosting algorithm AdaBoost
+* What alpha_of_t to choose for hypothesis h_of_t
+
+
 
