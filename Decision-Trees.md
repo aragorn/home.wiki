@@ -119,7 +119,27 @@ that different.
     * Continue working you way up until there are no more prunable nodes
   * MaxP_of_chance is a magic parameter you must specify to the decision tree, indicating your willingness to risk fitting noise
 * Pruning example
+  * With MaxP_of_chance = 0.1
+    * Training Set: Percent Wrong 12.50 which was 2.50
+    * Test Set: Percent Wrong 15.91 which was 22.02
+* MaxP_of_change
+  * Technical note MaxP_of_chance is a regularization parameter that helps us bias towards simpler models
+  * We'll learn to choose the value of these magic parameters soon!
 
+### Summary
 
-
+What you need to know about decision trees
+* Decision trees are one of the most popular data mining tools
+  * Easy to understand
+  * Easy to implement
+  * Easy to use
+  * Computationally cheap (to solve heuristically)
+* Information gain to select attributes (ID3, C4.5,…)
+* Presented for classification, can be used for regression and density estimation too
+* Decision trees will overfit!!!
+  * Zero bias classifier → Lots of variance
+  * Must use tricks to find “simple trees”, e.g.,
+    * Fixed depth/Early stopping
+    * Pruning
+    * Hypothesis testing
 
