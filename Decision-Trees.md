@@ -58,4 +58,68 @@ that different.
   * Base Case Two - Don't split a node if none of the attributes can create multiple non-empty children
     * No attributes can distinguish
   * Base Cases: An idea
+    * If all attributes have zero information gain then don't recurse.
+    * The problem with Base Case 3
+    * So you have to recurse on Base Case 3.
+* Basic Decision Tree Building Summarized
+  * BuildTree(DataSet,Output)
+    * If all output values are the same in DataSet, return a leaf node that says "predict this unique output"
+    * If all input values are the same, return a leaf node that says "predict the majority output"
+    * Else find attribute X with highest Info Gain
+    * Suppose X has nX distinct values (i.e. X has arity nX).
+      * Create and return a non-leaf node with nX children.
+      * The i'th child should be built by calling
+        BuildTree(DSi,Output)
+        Where DSi built consists of all those records in DataSet for which X = ith distinct value of X.
+
+### Real-Valued Inputs
+
+* Real-Valued Inputs
+  * "One branch for each numeric value" idea: hopeless
+* Threshold splits
+  * Binary tree, split on attribute X
+* Choosing threshold split
+  * Binary tree, split on attribute X
+  * Search through possible values of t : seems hard!!!
+  * But only finite number of t's are important
+    * Sort data according to X into {x1, ..., xm}
+    * Consider split points of the form xi + (xi+1 - xi) / 2
+* A better idea: thresholded splits
+  * Suppose X is real valued
+  * Define IG(Y|X:t) as H(Y) - H(Y|X:t)
+  * Define H(Y|X:t) = H(Y|X < t) P(X < t) + H(Y|X >= t) P(X >= t)
+  * Then define IG'(Y|X) = max_for_t IG(Y|X:t)
+  * For each real-valued attribute, use IG'(Y|X) for assessing its suitability as a split
+* Example tree using reals
+  * MPG Test set error
+    * Training Set: Percent Wrong 2.50
+    * Test Set: Percent Wrong 21.02
+  * The test set error is much worse than the training set error. why?
+* Decision trees & Learning Bias
+  * Decision trees will overfit
+    * Standard decision trees are have no learning biased
+      * Training set error is always zero!
+      * Lots of variance
+      * Will definitely overfit!!!
+      * Must bias towards simpler trees
+    * Many strategies for picking simpler trees:
+      * Fixed depth
+      * Fixed number of leaves
+      * Or something smarter...
+* Consider this split
+  * example: maker america 0:10, asia 2:5, europe 2:2 where as bad:good
+  * A chi-square test
+    * Suppose that mpg was completely uncorrelated with maker.
+    * What is the chance we’d have seen data of at least this apparent level of association anyway?
+      By using a particular kind of chi-square test, the answer is 13.5%
+* Using Chi-squared to avoid overfitting
+  * Build the full decision tree as before
+  * But when you can grow it no more, start to prune
+    * Beginning at the bottom of the tree, delete splits in which p_of_chance > MaxP_of_chance
+    * Continue working you way up until there are no more prunable nodes
+  * MaxP_of_chance is a magic parameter you must specify to the decision tree, indicating your willingness to risk fitting noise
+* Pruning example
+
+
+
 
