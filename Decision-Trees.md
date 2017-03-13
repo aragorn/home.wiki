@@ -173,5 +173,43 @@ What you need to know about decision trees
 * Figure 1: The boosting algorithm AdaBoost
 * What alpha_of_t to choose for hypothesis h_of_t
 
+JK: I snipped full story of equations.
 
+* Strong, weak classifiers
+  * If each classifier is (at least slightly) better than random
+    * epsilon_of_t < 0.5
+  * AdaBoost will achieve zero training error (exponentially fast):
+  * Is it hard to achieve better than random training error?
+* Boosting: Experimental Results
+  * Comparison of C4.5, Boosting C4.5, Boosting decision stumps (depth 1 trees), 27 benchmark datasets
+JK: I am lost...
+* Boosting and Logistic Regression
+  * Logistic regression assumes:
+JK: what?
+  * And tries to maximize data likelihood:
+JK: what?
+  * Equivalent to minimizing log loss
+* Boosting and Logistic Regression
+  * Logistic regression equivalent to minimizing log loss
+  * Boosting minimizes similar loss function
+  * __Both smooth approximations of 0/1 loss!__
+JK: I am lost...
 
+### Summary of Boosting
+
+* What you need to know about Boosting
+  * Combine weak classifiers to obtain very strong classifier
+    * Weak classifier – slightly better than random on training data
+    * Resulting very strong classifier – can eventually provide zero training error
+  * AdaBoost algorithm
+  * Boosting v. Logistic Regression
+    * Similar loss functions
+    * Single optimization (LR) v. Incrementally improving classification (B)
+  * Most popular application of Boosting:
+    * Boosted decision stumps!
+    * Very simple to implement, very effective classifier
+
+### Acknowledgements
+
+* Much of the decision trees material in the presentation is courtesy of Andrew Moore, from his excellent collection of ML tutorials: http://www.cs.cmu.edu/~awm/tutorials
+* Much of the boosting material in the presentation is courtesy of Tom Mitchell
