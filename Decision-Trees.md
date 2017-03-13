@@ -211,5 +211,6 @@ JK: I am lost...
 
 ### Acknowledgements
 
-* Much of the decision trees material in the presentation is courtesy of Andrew Moore, from his excellent collection of ML tutorials: http://www.cs.cmu.edu/~awm/tutorials
+* Much of the decision trees material in the presentation is courtesy of Andrew Moore, from his excellent collection of ML tutorials:
+  * http://www.cs.cmu.edu/~awm/tutorials
 * Much of the boosting material in the presentation is courtesy of Tom Mitchell
