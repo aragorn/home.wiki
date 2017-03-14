@@ -143,7 +143,7 @@ What you need to know about decision trees
     * Pruning
     * Hypothesis testing
 
-### Bias-Variable Tradeoff
+### Bias-Variance Tradeoff
 
 * Fighting the bias-variance tradeoff
   * Simple (a.k.a. weak) learners are good
