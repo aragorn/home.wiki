@@ -9,8 +9,7 @@
 
 ## Decision Trees for Predictive Modeling
 
-https://datamining.bus.utk.edu/Documents/Decision-Trees-for-Predictive-Modeling-(Neville).pdf
-Decision Trees for Predictive Modeling by [Padraic G. Neville](https://support.sas.com/publishing/authors/neville.html), SAS Institute Inc. 4 August 1999
+[Decision Trees for Predictive Modeling](https://datamining.bus.utk.edu/Documents/Decision-Trees-for-Predictive-Modeling-(Neville).pdf) by [Padraic G. Neville](https://support.sas.com/publishing/authors/neville.html), SAS Institute Inc. 4 August 1999
 
 ## Feature Importance
  * http://machinelearningmastery.com/feature-importance-and-feature-selection-with-xgboost-in-python/
