@@ -1,12 +1,20 @@
 
+* MLE - https://en.wikipedia.org/wiki/Maximum_likelihood_estimation
+* MAP - https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation
+
 * Linear regression: Regularization
   * https://www.youtube.com/watch?v=sO4ZirJh9ds
+  * http://www.chioka.in/differences-between-l1-and-l2-as-loss-function-and-regularization/
+
+* Causal Impact - https://google.github.io/CausalImpact/CausalImpact.html
 
 * https://paper.dropbox.com/doc/Machine-Learning-Deep-Learning-Study-Guides-1aNx7WJ7c3NWf71qnEPOI
 * http://gorakgarak.tistory.com/category/%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D/%20TensorFlow
 * http://darkpgmr.tistory.com/category/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5
 * http://norman3.github.io/prml/
 * https://www.coursera.org/learn/ml-classification
+* 한국어 머신러닝 개괄 자료 at 라온피플 - http://laonple.blog.me/220463627091
+
 
 ### 정리 안 됨 1
 * Transaction strategies: Understanding transaction pitfalls
