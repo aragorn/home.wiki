@@ -1,4 +1,7 @@
 
+* Linear regression: Regularization
+  * https://www.youtube.com/watch?v=sO4ZirJh9ds
+
 * https://paper.dropbox.com/doc/Machine-Learning-Deep-Learning-Study-Guides-1aNx7WJ7c3NWf71qnEPOI
 * http://gorakgarak.tistory.com/category/%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D/%20TensorFlow
 * http://darkpgmr.tistory.com/category/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5
