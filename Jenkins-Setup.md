@@ -51,13 +51,13 @@
   ~/.m2/settings.xml 의 문제로 추측하고 여러가지 시도를 해 보았으나, 실제 문제의 원인은 proxy 서버의 접근제어 문제였다. Build With Grails 의 프로퍼티 설정에서 다음과 같이 http.nonProxyHosts 설정을 추가하여 내부서버는 proxy 서버를 통하지 않도록 설정한다.
 
   ```
-grails.env=sandbox
-https.proxyHost=proxy.mycompany.io
-https.proxyPort=3128
-http.proxyHost=proxy.mycompany.io
-http.proxyPort=3128
-http.nonProxyHosts=localhost|127.0.0.0/8|192.168.0.0/16|10.0.0.0/8|172.16.0.0/12|*.mycompany.io|*.companycorp.com|*.mycompany.net|*.mycompany.com
-  ``` 
+  grails.env=sandbox
+  https.proxyHost=proxy.mycompany.io
+  https.proxyPort=3128
+  http.proxyHost=proxy.mycompany.io
+  http.proxyPort=3128
+  http.nonProxyHosts=localhost|127.0.0.0/8|192.168.0.0/16|10.0.0.0/8|172.16.0.0/12|*.mycompany.io|*.companycorp.com|*.mycompany.net|*.mycompany.com
+  ```
 
 ## JVM Options By Environment Variables
 
