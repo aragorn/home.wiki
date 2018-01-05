@@ -52,11 +52,11 @@
 
   ```
 grails.env=sandbox
-https.proxyHost=proxy.daumkakao.io
+https.proxyHost=proxy.mycompany.io
 https.proxyPort=3128
-http.proxyHost=proxy.daumkakao.io
+http.proxyHost=proxy.mycompany.io
 http.proxyPort=3128
-http.nonProxyHosts=localhost|127.0.0.0/8|192.168.0.0/16|10.0.0.0/8|172.16.0.0/12|*.daumkakao.io|*.daumcorp.com|*.daum.net|*.kakao.com|*.iwilab.com|*.daumkakao.com
+http.nonProxyHosts=localhost|127.0.0.0/8|192.168.0.0/16|10.0.0.0/8|172.16.0.0/12|*.mycompany.io|*.companycorp.com|*.mycompany.net|*.mycompany.com
   ``` 
 
 ## JVM Options By Environment Variables
