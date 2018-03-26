@@ -12,3 +12,27 @@
 
 * https://www.quora.com/What-is-an-intuitive-explanation-for-the-log-loss-function
 > The log loss function is simply the objective function to minimize, in order to  fit a log linear probability model to a set of binary labeled examples. Recall that a log linear model assumes that the log-odds of the conditional probability of the target given the features is a weighted linear combination of features . These weights are the parameters of the model which we'd like to learn.
+----
+### Convexity
+
+MSE(Mean Squared Error)는 logistic function 의 weight 에 대해 convex 가 아니다.
+* http://bcho.tistory.com/1142
+* http://www.holehouse.org/mlclass/06_Logistic_Regression.html
+> * Cost function for logistic regression
+>   * If we use this function for logistic regression this is a non-convex function for parameter optimization.
+> 
+> ...
+> 
+> * Why do we chose this function when other cost functions exist?
+>   * This cost function can be derived from statistics using the principle of maximum likelihood estimation.
+>     * Note this does mean there's an underlying Gaussian assumption relating to the distribution of features. 
+>   * Also has the nice property that it's convex.
+
+
+* How to prove that logistic loss is a convex function?
+  https://math.stackexchange.com/questions/2458438/convexity-of-logistic-loss
+* Why is the error function minimized in logistic regression convex?
+  http://mathgotchas.blogspot.kr/2011/10/why-is-error-function-minimized-in.html
+* Why is a cross-entropy loss function convex for logistic regression, but not for neural networks?
+  https://www.quora.com/Why-is-a-cross-entropy-loss-function-convex-for-logistic-regression-but-not-for-neural-networks
+
