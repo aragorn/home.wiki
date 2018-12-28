@@ -1,3 +1,15 @@
+### 자연어처리
+
+* https://ratsgo.github.io/natural%20language%20processing/2017/03/09/rnnlstm/
+* http://www.kakaobrain.com/blog/9
+* https://brunch.co.kr/@kakao-it/243
+* https://www.youtube.com/watch?v=SoNtAjxA3Jo
+
+* https://www.reddit.com/r/MachineLearning/comments/9nfqxz/r_bert_pretraining_of_deep_bidirectional/
+* https://arxiv.org/abs/1706.03762
+* https://rajpurkar.github.io/SQuAD-explorer/
+
+### 머신러닝
 
 * MLE - https://en.wikipedia.org/wiki/Maximum_likelihood_estimation
 * MAP - https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation
