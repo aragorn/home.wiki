@@ -26,6 +26,7 @@
 * http://norman3.github.io/prml/
 * https://www.coursera.org/learn/ml-classification
 * 한국어 머신러닝 개괄 자료 at 라온피플 - http://laonple.blog.me/220463627091
+* http://solarisailab.com/deep-learning
 
 
 ### 정리 안 됨 1
