@@ -115,6 +115,8 @@ Surrogate key 로서, UUID 를 쓰지 말아야 하는 이유 중 하나와 연�
 
 Natural Key 를 그냥 쓰는 것이 매우 좋은 대안이다.
 
+만일 아직 Natural Key 가 없다면, 이것은 남에게 그 일을 떠넘기는 것이다.
+
 ## 두번째 방법. Natural key 의 hash value 를 사용한다.
 
 Natural Key 가 너무 길거나, 가변길이여서 다루기 힘든 경우가 있다. 대표적으로 url 의 경우, natural key 가 길고 가변길이이다. 이것에 대해, SHA1, MD5, murmur 등 hash function 을 적용하고, 그 hash value 를 natural key 인 것인양, 또는 candidate key 인 것인양 사용하면 된다. human readable representation 으로는 url safe base64 를 사용한다.
