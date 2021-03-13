@@ -46,13 +46,23 @@ key 내부에 code system 을 embed 하였냐 여부는 natural vs surrogate key
 
 ## 그래서 UUID 가 더 낫다.
 
-https://tomharrisonjr.com/uuid-or-guid-as-primary-keys-be-careful-7b2aa3dcb439
+https://mareks-082.medium.com/auto-increment-keys-vs-uuid-a74d81f7476a
+
+이 글 저자의 의견은 각 key 의 Pros, Cons 에서 내 의견과 같거나 비슷하다. 그런데, 마지막 결론은 UUID 가 더 낫다는 것으로 달라진다.
 
 ## Auto increment id 가 더 낫다.
 
 https://stackoverflow.com/questions/4642695/how-to-choose-between-uuids-autoincrement-sequence-keys-and-sequence-tables-for
 
-https://mareks-082.medium.com/auto-increment-keys-vs-uuid-a74d81f7476a
+https://tomharrisonjr.com/uuid-or-guid-as-primary-keys-be-careful-7b2aa3dcb439
+
+이 글 저자의 의견이 나와 비슷하다.
+
+## 그 외
+
+https://www.reddit.com/r/django/comments/fxfehw/uuid_vs_incremental_ids_pros_cons/g4xh3v9?utm_source=share&utm_medium=web2x&context=3
+
+이 댓글도 Pros, Cons 를 잘 요약하고 있다.
 
 ## JK 너는?
 
@@ -66,12 +76,12 @@ https://mareks-082.medium.com/auto-increment-keys-vs-uuid-a74d81f7476a
 
 추측할 수 없다는 것, 그래서 외부에서 존재하는 id 아무거나 하나라도 찍어 맞을 수가 없다는 것을 손에 꼽는 사람들이 있다. 이런 특성이 있다는 건 당연한 것인데, 그것이 security 관점에서 장점이 된다는 것은, "별로..?"라고 본다. Security 를 여기에 의존하면 안 된다. User ID 추측하는 것은 어차피 다른 식으로 수집해서 찍어 맞출 수도 있다.
 
-나의 관점에서 UUID의 장점은, 분산 시스템이 적합하다는 것이다. 중앙 집중된 Online Key Generator 가 아니라는 것이다. UUID는 Globally unique key 를 만들어내기 때문에,
+나의 관점에서 UUID의 장점은, 분산 시스템에 적합하다는 것이다. 중앙 집중된 Online Key Generator 가 아니라는 것이다. UUID는 Globally unique key 를 만들어내기 때문에,
 
 - 여러 마이크로서비스 또는 따로 떨어져서 작동하는 instance 가 각각 key 를 생성할 수 있다. Single Point of Failure 가 사라진다. 성능/대역폭의 병목을 없애기 좋다.
 - 각각 만들어지고 저장된 데이터를 하나로 병합하더라도, key 충돌이 없다. 미국 서부의 시스템이 생성한 key, 미국 동부 시스템이 생성한 key, 서울에서 생성한 key, 일본에서 생성한 key, 각각을 모두 병합해서 BigQuery 에 데이터를 모으더라도, 충돌이 없다.
 
-단점은 너무 길다는 것이다. 소규모 시스템에서는 이 단점이 다른 장점을 모두 가린다고 본다. 이것이 거의 유일한 분명한 이유이다.
+단점은 너무 길다는 것이다. 소규모 시스템에서는 이 단점이 다른 장점을 모두 가린다고 본다. 내가 보기엔 거의 유일한 분명한 이유이다.
 
 - 사람이 인지하고, 부르고, 복붙하고, 다루기 어렵다. 로그에 찍으면 읽을 수 없다. Hexdigit 6글자도 읽기 어려워하는데, 32글자 못 읽고 못 외운다. 화면에 출력할 땐 보통 - 포함하여 36글자이다.
 - 로봇의 터치스크린에 출력하면 어쩌려고? 화면 폭 내에 출력이 가능한가? 보여준다고 해서, 전화통화하면서 읽어줄 수 있나?
@@ -80,7 +90,7 @@ https://mareks-082.medium.com/auto-increment-keys-vs-uuid-a74d81f7476a
 
 JavaScript 에서 별 생각없이 이 ID 를 number 로 다루면, precision 문제 때문에, 뒷부분 자리수 대여섯개가 조용히 날아간다. 버그 있는 줄 모르고, 한참 진행하다 뒤늦게 실수 발견하고 삽질을 하게 된다.
 
-또다른 단점으로 성능에 불리하다. 너무 길다는 것, random value 라는 것. 두 가지 모두 치명적이다. 소규모에서는 성능에 별 이슈가 없지만, large system 에서 UUID 를 key index 로 사용하는 건, 페널티가 너무 크다. 그래서 효율을 위해 다시 incremental number 의 surrogate key 를 내부에 만들어 사용하게 된다.
+또다른 단점으로 성능에 불리하다. 길이가 너무 길다는 것, random value 라는 것, 두 가지 이유 때문에, 저장소가 효율적으로 작동하는데 불리하다. 소규모에서는 성능에 별 이슈가 없지만, large system 에서 UUID 를 key index 로 사용하는 건, 페널티가 크다. 그래서 효율을 위해 다시 incremental number 의 surrogate key 를 내부에 만들어 사용하게 된다.
 
 JK 너라면, 언제 UUID 를 쓸 것이니?
 
