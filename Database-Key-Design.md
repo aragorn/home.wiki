@@ -4,11 +4,11 @@
 
 Database design 에서 Auto increment ID 와 UUID 가운데, 어느 것을 Primary key 로 사용하는 것이 좋은가라는 질문이 있다. FAQ 라고 할만한, 자주 접하며 고민하게 되고, 여러 사람이 겪는 문제인데, 다루기 어려운 문제이다. 소프트웨어 디자인 문제가 보통 그러한데, 명쾌하게 무엇이 더 우월한지 구분하기 어렵고, Pros, Cons 의 각 항목도 평가하기 어렵다.
 
-그래도, 알아두어야 할 문제이니, 몇글자 적어서 주장해 본다.
+그래도, 살펴보고 고민해 보면 좋은 문제이니, 몇글자 적어서 주장해 본다.
 
 # Natural Key vs Surrogate Key
 
-이 두 가지 Key 가 각각 무엇인지에 대해서부터 이해하고 가면 좋겠다. 구글에서 검색하고 레퍼런스 찾아보면, 반복해서 사람들이 질문하고 있고, 답을 정리하고 있는데, 이 부분은 보통 사람들이 답하는 내용이 마음에 들지 않는다.
+이 두 가지 Key 가 각각 무엇인지에 대해서부터 이해하고 가면 좋겠다. 구글에서 검색하고 레퍼런스 찾아보면, 반복해서 사람들이 질문하고 있고, 답을 정리하고 있는데, 이 부분은 보통 사람들이 답하는 내용이 썩 와닿지는 않는다.
 
 http://www.agiledata.org/essays/keys.html
 > * Natural key. A key that is formed of attributes that already exist in the real world. For example, U.S. citizens are issued a Social Security Number (SSN) that is unique to them (this isn't guaranteed to be true, but it's pretty darn close in practice). SSN could be used as a natural key, assuming privacy laws allow it, for a Person entity (assuming the scope of your organization is limited to the U.S.).
