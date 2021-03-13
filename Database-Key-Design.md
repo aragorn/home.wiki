@@ -169,7 +169,7 @@ https://w2.cleardb.net/faqs/
 
 # 마무리
 
-채용 인터뷰 질문을 하면서 Shorten url service 를 어떻게 만들 것인지, 물어보는 질문을 하곤 한다. http 에 대한 이해, hash function 에 대한 질문, base10/base16/base64 변환에 대한 질문, Database design 에서 ID 를 어떻게 다루면 좋을지, 어떻게 scale-out 하는 시스템을 디자인할 것인지 등 여러가지가 중첩된 질문이다.
+채용 인터뷰 질문을 하면서 Shorten url service 를 어떻게 만들 것인지, 물어보는 질문을 하곤 한다. http 에 대한 이해, hash function 에 대한 질문, base10/base16/base64 변환에 대한 질문, Database design 에서 ID 를 어떻게 다루면 좋을지, 어떻게 scale-out 하는 시스템을 디자인할 것인지 등 여러가지가 중첩된 질문이다. 이 글에서 언급한 주제의 상당 부분이 shorten url service 구현 문제와 동등한 문제이기도 하다.
 
 생각난 김에 간단히 글로 정리하며 검색을 좀 해보니, 다른 사람들도 고민 많이 해서 좋은 방법이 알려진 문제라는 것도 다시 알게 되었다.
 
