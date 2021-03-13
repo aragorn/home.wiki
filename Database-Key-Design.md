@@ -101,7 +101,7 @@ UUID를 살펴보고 나니, auto increment id 의 장단점을 꼽기 쉬워졌
 
 DB table 에 데이터를 넣어보아야 key 를 알 수 있다는 것은, 애플리케이션에서 auto increment id 를 직접 생성하는 것으로 해결할 수도 있다. 고성능의 Key generator 가 필요한 경우, mysql 등 DBMS가 제공하는 auto increment id 가 아닌, application 에서 직접 생성한 key 를 사용하면서, bulk/batch processing 하는 기술을 적용할 수 있다. 또는 redis 같은 cache storage 에서 id 를 생성하는 방법도 좋다.
 
-세번째. 대용량 분산 시스템을 만드는데 병목이 되어 버린다. 수십대 노드가 고속으로 작동하고 싶은데, Key generator 를 auto incremental number 로 적용한 경우, 병목이 되어 버린다. 보통 이런 경우는, 평상시에 대량의 데이터가 유입되고 있기에, 약간의 성능 degradation 이 발생해도, Key generator 시스템의 부하가 크고, 전체 시스템이 먹통이 되곤 한다. Spinlock 기반의 고성능 key generator 를 구현하느냐 마느냐, redis key 생성기가 충분히 빠르냐 아니냐, 성능 테스트는 어떻게 할 것이며, 어느 정도의 High availability 를 보장할 것이냐, 그 팀에서 장애를 내면 누가 어떻게 책임질 것이냐 등 이슈가 불거진다.
+세번째. 대용량 분산 시스템을 만드는데 병목이 되어 버린다. 수십대 노드 수준에서, 고속으로 작동하고 싶은데, Key generator 를 auto incremental number 로 적용한 경우, 병목이 되어 버린다. 수백대 이상 노드로 늘이지도 못한다. 보통 이런 경우는, 평상시에 대량의 데이터가 유입되고 있기에, 약간의 성능 degradation 이 발생해도, Key generator 시스템의 부하가 크고, 전체 시스템이 먹통이 되곤 한다. Spinlock 기반의 고성능 key generator 를 구현하느냐 마느냐, redis key 생성기가 충분히 빠르냐 아니냐, 성능 테스트는 어떻게 할 것이며, 어느 정도의 High availability 를 보장할 것이냐, 그 팀에서 장애를 내면 누가 어떻게 책임질 것이냐 등 이슈가 불거진다.
 
 # UUID 와 Increment id 가 각각의 장단점이 있는데, 대안이 있는지? 해결책이 있는지?
 
