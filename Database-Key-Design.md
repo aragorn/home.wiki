@@ -54,9 +54,9 @@ https://mareks-082.medium.com/auto-increment-keys-vs-uuid-a74d81f7476a
 
 # UUID의 장점과 단점이 무엇인가?
 
-일단 UUID가 무엇인지부터 알아야 하겠다. 아주 간단히 말해, 128 bit 막수이다. https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_(random) 잘 알려진 https://en.wikipedia.org/wiki/Birthday_problem 을 풀어보면, 128 bit UUID 가 동일한 값이 나올 확률은 없고, 보통 경우에는 충돌하지 않는다고 보면 된다. 일부러 random seed 를 동일하게 맞추지 않는다면.
+일단 UUID가 무엇인지부터 알아야 하겠다. 아주 간단히 말해, 128 bit 막수이다. https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_(random) 
 
-막수라는 것은 중요한 특징이고, 장점이 되기도 하지만, 단점이 되기도 한다.
+잘 알려진 https://en.wikipedia.org/wiki/Birthday_problem 을 풀어보면, 128 bit UUID 가 동일한 값이 나올 확률은 없고, 보통 경우에는 충돌하지 않는다고 보면 된다. 일부러 random seed 를 동일하게 맞추지 않는다면. 막수라는 것은 중요한 특징이고, 장점이 되기도 하지만, 단점이 되기도 한다.
 
 추측할 수 없다는 것, 그래서 외부에서 존재하는 id 아무거나 하나라도 찍어 맞을 수가 없다는 것을 손에 꼽는 사람들이 있다. 이런 특성이 있다는 건 당연한 것인데, 그것이 security 관점에서 장점이 된다는 것은, "별로..?"라고 본다. Security 를 여기에 의존하면 안 된다. User ID 추측하는 것은 어차피 다른 식으로 수집해서 찍어 맞출 수도 있다.
 
