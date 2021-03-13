@@ -139,17 +139,17 @@ Natural Key 가 너무 길거나, 가변길이여서 다루기 힘든 경우가 
 
 길이는 Birthday problem 을 풀어보면 답이 나온다. 저장공간을 아껴쓰고 싶다면, hash value 의 일부를 8 bytes ~ 12 bytes 정도로 끊어서 사용할 수 있다. 8 bytes 사용하는 경우, 대략 2의 32승 정도, 4G, 40억 정도의 데이터를 다루는데 문제가 없다. 12 bytes 사용한다면, 40억 x 6만 = 240억 정도의 데이터를 다룰 수 있다. 이 정도 선에서 충돌이 없을 것으로 추정할 수 있다. 8 bytes 의 hash value 는 base64 로 표현하면 12글자, 12 bytes 의 hash value 는 base64 로 표현하면 16글자가 된다.
 
-첫글자에 구분자를 적절히 정의해 줄 수 있다. File 유형 구분하는 magic number 4~8 bytes 처럼, ID의 앞부분 몇비트에 따라, user_id, message_id, device_id 등 주요 resource 유형을 구분하는 체계를 embed 할 수 있다. 리소스 유형 구분자를 도입하는 것은, hash value 의 key 이든 auto increment key 이든, 생성 방식과 무관하게 유용하게 편리하다.
+첫글자에 구분자를 적절히 정의해 줄 수 있다. File 유형 구분하는 magic number 4~8 bytes 처럼, ID의 앞부분 몇비트에 따라, user_id, message_id, device_id 등 주요 resource 유형을 구분하는 체계를 embed 할 수 있다. 리소스 유형 구분자를 도입하는 것은, hash value 의 key 이든 auto increment key 이든, 생성 방식과 무관하게 유용하다.
 
 실제로 카카오, 네이버 등이 이런 디자인 체계를 갖고 있(었)다. 고민해 보면, 결국 이 체계를 선택하게 된다. 세부 디테일에서 몇 바이트 쓸 것이냐, hash function 무엇을 쓸 것이냐, url 에서 http/https 떼어낸 것을 쓸 것이냐 붙이고 쓸 것이냐 등 이슈가 있긴 하지만.
 
 ## 세번째 방법. Surrogate key 를 직접 잘 만든다.
 
-Natural Key 가 있으면 Natural key 를 쓰면 좋다. 그런데, Natural Key 가 없는 경우가 있다. 
+Natural Key 가 있으면 그것을 사용하는 것이 좋다. 그런데, Natural Key 가 없는 경우가 있다. 
 
 회원 가입을 처음 받는 곳, 카카오톡 메신저에서 메시지를 누군가 작성해서 전송하려는 시점 등에는, 회원ID, 메시지ID 가 존재하지 않는다. 회원, 메시지에 대한 Natural Key 가 없는 것이다.
 
-이 경우에는, 엔지니어링 여력이 된다면, 분산된 incremental id 생성기를 구현한다. 8바이트 정수로 key 를 생성하는데, 수십~수백개 key 생성기 instance 가 여럿 동시에 작동하는 경우를 가정하고, 각각의 key 생성기가 중앙의 quorum based system 에서 key block 을 할당 받는다.
+이 경우에는, 엔지니어링 여력이 된다면, 분산된 incremental id 생성기를 구현한다. 8 bytes 정수로 key 를 생성하는데, 수십~수백개 key 생성기 instance 가 여럿 동시에 작동하는 경우를 가정하고, 각각의 key 생성기가 중앙의 quorum based system 에서 key block 을 할당 받는다.
 
 여러 사람이 비슷한 방식의 디자인과 구현을 시도했었다.
 
