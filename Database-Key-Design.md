@@ -85,7 +85,7 @@ JK 너라면, 언제 UUID 를 쓸 것이니?
 
 UUID를 살펴보고 나니, auto increment id 의 장단점을 꼽기 쉬워졌다.
 
-첫번째 장점. 짧다. 짧은 key 가운데 구현이 제일 쉬운 방법이다. 더 짧은 key 를 만들기 어렵습니다. 꽉 채워 사용한 auto increment id 보다 더 짧은 key 를 만드는 것은 불가능하다.
+첫번째 장점. 짧다. 짧은 key 가운데 구현이 제일 쉬운 방법이다. 더 짧은 key 를 만들기 어렵다. 꽉 채워 사용한 auto increment id 보다 더 짧은 key 를 만드는 것은 불가능하다.
 
 두번째 장점. Sequential 하기 때문에, range 로 set 을 표현하는데 유리하다. 보통 다루게 되는 resource의 subset 이 어느 id 부터 어느 id 사이, 이런 range 로 표현 가능해진다.
 
@@ -96,6 +96,26 @@ UUID를 살펴보고 나니, auto increment id 의 장단점을 꼽기 쉬워졌
 몇가지 단점이 있다. Key generator 가 online 으로 작동해야 한다. 또는 RDBMS 의 incremental id 를 쓰면, 데이터를 넣어보아야 key 를 알 수 있게 된다. 이것은 치명적 단점 중 하나이다. 소규모 온라인 시스템에선 보통 상관이 없지만. 그런데, multi-region 이거나, offline system 과 뭔가를 하려고 하면 치명적이게 된다.
 
 DB table 에 데이터를 넣어보아야 key 를 알 수 있다는 것은, 애플리케이션에서 auto increment id 를 직접 생성하는 것으로 해결할 수도 있다. 고성능의 Key generator 가 필요한 경우, mysql 등 DBMS가 제공하는 auto increment id 가 아닌, application 에서 직접 생성한 key 를 사용하면서, bulk/batch processing 하는 기술을 적용할 수 있다. 또는 redis 같은 cache storage 에서 id 를 생성하는 방법도 좋다.
+
+# UUID 와 Increment id 가 각각의 장단점이 있는데, 대안이 있는지? 해결책이 있는지?
+
+자, 이제 진짜 본 주제로 들어가자. 어려운 시스템 디자인 문제이다. 하루종일 이야기할 수도 있다.
+
+첫번째 해결책. Natural key 를 쓰는 것이다. Surrogate key 는 여러가지 장점이 있지만, 단점도 많다. 시스템 디자인을 할 때, 일단 별 생각없이 incremental id 를 내부에 만들어내는 것은 기본으로 하고 본다. 그래야 보통 시스템이 효율적으로 작동하게 디자인, 구현할 수 있다. 그런데 이 id 를 외부와 데이터 교환할 때 사용하는 것에는 매우 신중해야 하고, 보통 잘 모르겠으면, 안 해야 한다. UUID 이든, Increment ID 이든, Surrogate key 를 외부에 유통시키는 것에 매우 신중해야 한다.
+
+Surrogate key 로서, UUID 를 쓰지 말아야 하는 이유 중 하나와 연결된다. 외부에 유통시키지 않을텐데, Global unique id 라는 장점이 무어에 필요하다는 것인가? 내부에서만 쓰겠다면, Compact 한 Sequential number 가 훨씬 좋다.
+
+Natural Key 를 그냥 쓰는 것이 매우 좋은 대안이다.
+
+두번째 방법. Natural key 의 hash value 를 사용한다. 이것이 중요한 테크닉이다.
+
+Natural Key 가 너무 길거나, 가변길이여서 다루기 힘든 경우가 있다. 대표적으로 url 의 경우, natural key 가 길고 가변길이이다. 이것에 대해, SHA1, MD5, murmur 등 hash function 을 적용하고, 그 hash value 를 natural key 인 것인양, 또는 candidate key 인 것인양 사용하면 된다. human readable representation 으로는 url safe base64 를 사용한다.
+
+길이는 Birthday problem 을 풀어보면 답이 나온다. 저장공간을 아껴쓰고 싶다면, hash value 의 일부를 8 bytes ~ 12 bytes 정도로 끊어서 사용할 수 있다. 8 bytes 사용하는 경우, 대략 2의 32승 정도, 4G, 40억 정도의 데이터를 다루는데 문제가 없다. 12 bytes 사용한다면, 40억 x 6만 = 240억 정도의 데이터를 다룰 수 있다. 이 정도 선에서 충돌이 없을 것으로 추정할 수 있다. 8 bytes 의 hash value 는 base64 로 표현하면 12글자, 12 bytes 의 hash value 는 base64 로 표현하면 16글자가 된다.
+
+첫글자에 구분자를 적절히 정의해 줄 수 있다. File 유형 구분하는 magic number 4~8 bytes 처럼, ID의 앞부분 몇비트에 따라, user_id, message_id, device_id 등 주요 resource 유형을 구분하는 체계를 embed 할 수 있다. 리소스 유형 구분자를 도입하는 것은, hash value 의 key 이든 auto increment key 이든, 생성 방식과 무관하게 유용하게 편리하다.
+
+실제로 카카오, 네이버 등이 이런 디자인 체계를 갖고 있다. 고민해 보면, 결국 이 체계를 선택하게 된다. 세부 디테일에서 몇 바이트 쓸 것이냐, hash function 무엇을 쓸 것이냐, url 에서 http/https 떼어낸 것을 쓸 것이냐 붙이고 쓸 것이냐 등 이슈가 있긴 하지만.
 
 
 ----
