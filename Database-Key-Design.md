@@ -167,6 +167,35 @@ https://w2.cleardb.net/faqs/
 > 
 > ClearDB uses a combination of standard MySQL, mixed in with “master-master” replication as well as our own specialized layered software stack to provide a highly available MySQL database environment for your applications and services. Each cluster is geographically separated to ensure your database’s availability, even if an entire network, datacenter, storage, or system failure occurs. Combined with our high availability routing technology, we ensure that your database is always online and fully available, 24/7.
 
+# 왜 Surrogate key 를 조심해야 하는가?
+
+또다른 주제. Natural key 를 사용하는 것이 좋은가? Surrogate key 를 사용하는 것이 좋은가? 언제 무엇을 써야 하나?
+
+일반적으로 데이터 저장소를 만들게 되면, Natural key 가 주어지고, Surrogate key 가 내부에 생성되고, 이 둘의 매핑 테이블을 관리하게 된다. 하나의 시스템 A에서 생성한 Surrogate key 를 외부에 유통시킨다는 것은, 외부의 시스템들이 이 A에 의존한다는 의미가 된다.
+
+만일 A가 thumbnail 시스템이라고 가정해 보자. A는 임의의 url 에 대해, thumbnail 을 만들고, thumbnail 파일을 Contents Delivery Network 을 통해 배포한다. 썸네일 생성을 요청 받을 때, image url 을 입력받고, 생성된 (생성될) thumbnail id 를 되돌려줄 수 있다.
+
+자, 이제 생각해 보자. 이 thumbnail id 를 어떻게 만들면 좋을까? 내부에서 사용하는 surrogate key 를 응답하면 좋을까? surrogate key 가 increment id 또는 UUID 이면 어떤 특성이 발생하게 될까? 처음 시작할 때에는 어떤 것을 선택하든, 문제가 없을 것 같다.
+
+이 thumbnail system 에서 생성한 thunmbnail id 는 통합된 여러 시스템에 유포되어 있다. 온갖 시스템에서 이 thumbnail system 을 연결하였을 것이고, thumbnail id 가 분산되어 복제되어 있다. 그런데, 이 thumbnail system 을 전면 개편, 업그레이드하는 경우, 큰 어려움을 겪게 된다.
+
+썸네일을 모두 재생성하려고 하면 어떻게 될까? 기존 스토리지에 전적으로 의존하게 된다. 스토리지 시스템의 성능 문제가 발생하여 이것을 새로운 시스템으로 옮기려고 하는데, 모든 데이터를 migration 해야 한다. 내부 구현방식을 다른 것으로 바꾸려고 하면, 호환성을 유지하기 어렵게 된다. 24x7 작동하는 시스템의 데이터를 모두 백업하고, 새로운 시스템으로 옮기는 것은 간단하지 않다. 수년간 쌓인 데이터를 새로운 저장소로 옮기는 동안 또다른 장애를 만든다. 백업하는데 몇일이 걸릴지 모르겠다.
+
+구버전 서비스 url = https://thumbnail.example.com/v1/{id}
+신버전 서비스 url = https://thumbnail.example.com/v2/{id}
+
+이라고 하자. 이 썸네일을 시스템을 타임라인 서비스에서 사용 중이었다고 가정하자. 타임라인에서는 각 포스팅의 이미지마다 썸네일을 생성하였고, 그 id 를 저장하고 있을 것이다. 구버전 썸네일 서비스를 개선된 서비스로 대체하려고 한다. id 가 그대로 유지된다면, 타임라인에서는 그냥 서비스 url prefix 만 v1 에서 v2 로 변경하면 된다. 만일 이 id 가 그대로 유지되지 않는다면? 타임라인 서비스에 새 썸네일 id 저장을 위한 DB컬럼을 추가하고, 배치 프로그램을 만들어 몇일 ~ 몇주 동안 실행하고, 수년간 쌓인 타임라인 서비스의 모든 이미지에 대해 썸네일을 재생성하게 될 것이다.
+
+어떻게 새로운 시스템에서 동일한 이미지 파일에 대해, 기존 thumbnail id 와 동일한 id 를 사용할 수 있을까? UUID는 random number 이기 때문에 치명적인 단점이 있다. 데이터를 집어 넣을 때, 동일한 순서로 동일한 데이터를 넣어도, id가 모두 다른 값이 생성된다. Auto increment id 는 그나마 낫다. 동일한 순서로 동일하게 넣으면 동일한 id 가 나온다. 하지만, 여러 노드에서 동시 다발적으로 데이터를 저장하게 되면, auto increment id 도 어떻게 생성될지 알 수 없다. 그때그때 id 가 바뀐다.
+
+새로운 시스템을 만들었는데, surrogate key 를 외부에서 import 하게 디자인을 변경하는 것이 가능할까? 그리 간단하지 않을 것이다. 기존 id 의 특성이 마음에 들지 않아 변경하려는 경우, 더욱 문제가 된다.
+
+어찌어찌 신버전 시스템 B를 구축하여, 구버전 시스템 A의 데이터를 모두 migration 하였다고 가정해 보자. 그런데 테스트 도중, 어떤 썸네일이 잘못 저장된 것을 발견하였다. thumbnail id 를 정확히 유지하면서, 새로운 시스템으로 데이터를 옮긴 것이 확실할까? A 이미지 파일의 수가 1억, 10억, 100억이라고 가정해 보자. A의 데이터가 B에 모두 제대로 옮겨졌는지 확인하려면, 비교를 해 보아야 한다. 데이터 건수 카운팅으로는 알 수 없다. A, B, 두 시스템에서 데이터를 모두 꺼내어 비교하는 것 자체가 큰 일이다.
+
+기존 시스템의 데이터 저장소에 문제가 발생하여 대체하려는 경우, 기존 데이터 저장소의 데이터를 모두 꺼내는 것조차 쉽지 않을 가능성이 높다.
+
+만일, 이 썸네일 id 가, original image 의 natural key 를 그대로 사용하거나, hash value 로 사용하였다면, 모든 문제가 쉬워진다. 중앙 집중된 저장소가 필요없으며, 입력 데이터의 image url 목록만 있으면, 기존 시스템을 대체할 수 있는 서비스를 쉽게 만들어낸다. image url 의 hash value 에 따라, sharding strategy 를 디자인하고 구현하기 쉬워진다. 구현체가 무엇이든, thumbnail id 는 변경되지 않는다.
+
 # 마무리
 
 채용 인터뷰 질문을 하면서 Shorten url service 를 어떻게 만들 것인지, 물어보는 질문을 하곤 한다. http 에 대한 이해, hash function 에 대한 질문, base10/base16/base64 변환에 대한 질문, Database design 에서 ID 를 어떻게 다루면 좋을지, 어떻게 scale-out 하는 시스템을 디자인할 것인지 등 여러가지가 중첩된 질문이다. 이 글에서 언급한 주제의 상당 부분이 shorten url service 구현 문제와 동등한 문제이기도 하다.
