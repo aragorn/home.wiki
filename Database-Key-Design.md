@@ -64,9 +64,9 @@ https://www.reddit.com/r/django/comments/fxfehw/uuid_vs_incremental_ids_pros_con
 
 이 댓글도 Pros, Cons 를 잘 요약하고 있다.
 
-## JK 너는?
+## 그래서 내 의견은,
 
-결론부터 이야기하면, 나는 auto increment id 이다.
+결론만 간단히 이야기한다면, 나는 대체로 auto increment id 쪽이다.
 
 # UUID의 장점과 단점이 무엇인가?
 
