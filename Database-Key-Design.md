@@ -26,11 +26,14 @@ http://www.agiledata.org/essays/keys.html
 - 하나의 개발팀의 범위와 그 개발팀이 담당하는 시스템의 범위
 - Git repository 의 단위
 
-등을 생각할 수 있는데, 적당한 것은 Software Development Life Cycle 을 같이 하느냐 여부라고 본다. Development, Test, QA, Deployment, Rollback 의 주기를 같이 따라가느냐이다.
+등을 생각할 수 있는데, 적당한 것은 Software Development Life Cycle 을 같이 하느냐 여부라고 본다. Development, Test, QA, Deployment, Rollback 의 주기를 같이 따라가느냐이다. 소프트웨어 엔지니어링팀의 조직, 개발팀의 범위도 중요하다. 
+
+개발언어, 프레임워크 구분 같은 건 중요하지 않다. 예를 들어 Java Spring 애플리케이션과 React application 이 한번에 패키징되어 배포된다면 또는 패키징은 별도이더라도, 빌드/QA/배포/롤백 주기가 동기화되어 있다면, 하나의 시스템인 것으로 간주하면 된다.
 
 이렇게 natural key, surrogate key 의 개념을 달리 설명하는 이유는, 결국 모든 key 생성은 처음 시작에서 surrogate key 생성 문제로 환원된다는 것을 설명하기 위해서이다. 어느 시스템은 Key를 새로 만들기 마련이고, 그것을 다른 시스템에 전파하게 된다. 넘겨 받은 쪽에서는 그것을 natural key 로 간주하면 되고, 처음 만드는 쪽에서는 surrogate key 를 어떻게 잘 만들 것인지를 고민하는 것과 동일한 문제가 된다.
 
 key 내부에 code system 을 embed 하였냐 여부는 natural vs surrogate key 구분과 무관한 다른 주제이다. 예를 들어 한국의 주민등록번호는 앞부분 6글자가 생년월일이고, 뒷부분 첫글자가 성별/내국인/외국인 구분 등 의미를 갖는다. 그러나, 이런 code system 을 갖고 있는지 여부는, natural vs surrogate key 구분과 무관하다. surrogate key 를 생성할 때, 편의를 위해 code system 을 적용하는 것이 장점이 있으면, 도입하면 된다. 나중에 이러한 예시를 설명하겠다.
+
 
 
 ----
@@ -40,3 +43,5 @@ Auto incremental number 와 UUID 는 Key 를 생성하는 방법 중 하나이�
 
 https://stackoverflow.com/questions/4642695/how-to-choose-between-uuids-autoincrement-sequence-keys-and-sequence-tables-for
 
+
+https://mareks-082.medium.com/auto-increment-keys-vs-uuid-a74d81f7476a
