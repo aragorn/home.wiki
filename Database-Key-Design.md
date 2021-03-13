@@ -94,7 +94,7 @@ JavaScript 에서 별 생각없이 이 ID 를 number 로 다루면, precision �
 
 JK 너라면, 언제 UUID 를 쓸 것이니?
 
-- multi-region 에서 독립적으로 작동하는 마이크로 서비스를 start-up 입장에서, 대충 빨리 만들어야 할 때.
+- multi-region 에서 독립적으로 작동하는 마이크로 서비스를 start-up 입장에서, 빨리 만들어야 할 때.
 - key system design 이슈에 대해 논의하고 학습할 시간이 없을 때.
 
 # Auto increment id의 장점과 단점이 무엇인가?
