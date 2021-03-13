@@ -194,7 +194,7 @@ https://w2.cleardb.net/faqs/
 
 기존 시스템의 데이터 저장소에 문제가 발생하여 대체하려는 경우, 기존 데이터 저장소의 데이터를 모두 꺼내는 것조차 쉽지 않을 가능성이 높다.
 
-만일, 이 thumbnail_id 가, original image 의 natural key 를 그대로 사용하거나, hash value 로 사용하였다면, 모든 문제가 쉬워진다. 중앙 집중된 저장소가 필요없으며, 입력 데이터의 image url 목록만 있으면, 기존 시스템을 대체할 수 있는 서비스를 쉽게 만들어낸다. image url 의 hash value 에 따라, sharding strategy 를 디자인하고 구현하기 쉬워진다. 구현체가 무엇이든, thumbnail_id 는 변경되지 않는다.
+만일, 이 thumbnail_id 가, original image 의 natural key 를 그대로 사용하거나, hash value of natural key 로 사용하였다면, 모든 문제가 쉬워진다. 중앙 집중된 저장소가 필요없으며, 입력 데이터의 image url 목록만 있으면, 기존 시스템을 대체할 수 있는 서비스를 쉽게 만들어낸다. image url 의 hash value 에 따라, sharding strategy 를 디자인하고 구현하기 쉬워진다. 구현체가 무엇이든, thumbnail_id 는 변경되지 않는다.
 
 # 마무리
 
