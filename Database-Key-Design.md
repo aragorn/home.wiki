@@ -81,6 +81,21 @@ JK 너라면, 언제 UUID 를 쓸 것이니?
 - multi-region 에서 독립적으로 작동하는 마이크로 서비스를 start-up 입장에서, 대충 빨리 만들어야 할 때.
 - key system design 이슈에 대해 논의하고 학습할 시간이 없을 때.
 
+# Auto increment id의 장점과 단점이 무엇인가?
+
+UUID를 살펴보고 나니, auto increment id 의 장단점을 꼽기 쉬워졌다.
+
+첫번째 장점. 짧다. 짧은 key 가운데 구현이 제일 쉬운 방법이다. 더 짧은 key 를 만들기 어렵습니다. 꽉 채워 사용한 auto increment id 보다 더 짧은 key 를 만드는 것은 불가능하다.
+
+두번째 장점. Sequential 하기 때문에, range 로 set 을 표현하는데 유리하다. 보통 다루게 되는 resource의 subset 이 어느 id 부터 어느 id 사이, 이런 range 로 표현 가능해진다.
+
+예) 공장에서 불량이 생기면, 대부분 sequential number range 를 지정해서 recall 하면 된다.
+
+세번째 장점. time locality 가 있어서, 보통 시간순 정렬 목록을 만들 때, 저절로 cache hit ratio 가 올라간다.
+
+몇가지 단점이 있다. Key generator 가 online 으로 작동해야 한다. 또는 RDBMS 의 incremental id 를 쓰면, 데이터를 넣어보아야 key 를 알 수 있게 된다. 이것은 치명적 단점 중 하나이다. 소규모 온라인 시스템에선 보통 상관이 없지만. 그런데, multi-region 이거나, offline system 과 뭔가를 하려고 하면 치명적이게 된다.
+
+DB table 에 데이터를 넣어보아야 key 를 알 수 있다는 것은, 애플리케이션에서 auto increment id 를 직접 생성하는 것으로 해결할 수도 있다. 고성능의 Key generator 가 필요한 경우, mysql 등 DBMS가 제공하는 auto increment id 가 아닌, application 에서 직접 생성한 key 를 사용하면서, bulk/batch processing 하는 기술을 적용할 수 있다. 또는 redis 같은 cache storage 에서 id 를 생성하는 방법도 좋다.
 
 
 ----
