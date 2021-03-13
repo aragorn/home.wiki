@@ -99,15 +99,17 @@ DB table 에 데이터를 넣어보아야 key 를 알 수 있다는 것은, 애�
 
 # UUID 와 Increment id 가 각각의 장단점이 있는데, 대안이 있는지? 해결책이 있는지?
 
-자, 이제 진짜 본 주제로 들어가자. 어려운 시스템 디자인 문제이다. 하루종일 이야기할 수도 있다.
+자, 이제 진짜 본 주제로 들어가자. 어려운 시스템 디자인 문제이다.
 
-첫번째 해결책. Natural key 를 쓰는 것이다. Surrogate key 는 여러가지 장점이 있지만, 단점도 많다. 시스템 디자인을 할 때, 일단 별 생각없이 incremental id 를 내부에 만들어내는 것은 기본으로 하고 본다. 그래야 보통 시스템이 효율적으로 작동하게 디자인, 구현할 수 있다. 그런데 이 id 를 외부와 데이터 교환할 때 사용하는 것에는 매우 신중해야 하고, 보통 잘 모르겠으면, 안 해야 한다. UUID 이든, Increment ID 이든, Surrogate key 를 외부에 유통시키는 것에 매우 신중해야 한다.
+## 첫번째 해결책. Natural key 를 쓰는 것이다. 
+
+Surrogate key 는 여러가지 장점이 있지만, 단점도 많다. 시스템 디자인을 할 때, 일단 별 생각없이 incremental id 를 내부에 만들어내는 것은 기본으로 하고 본다. 그래야 보통 시스템이 효율적으로 작동하게 디자인, 구현할 수 있다. 그런데 이 id 를 외부와 데이터 교환할 때 사용하는 것에는 매우 신중해야 하고, 보통 잘 모르겠으면, 안 해야 한다. UUID 이든, Increment ID 이든, Surrogate key 를 외부에 유통시키는 것에 매우 신중해야 한다.
 
 Surrogate key 로서, UUID 를 쓰지 말아야 하는 이유 중 하나와 연결된다. 외부에 유통시키지 않을텐데, Global unique id 라는 장점이 무어에 필요하다는 것인가? 내부에서만 쓰겠다면, Compact 한 Sequential number 가 훨씬 좋다.
 
 Natural Key 를 그냥 쓰는 것이 매우 좋은 대안이다.
 
-두번째 방법. Natural key 의 hash value 를 사용한다. 이것이 중요한 테크닉이다.
+## 두번째 방법. Natural key 의 hash value 를 사용한다.
 
 Natural Key 가 너무 길거나, 가변길이여서 다루기 힘든 경우가 있다. 대표적으로 url 의 경우, natural key 가 길고 가변길이이다. 이것에 대해, SHA1, MD5, murmur 등 hash function 을 적용하고, 그 hash value 를 natural key 인 것인양, 또는 candidate key 인 것인양 사용하면 된다. human readable representation 으로는 url safe base64 를 사용한다.
 
@@ -117,6 +119,7 @@ Natural Key 가 너무 길거나, 가변길이여서 다루기 힘든 경우가 
 
 실제로 카카오, 네이버 등이 이런 디자인 체계를 갖고 있다. 고민해 보면, 결국 이 체계를 선택하게 된다. 세부 디테일에서 몇 바이트 쓸 것이냐, hash function 무엇을 쓸 것이냐, url 에서 http/https 떼어낸 것을 쓸 것이냐 붙이고 쓸 것이냐 등 이슈가 있긴 하지만.
 
+## 
 
 ----
 
