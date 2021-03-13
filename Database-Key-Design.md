@@ -8,7 +8,7 @@ Database design 에서 Auto increment ID 와 UUID 가운데, 어느 것을 Prima
 
 # Natural Key vs Surrogate Key
 
-이 두 가지 Key 가 각각 무엇인지에 대해서부터 이해하고 가면 좋겠다. 구글에서 검색하고 레퍼런스 찾아보면, 반복해서 사람들이 질문하고 있고, 답을 정리하고 있는데, 이 부분은 보통 사람들이 답하는 내용이 마음에 들지 않는다. 오해하고 헷갈리기 쉬운 설명이라고 본다.
+이 두 가지 Key 가 각각 무엇인지에 대해서부터 이해하고 가면 좋겠다. 구글에서 검색하고 레퍼런스 찾아보면, 반복해서 사람들이 질문하고 있고, 답을 정리하고 있는데, 이 부분은 보통 사람들이 답하는 내용이 마음에 들지 않는다. 오해하고 헷갈리기 쉬운, 또는 잘못된 설명이라고 본다.
 
 http://www.agiledata.org/essays/keys.html
 > * Natural key. A key that is formed of attributes that already exist in the real world. For example, U.S. citizens are issued a Social Security Number (SSN) that is unique to them (this isn't guaranteed to be true, but it's pretty darn close in practice). SSN could be used as a natural key, assuming privacy laws allow it, for a Person entity (assuming the scope of your organization is limited to the U.S.).
