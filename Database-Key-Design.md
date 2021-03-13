@@ -158,3 +158,18 @@ https://sqlblog.iridule.net/index.php/2009/08/30/surrogate-keys-in-distributed-d
 
 > We have two values to be combined: the database node identifier (DBNodeID), and the row identifier for a particular table on a particular database node (RowID). Let’s assume that both are integer values, which would not be unreasonable in practice. Each integer uses four bytes of storage, so to combine the two values without loss of information, we need eight bytes. We will use bigint as the data type for the combined value, which does require eight bytes of storage. To combine two integer values into one bigint value we will use a technique called bit shifting.
 
+## 네번째 방법. MySQL 설정을 잘 해서, Auto increment id 를 잘 만든다.
+
+Auto increment id 의 step 을 늘여서 master-master replication 설정을 적용하고, multi-region 구성을 적용하는 것이다. 이 방법은 실제로 작동하는 것을 본 것은 아니다. 작동은 잘 할 것 같은데, 애플리케이션, 플랫폼 구현 과정에서 어떤 문제가 발생할 것인지는, 직접 경험해 보지 않아서 잘 모르겠다. 이 다음에 DB를 새로 구성하게 되면 한번 시도해 봐야겠다.
+
+https://w2.cleardb.net/faqs/
+> How does ClearDB work?
+> 
+> ClearDB uses a combination of standard MySQL, mixed in with “master-master” replication as well as our own specialized layered software stack to provide a highly available MySQL database environment for your applications and services. Each cluster is geographically separated to ensure your database’s availability, even if an entire network, datacenter, storage, or system failure occurs. Combined with our high availability routing technology, we ensure that your database is always online and fully available, 24/7.
+
+# 마무리
+
+채용 인터뷰 질문을 하면서 Shorten url service 를 어떻게 만들 것인지, 물어보는 질문을 하곤 한다. http 에 대한 이해, hash function 에 대한 질문, base10/base16/base64 변환에 대한 질문, Database design 에서 ID 를 어떻게 다루면 좋을지, 어떻게 scale-out 하는 시스템을 디자인할 것인지 등 여러가지가 중첩된 질문이다.
+
+생각난 김에 간단히 글로 정리하며 검색을 좀 해보니, 다른 사람들도 고민 많이 해서 좋은 방법이 알려진 문제라는 것도 다시 알게 되었다.
+
