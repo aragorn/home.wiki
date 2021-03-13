@@ -113,17 +113,17 @@ UUID를 살펴보고 나니, auto increment id 의 장단점을 꼽기 쉬워졌
 
 첫번째. Key generator 가 online 으로 작동해야 한다. 네트워크 장애가 나면 모두 멈춘다는 의미이다. Single Point of Failure 가 된다. 이것은 치명적 단점 중 하나이다. 소규모 온라인 시스템에선 보통 상관이 없지만. 그런데, multi-region 이거나, offline system 과 뭔가를 하려고 하면 치명적이게 된다.
 
-두번째. 또는 RDBMS 의 incremental id 를 쓰면, 데이터를 넣어보아야 key 를 알 수 있게 된다. 
+두번째. RDBMS 의 incremental id 를 쓰면, 데이터를 넣어보아야 key 를 알 수 있게 된다. 
 
 DB table 에 데이터를 넣어보아야 key 를 알 수 있다는 것은, 애플리케이션에서 auto increment id 를 직접 생성하는 것으로 해결할 수도 있다. 고성능의 Key generator 가 필요한 경우, mysql 등 DBMS가 제공하는 auto increment id 가 아닌, application 에서 직접 생성한 key 를 사용하면서, bulk/batch processing 하는 기술을 적용할 수 있다. 또는 redis 같은 cache storage 에서 id 를 생성하는 방법도 좋다.
 
-세번째. 대용량 분산 시스템을 만드는데 병목이 되어 버린다. 수십대 노드 수준에서, 고속으로 작동하고 싶은데, Key generator 를 auto incremental number 로 적용한 경우, 병목이 되어 버린다. 수백대 이상 노드로 늘이지도 못한다. 보통 이런 경우는, 평상시에 대량의 데이터가 유입되고 있기에, 약간의 성능 degradation 이 발생해도, Key generator 시스템에 throughput 이 감소하고, 부하가 집중되고, 전체 시스템이 먹통이 되곤 한다. Spinlock 기반의 고성능 key generator 를 구현하느냐 마느냐, redis key 생성기가 충분히 빠르냐 아니냐, 성능 테스트는 어떻게 할 것이며, 어느 정도의 High availability 를 보장할 것이냐, 그 팀에서 장애를 내면 누가 어떻게 책임질 것이냐 등 이슈가 불거진다.
+세번째. 대용량 분산 시스템을 만드는데 병목이 되어 버린다. 수십대 노드 수준에서, 고속으로 작동하고 싶은데, Key generator 를 auto increment number 로 적용한 경우, 병목이 되어 버린다. 수백대 이상 노드로 늘이지도 못한다. 보통 이런 경우는, 평상시에 대량의 데이터가 유입되고 있기에, 약간의 성능 degradation 이 발생해도, Key generator 시스템의 throughput 이 감소하고, 이곳에 부하가 집중되고, 전체 시스템이 먹통이 되곤 한다. Spinlock 기반의 고성능 key generator 를 구현하느냐 마느냐, redis key 생성기가 충분히 빠르냐 아니냐, 성능 테스트는 어떻게 할 것이며, 어느 정도의 High availability 를 보장할 것이냐, 그 팀에서 장애를 내면 누가 어떻게 책임질 것이냐 등 이슈가 불거진다.
 
 # UUID 와 Increment id 가 각각의 장단점이 있는데, 대안이 있는지? 해결책이 있는지?
 
 자, 이제 진짜 본 주제로 들어가자. 어려운 시스템 디자인 문제이다.
 
-## 첫번째 해결책. Natural key 를 쓰는 것이다. 
+## 첫번째 해결책. Natural key 를 쓰는 것이다.
 
 Surrogate key 는 여러가지 장점이 있지만, 단점도 많다. 시스템 디자인을 할 때, 일단 별 생각없이 incremental id 를 내부에 만들어내는 것은 기본으로 하고 본다. 그래야 보통 시스템이 효율적으로 작동하게 디자인, 구현할 수 있다. 그런데 이 id 를 외부와 데이터 교환할 때 사용하는 것에는 매우 신중해야 하고, 보통 잘 모르겠으면, 안 해야 한다. UUID 이든, Increment ID 이든, Surrogate key 를 외부에 유통시키는 것에 매우 신중해야 한다.
 
@@ -137,7 +137,7 @@ Natural Key 를 그냥 쓰는 것이 매우 좋은 대안이다.
 
 Natural Key 가 너무 길거나, 가변길이여서 다루기 힘든 경우가 있다. 대표적으로 url 의 경우, natural key 가 길고 가변길이이다. 이것에 대해, SHA1, MD5, murmur 등 hash function 을 적용하고, 그 hash value 를 natural key 인 것인양, 또는 candidate key 인 것인양 사용하면 된다. human readable representation 으로는 url safe base64 를 사용한다.
 
-길이는 Birthday problem 을 풀어보면 답이 나온다. 저장공간을 아껴쓰고 싶다면, hash value 의 일부를 8 bytes ~ 12 bytes 정도로 끊어서 사용할 수 있다. 8 bytes 사용하는 경우, 대략 2의 32승 정도, 4G, 40억 정도의 데이터를 다루는데 문제가 없다. 12 bytes 사용한다면, 40억 x 6만 = 240억 정도의 데이터를 다룰 수 있다. 이 정도 선에서 충돌이 없을 것으로 추정할 수 있다. 8 bytes 의 hash value 는 base64 로 표현하면 12글자, 12 bytes 의 hash value 는 base64 로 표현하면 16글자가 된다.
+길이는 Birthday problem 을 풀어보면 답이 나온다. 저장공간을 아껴쓰고 싶다면, hash value 의 일부를 8 bytes ~ 12 bytes 정도로 끊어서 사용할 수 있다. 8 bytes 사용하는 경우, 2의 64승의 제곱근인 2의 32승 근처, 4G, 40억 정도의 데이터를 다루는데 문제가 없다. 12 bytes 사용한다면, 2의 48승 = 2의 32승 x 2의 16승 = 40억 x 6만 = 240조 정도의 데이터를 다룰 수 있다. 이 정도 선에서 충돌이 없을 것으로 추정할 수 있다. 8 bytes 의 hash value 는 base64 로 표현하면 12글자, 12 bytes 의 hash value 는 base64 로 표현하면 16글자가 된다.
 
 첫글자에 구분자를 적절히 정의해 줄 수 있다. File 유형 구분하는 magic number 4~8 bytes 처럼, ID의 앞부분 몇비트에 따라, user_id, message_id, device_id 등 주요 resource 유형을 구분하는 체계를 embed 할 수 있다. 리소스 유형 구분자를 도입하는 것은, hash value 의 key 이든 auto increment key 이든, 생성 방식과 무관하게 유용하다.
 
