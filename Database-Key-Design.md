@@ -92,10 +92,10 @@ JavaScript 에서 별 생각없이 이 ID 를 number 로 다루면, precision �
 
 또다른 단점으로 성능에 불리하다. 길이가 너무 길다는 것, random value 라는 것, 두 가지 이유 때문에, 저장소가 효율적으로 작동하는데 불리하다. 소규모에서는 성능에 별 이슈가 없지만, large system 에서 UUID 를 key index 로 사용하는 건, 페널티가 크다. 그래서 효율을 위해 다시 incremental number 의 surrogate key 를 내부에 만들어 사용하게 된다.
 
-JK 너라면, 언제 UUID 를 쓸 것이니?
+내가 UUID를 쓴다면, 언제 쓰게 될까?
 
-- multi-region 에서 독립적으로 작동하는 마이크로 서비스를 start-up 입장에서, 빨리 만들어야 할 때.
-- key system design 이슈에 대해 논의하고 학습할 시간이 없을 때.
+- multi-region 에서 독립적으로 작동하는 서비스를 빨리 만들어야 할 때.
+- key system design 이슈에 대해 논의하고 준비할 여력이 안 될 때.
 
 # Auto increment id의 장점과 단점이 무엇인가?
 
