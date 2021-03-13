@@ -16,7 +16,7 @@ http://www.agiledata.org/essays/keys.html
 
 위와 같은 설명이 많다.
 
-나는 다르게 답한다. **누가 만들어서 나한테 알려준 것이라면 natural key, 내가 새로 만들었으면 surrogate key.** 핵심적 구분은 나와 너 또는 내부와 외부의 구분이다.
+이 질문에 다르게 답을 하고 싶다. **누가 만들어서 나한테 알려준 것이라면 natural key, 내가 새로 만들었으면 surrogate key.** 핵심적 구분은 나와 너 또는 내부와 외부의 구분이다.
 
 > https://en.wikipedia.org/wiki/Surrogate_key
 > * Surrogate (1) – Hall, Owlett and Todd (1976)  
