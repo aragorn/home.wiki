@@ -149,7 +149,7 @@ Natural Key 가 있으면 그것을 사용하는 것이 좋다. 그런데, Natur
 
 회원 가입을 처음 받는 곳, 카카오톡 메신저에서 메시지를 누군가 작성해서 전송하려는 시점 등에는, 회원ID, 메시지ID 가 존재하지 않는다. 회원, 메시지에 대한 Natural Key 가 없는 것이다.
 
-이 경우에는, 엔지니어링 여력이 된다면, 분산된 incremental id 생성기를 구현한다. 8 bytes 정수로 key 를 생성하는데, 수십~수백개 key 생성기 instance 가 여럿 동시에 작동하는 경우를 가정하고, 각각의 key 생성기가 중앙의 quorum based system 에서 key block 을 할당 받는다.
+이 경우에는, 엔지니어링 여력이 된다면, 분산된 incremental id 생성기를 구현하면 좋겠다. 예를 들어, 8 bytes 정수로 key 를 생성하는데, 수십~수백개 key 생성기 instance 가 여럿 동시에 작동하는 경우를 가정하고, 각각의 key 생성기가 중앙의 quorum based system 에서 key block 을 할당 받는 방식을 생각할 수 있다.
 
 여러 사람이 비슷한 방식의 디자인과 구현을 시도했었다.
 
