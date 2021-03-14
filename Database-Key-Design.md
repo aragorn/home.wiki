@@ -74,7 +74,7 @@ https://www.reddit.com/r/django/comments/fxfehw/uuid_vs_incremental_ids_pros_con
 
 https://en.wikipedia.org/wiki/Birthday_problem 을 풀어보면, 128 bit UUID 가 동일한 값이 나올 확률은 없고, 보통 경우에는 충돌하지 않는다고 보면 된다. 일부러 random seed 를 동일하게 맞추지 않는다면. 막수라는 것은 중요한 특징이고, 장점이 되기도 하지만, 단점이 되기도 한다.
 
-추측할 수 없다는 것, 그래서 내부에 존재하는 id 아무거나 하나라도, 외부에서는 찍어 맞힐 수가 없다는 것을 장점으로 손에 꼽는 사람들이 있다. 이런 특성은 엄청 큰 막수라는 것에서 비롯된 당연한 특성인데, 그것이 security 관점에서 장점이 된다는 것은, "별로..?"라고 본다. Security 를 여기에 의존하면 안 된다. User ID 추측하는 것은 어차피 다른 식으로 수집해서 찍어 맞출 수도 있다.
+추측할 수 없다는 것, 그래서 내부에 존재하는 id 아무거나 하나라도, 외부에서는 찍어 맞힐 수가 없다는 것을 장점으로 손에 꼽는 사람들이 있다. 이런 특성은 엄청 큰 막수라는 것에서 비롯된 당연한 특성인데, 그것이 security 관점에서 장점이 된다는 것은, "별로..?"라고 본다. Security 를 여기에 의존하면 안 된다. User ID 추측하는 것은 어차피 다른 식으로 수집해서 찍어 맞힐 수도 있다.
 
 나의 관점에서 UUID의 장점은, 분산 시스템에 적합하다는 것이다. 중앙 집중된 Online Key Generator 가 아니라는 것이다. UUID는 Globally unique key 를 만들어내기 때문에,
 
