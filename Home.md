@@ -15,6 +15,7 @@ Welcome to the home wiki!
 
 ## 참고할 메모
 
+* [[memory usage of linux]]
 * [[apache portable runtime]]
 * [[app store optimization]]
 * [[[autotools] adding and distributing documents]] - autotools 를 이용해 패키지를 구성할 때, 문서를 포함시키는 방법
